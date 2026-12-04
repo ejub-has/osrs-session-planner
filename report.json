@@ -1,0 +1,117 @@
+{
+ "hiscores_json": {
+  "url": "https://secure.runescape.com/m=hiscore_oldschool/index_lite.json?player=Zezima",
+  "status": 200,
+  "access_control_allow_origin": null,
+  "content_type": "application/json",
+  "bytes": 6581,
+  "body_prefix": "{\"name\":\"Zezima\",\"skills\":[{\"id\":0,\"name\":\"Overall\",\"rank\":1661897,\"level\":1466,\"xp\":27957906},{\"id\":1,\"name\":\"Attack\",\"rank\":1639876,\"level\":76,\"xp\":1343681},{\"id\":2,\"name\":\"Defence\",\"rank\":1498753,\"level\":76,\"xp\":1342072},{\"id\":3,\"name\":\"Strength\",\"rank\":-1,\"level\":75,\"xp\":1271864},{\"id\":4,\"name\":\"Hitpoints\",\"rank\":-1,\"level\":75,\"xp\":1252551},{\"id\":5,\"name\":\"Ranged\",\"rank\":-1,\"level\":44,\"xp\":55735},{\"id\":6,\"name\":\"Prayer\",\"rank\":-1,\"level\":52,\"xp\":135092},{\"id\":7,\"name\":\"Magic\",\"rank\":-1,\"level\":61,\"xp\":307032},{\"id\":8,\"name\":\"Cooking\",\"rank\":1106595,\"level\":80,\"xp\":1986131},{\"id\":9,\"name\":\"Woodcutting\",\"rank\":1018620,\"level\":78,\"xp\":1660787},{\"id\":10,\"name\":\"Fletching\",\"rank\":1189506,\"lev"
+ },
+ "hiscores_csv": {
+  "url": "https://secure.runescape.com/m=hiscore_oldschool/index_lite.ws?player=Zezima",
+  "status": 200,
+  "access_control_allow_origin": null,
+  "content_type": "text/html; charset=ISO-8859-1",
+  "bytes": 875,
+  "body_prefix": "1661897,1466,27957906\n1639876,76,1343681\n1498753,76,1342072\n-1,75,1271864\n-1,75,1252551\n-1,44,55735\n-1,52,135092\n-1,61,307032\n1106595,80,1986131\n1018620,78,1660787\n1189506,74,1112782\n956306,77,1623137\n439573,99,13034646\n-1,55,166912\n-1,55,183058\n1999663,63,394517\n1835197,52,124233\n1522208,70,738591\n1956402,53,150432\n1343313,71,826875\n1948306,45,61836\n1756006,44,57263\n-1,45,62118\n1985096,45,66561\n-1,1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,2500\n-1,0\n-1,0\n-1,0\n-1,38\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n-1,0\n"
+ },
+ "prices_latest": {
+  "url": "https://prices.runescape.wiki/api/v1/osrs/latest?id=4151",
+  "status": 200,
+  "access_control_allow_origin": "*",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 89,
+  "body_prefix": "{\"data\":{\"4151\":{\"high\":628484,\"highTime\":1796355422,\"low\":611000,\"lowTime\":1796355507}}}"
+ },
+ "wiki_api": {
+  "url": "https://oldschool.runescape.wiki/api.php?action=query&meta=siteinfo&format=json&origin=*",
+  "status": 200,
+  "access_control_allow_origin": "*",
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 2216,
+  "body_prefix": "{\"batchcomplete\":\"\",\"query\":{\"general\":{\"mainpage\":\"Old School RuneScape Wiki\",\"base\":\"https://oldschool.runescape.wiki/\",\"sitename\":\"Old School RuneScape Wiki\",\"mainpageisdomainroot\":\"\",\"logo\":\"https://oldschool.runescape.wiki/images/Wiki.png\",\"generator\":\"MediaWiki 1.45.8\",\"phpversion\":\"8.3.37\",\"phpsapi\":\"fpm-fcgi\",\"dbtype\":\"mysql\",\"dbversion\":\"8.0.41-google\",\"imagewhitelistenabled\":\"\",\"langconversion\":\"\",\"linkconversion\":\"\",\"titleconversion\":\"\",\"linkprefixcharset\":\"\",\"linkprefix\":\"\",\"linktrail\":\"/^([a-z]+)(.*)$/sD\",\"legaltitlechars\":\" %!\\\"$&'()*,\\\\-.\\\\/0-9:;=?@A-Z\\\\\\\\^_`a-z~\\\\x80-\\\\xFF+\",\"invalidusernamechars\":\"@:>=#~\\u534d\\u5350\",\"git-hash\":\"415bd7adbca8db2df45f4ef33ef37e00fc422058\",\"git"
+ },
+ "fixture:Money making guide": {
+  "revid": 15318256,
+  "chars": 992883
+ },
+ "fixture:Money making guide/Killing Vorkath": {
+  "revid": 11078831,
+  "chars": 1816
+ },
+ "fixture:Money making guide/Killing Vorkath (Dragon hunter crossbow)": {
+  "revid": 15355232,
+  "chars": 98563
+ },
+ "fixture:Money making guide/Crafting steam runes": {
+  "revid": 15312566,
+  "chars": 69686
+ },
+ "fixture:Money making guide/Opening sinister chests": {
+  "revid": 14841359,
+  "chars": 64256
+ },
+ "fixture:Money making guide/Making mahogany planks (max efficiency)": {
+  "revid": 14968106,
+  "chars": 7047
+ },
+ "fixture:Money making guide/Killing the Thermonuclear smoke devil": {
+  "revid": 15310526,
+  "chars": 85407
+ },
+ "fixture:Pay-to-play Fishing training": {
+  "revid": 15422125,
+  "chars": 242498
+ },
+ "fixture:Pay-to-play Woodcutting training": {
+  "revid": 15414085,
+  "chars": 152230
+ },
+ "fixture:Pay-to-play Mining training": {
+  "revid": 15423181,
+  "chars": 171459
+ },
+ "fixture:Pay-to-play Agility training": {
+  "revid": 15421837,
+  "chars": 88964
+ },
+ "fixture:Pay-to-play Farming training": {
+  "revid": 15418529,
+  "chars": 172047
+ },
+ "fixture:Pay-to-play Ranged training": {
+  "revid": 15423432,
+  "chars": 255261
+ },
+ "fixture:Pay-to-play Magic training": {
+  "revid": 15415233,
+  "chars": 427657
+ },
+ "fixture:Pay-to-play Slayer training": {
+  "missing": true
+ },
+ "fixture:Slayer training": {
+  "revid": 15418095,
+  "chars": 404671
+ },
+ "fixture:Vorkath/Strategies": {
+  "revid": 15423354,
+  "chars": 180429
+ },
+ "fixture:Masori body (f)": {
+  "revid": 15190976,
+  "chars": 204361
+ },
+ "fixture:Dragon boots": {
+  "revid": 15387554,
+  "chars": 206777
+ },
+ "fixture:Twisted bow": {
+  "revid": 15385385,
+  "chars": 300271
+ },
+ "fixture:Seeds": {
+  "revid": 15240638,
+  "chars": 271643
+ }
+}
