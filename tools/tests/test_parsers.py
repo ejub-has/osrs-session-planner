@@ -1,12 +1,18 @@
 import unittest
 
-from tools.parsers.common import extract_skill_levels, parse_number, slugify
+from bs4 import BeautifulSoup
+
+from tools.parsers.common import expand_table, extract_skill_levels, first_int, parse_number, slugify
 from tools.parsers.items import parse_item_requirements
 from tools.parsers.mmg import (
-    disambiguation_targets, is_disambiguation, mmg_entry, parse_mmg_index, parse_mmg_method,
+    disambiguation_targets, is_disambiguation, mmg_entry, parse_mmg_index, parse_mmg_method, split_category,
 )
-from tools.parsers.training import parse_training_page
-from tools.tests import fixtures as fx
+from tools.parsers.training import LEVELS_RE, parse_training_page, prose_requirements
+from tools.tests.realpages import page
+
+
+def by_name(items):
+    return {i["name"]: i for i in items}
 
 
 class CommonTests(unittest.TestCase):
@@ -16,107 +22,219 @@ class CommonTests(unittest.TestCase):
         self.assertEqual(parse_number("-9,000"), -9000)
         self.assertEqual(parse_number("−9,000"), -9000)
         self.assertIsNone(parse_number("Unknown"))
+        self.assertIsNone(parse_number("N/A"))
         self.assertEqual(parse_number("13,000 (AFK)"), 13000)
 
-    def test_skill_levels_number_first(self):
+    def test_first_int(self):
+        self.assertEqual([first_int(x) for x in ("90+", "1,500+", "70/80", "57 or 85", "Decent")], [90, 1500, 70, 57, None])
+
+    def test_skill_levels(self):
         self.assertEqual(extract_skill_levels("requires level 80 Ranged and Defence to equip"), {"Ranged": 80, "Defence": 80})
         self.assertEqual(extract_skill_levels("40 Defence, 60 Magic"), {"Defence": 40, "Magic": 60})
-
-    def test_skill_levels_skill_first(self):
         self.assertEqual(extract_skill_levels("Requires Hitpoints 90 to wear."), {"Hitpoints": 90})
-        self.assertEqual(extract_skill_levels("Defence 80+ and Prayer 74+ (for Rigour)"), {"Defence": 80, "Prayer": 74})
-
-    def test_skill_levels_ignore_unrelated_numbers(self):
+        self.assertEqual(extract_skill_levels("requires level 47 Fishing and level 44 Hunter (both unboostable)"), {"Fishing": 47, "Hunter": 44})
         self.assertEqual(extract_skill_levels("Bring 28 shark. Magic is optional."), {})
-        self.assertEqual(extract_skill_levels("30 kills per hour"), {})
 
     def test_slugify(self):
         self.assertEqual(slugify("Fishing", "Fly fishing (AFK)", 20), "fishing-fly-fishing-afk-20")
 
+    def test_expand_table_applies_spans(self):
+        html = ("<table><tr><th rowspan='2'>Level</th><th colspan='2'>XP/h</th></tr>"
+                "<tr><th>A</th><th>B</th></tr><tr><td>5</td><td>1</td><td>2</td></tr></table>")
+        grid = expand_table(BeautifulSoup(html, "html.parser").table)
+        self.assertEqual([[c["text"] for c in row] for row in grid], [["Level", "XP/h", "XP/h"], ["Level", "A", "B"], ["5", "1", "2"]])
+        self.assertIs(grid[0][1], grid[0][2])  # a spanning cell is one object
 
-class MmgTests(unittest.TestCase):
-    def test_index_rows(self):
-        rows, warnings = parse_mmg_index(fx.MMG_INDEX)
-        self.assertEqual(warnings, [])
-        self.assertEqual(len(rows), 2)
-        vork = rows[0]
-        self.assertEqual(vork["title"], "Money making guide/Killing Vorkath")
-        self.assertEqual(vork["gp_hr"], 3561172)
-        self.assertEqual(vork["skills"], [{"skill": "Ranged", "level": 90}])
-        self.assertEqual((vork["category"], vork["intensity"], vork["members"]), ("Combat", "High", True))
-        self.assertIs(rows[1]["members"], False)
+
+class MmgIndexTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows, cls.warnings = parse_mmg_index(page("mmg_index_excerpt.html"))
+        cls.by = by_name(cls.rows)
+
+    def test_rows_and_columns(self):
+        self.assertEqual(self.warnings, [])
+        self.assertEqual(len(self.rows), 7)
+        row = self.by["The Fractured Archive (Duo)"]
+        self.assertEqual(row["title"], "Money making guide/The Fractured Archive (Duo)")
+        self.assertEqual(row["gp_hr"], 17789349)
+        self.assertEqual((row["category"], row["subcategory"], row["intensity"], row["members"]), ("Combat", "High", "High", True))
+
+    def test_free_to_play_icon(self):
+        self.assertIs(self.by["Smithing rune items (Player-to-player trading)"]["members"], False)
+
+    def test_all_recommended_group(self):
+        skills = self.by["The Fractured Archive (Duo)"]["skills"]
+        self.assertEqual(len(skills), 7)
+        self.assertTrue(all(s.get("kind") == "recommended" for s in skills))
+
+    def test_parenthesised_recommendation_does_not_taint_required_skill(self):
+        skills = {s["skill"]: s for s in self.by["Crafting steam runes"]["skills"]}
+        self.assertNotIn("kind", skills["Runecraft"])
+        self.assertEqual(skills["Runecraft"]["level"], 19)
+        self.assertIn("Colossal pouch", skills["Runecraft"]["note"])
+
+    def test_for_qualifier_is_optional(self):
+        skills = {s["skill"]: s for s in self.by["Crafting steam runes"]["skills"]}
+        self.assertEqual(skills["Magic"], {"skill": "Magic", "level": 82, "kind": "recommended", "note": "for Magic Imbue"})
+        self.assertEqual(skills["Firemaking"]["kind"], "recommended")
+        self.assertEqual(skills["Agility"]["level"], 60)  # "60+" keeps the number
+
+    def test_br_separated_lines(self):
+        skills = self.by["Opening sinister chests"]["skills"]
+        self.assertEqual(skills, [{"skill": "Agility", "level": 49}, {"skill": "Magic", "level": 58, "kind": "recommended"}])
+
+    def test_none_and_non_skill_entries(self):
+        self.assertEqual(self.by["Making mahogany planks (max efficiency)"]["skills"], [])
+        smoke = self.by["Killing the Thermonuclear smoke devil"]
+        self.assertEqual(smoke["skills"], [{"skill": "Slayer", "level": 93}, {"skill": "Magic", "level": 94}])
+        self.assertIn("Combat level 90+", smoke["skill_notes"])
 
     def test_index_without_table_warns(self):
         rows, warnings = parse_mmg_index("<p>nothing</p>")
         self.assertEqual(rows, [])
         self.assertEqual(len(warnings), 1)
 
-    def test_disambiguation(self):
-        self.assertTrue(is_disambiguation(fx.MMG_DISAMBIG))
-        self.assertFalse(is_disambiguation(fx.MMG_METHOD))
-        targets = disambiguation_targets(fx.MMG_DISAMBIG)
-        self.assertEqual([t for t, _ in targets], [
-            "Money making guide/Killing Vorkath (Toxic blowpipe)",
-            "Money making guide/Killing Vorkath (Dragon hunter crossbow)",
-        ])
+    def test_split_category(self):
+        self.assertEqual(split_category("Skilling/Hunter, Crafting"), ("Skilling", "Hunter, Crafting"))
+        self.assertEqual(split_category("Processing"), ("Processing", None))
+        self.assertEqual(split_category(""), (None, None))
 
-    def test_method_page(self):
-        detail, warnings = parse_mmg_method(fx.MMG_METHOD, "Money making guide/Killing Vorkath (Dragon hunter crossbow)")
-        self.assertEqual(warnings, [])
-        reqs = detail["requirements"]
+    def test_disambiguation_page(self):
+        html = page("mmg_disambiguation_vorkath.html")
+        self.assertTrue(is_disambiguation(html))
+        self.assertFalse(is_disambiguation(page("mmg_method_vorkath_dhcb.html")))
+        self.assertIn(("Money making guide/Killing Vorkath (Dragon hunter crossbow)", "Killing Vorkath (Dragon hunter crossbow)"),
+                      disambiguation_targets(html))
+
+
+class MmgMethodTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.detail, cls.warnings = parse_mmg_method(page("mmg_method_vorkath_dhcb.html"), "Vorkath DHCB")
+
+    def test_no_warnings_and_profit(self):
+        self.assertEqual(self.warnings, [])
+        self.assertEqual(self.detail["profit"], 3558791)
+
+    def test_skills_quests_items_other(self):
+        reqs = self.detail["requirements"]
         skills = {(s["skill"], s["level"], s.get("kind")) for s in reqs["skills"]}
-        self.assertIn(("Ranged", 90, "recommended"), skills)
-        self.assertIn(("Defence", 80, "recommended"), skills)
-        self.assertIn(("Prayer", 74, "recommended"), skills)
+        self.assertEqual(skills, {("Ranged", 90, "recommended"), ("Defence", 80, "recommended"), ("Prayer", 74, "recommended")})
         self.assertEqual(reqs["quests"], ["Dragon Slayer II"])
-        self.assertEqual(reqs["items"], ["Dragon hunter crossbow", "Salve amulet"])
-        self.assertTrue(any("Construction" in o for o in reqs["other"]))
-        self.assertTrue(any("Various others" in o for o in reqs["other"]))
-        self.assertEqual(detail["profit"], 3561172)
-        self.assertEqual(detail["strategy_url"], "https://oldschool.runescape.wiki/w/Vorkath/Strategies")
-        self.assertIn("30 kills per hour", detail["assumption"])
-        self.assertEqual(detail["style"], "ranged")
+        self.assertEqual(reqs["diaries"], [])
+        self.assertEqual(reqs["items"][0], "Dragon hunter crossbow with appropriate ammo (Ruby dragon bolts (e) and Diamond dragon bolts (e))")
+        self.assertIn("Food and potions", reqs["items"])
+        self.assertIn("Hitpoints recommended", reqs["other"])
+        self.assertIn("Various others required for quests", reqs["other"])
+        self.assertTrue(any(o.startswith("82+ for an Ornate rejuvenation pool") for o in reqs["other"]))
 
-    def test_entry_merges_live_index_values(self):
-        rows, _ = parse_mmg_index(fx.MMG_INDEX)
-        detail, _ = parse_mmg_method(fx.MMG_METHOD, "t")
-        entry = mmg_entry(rows[0], detail, "https://example.test/x")
-        self.assertEqual(entry["gp_hr"], 3561172)
-        self.assertEqual(entry["category"], "Combat")
-        self.assertEqual(entry["id"], "killing-vorkath")
-        self.assertEqual(entry["style"], "ranged")
-        # Without a detail page the index's own skill column is used, as required skills.
-        bare = mmg_entry(rows[0], None, "u")
-        self.assertEqual(bare["requirements"]["skills"], [{"skill": "Ranged", "level": 90}])
+    def test_assumption_strategy_style_and_xp(self):
+        self.assertEqual(self.detail["assumption"], "Assumes 30 kills per hour")
+        self.assertEqual(self.detail["strategy_url"], "https://oldschool.runescape.wiki/w/Vorkath/Strategies")
+        self.assertEqual(self.detail["style"], "ranged")
+        self.assertEqual(self.detail["xp"], [{"skill": "Ranged", "xp_hr": 108000}, {"skill": "Hitpoints", "xp_hr": 36000}])
+
+    def test_page_without_table_warns(self):
+        detail, warnings = parse_mmg_method("<p>layout changed</p>", "x")
+        self.assertEqual(len(warnings), 1)
+        self.assertEqual(detail["requirements"]["skills"], [])
+
+    def test_entry_merges_index_and_method(self):
+        rows, _ = parse_mmg_index(page("mmg_index_excerpt.html"))
+        row = by_name(rows)["Killing Vorkath (Dragon hunter crossbow)"]
+        entry = mmg_entry(row, self.detail, "https://example.test/x")
+        self.assertEqual(entry["id"], "killing-vorkath-dragon-hunter-crossbow")
+        self.assertEqual((entry["category"], entry["subcategory"], entry["style"]), ("Combat", "High", "ranged"))
+        self.assertEqual(entry["gp_hr"], row["gp_hr"])  # the index figure wins
+        self.assertEqual(entry["requirements"]["quests"], ["Dragon Slayer II"])
+        self.assertEqual(entry["notes"], "Experience per hour: Ranged 108,000, Hitpoints 36,000")
+        bare = mmg_entry(by_name(rows)["Opening sinister chests"], None, "u")
+        self.assertEqual(bare["requirements"]["skills"][0], {"skill": "Agility", "level": 49})
+        self.assertIsNone(bare["style"])
 
 
 class TrainingTests(unittest.TestCase):
-    def setUp(self):
-        self.methods, self.warnings = parse_training_page(fx.TRAINING, "Fishing", "https://example.test/Fishing")
-        self.by_name = {m["name"]: m for m in self.methods}
+    @classmethod
+    def setUpClass(cls):
+        cls.methods, cls.warnings = parse_training_page(page("training_fishing_excerpt.html"), "Fishing", "https://example.test/Fishing")
+        cls.by = by_name(cls.methods)
 
-    def test_variants_become_separate_methods(self):
-        self.assertIn("Fly fishing (AFK)", self.by_name)
-        self.assertIn("Fly fishing (3-tick)", self.by_name)
-        afk, tick = self.by_name["Fly fishing (AFK)"], self.by_name["Fly fishing (3-tick)"]
-        self.assertEqual(afk["xp_hr_by_level"], [[20, 13000], [30, 25000], [40, 30000]])
-        self.assertEqual(tick["xp_hr"], 53000)
+    def test_headings(self):
+        cases = {
+            "Levels 88/89/90–99: Redwood trees": (88, 99, "Redwood trees"),
+            "Levels 70/80–99: Nightmare Zone": (70, 99, "Nightmare Zone"),
+            "Levels 62+: Monkfish": (62, None, "Monkfish"),
+            "Levels 20–47/58: Fly fishing": (20, 58, "Fly fishing"),
+            "Levels 69-99: Deep sea trawling": (69, 99, "Deep sea trawling"),
+        }
+        for heading, (lo, hi, name) in cases.items():
+            m = LEVELS_RE.match(heading)
+            numbers = [int(n) for n in __import__("re").findall(r"\d+", m.group(1))]
+            self.assertEqual((numbers[0], max(numbers[1:]) if len(numbers) > 1 else None, m.group(2)), (lo, hi, name), heading)
+
+    def test_method_names(self):
+        self.assertEqual(
+            sorted(self.by),
+            sorted(["Fly fishing (AFK)", "Fly fishing (3-tick)", "Drift net fishing", "Barbarian Fishing (AFK)",
+                    "Barbarian Fishing (3-tick)", "Tempoross", "Tempoross (table 2)", "Monkfish", "Dark crabs"]),
+        )
+
+    def test_afk_and_tick_columns_are_separate_methods(self):
+        afk, tick = self.by["Fly fishing (AFK)"], self.by["Fly fishing (3-tick)"]
+        self.assertEqual(afk["xp_hr_by_level"][:3], [[20, 13000], [30, 25000], [40, 30000]])
+        self.assertEqual(tick["xp_hr_by_level"][:3], [[20, 23000], [30, 45000], [40, 53000]])
+        self.assertGreater(tick["xp_hr"], afk["xp_hr"])
         self.assertEqual((afk["min_level"], afk["max_level"]), (20, 58))
+        self.assertEqual(afk["requirements"]["skills"], [{"skill": "Fishing", "level": 20}])
+
+    def test_multi_skill_columns_use_the_pages_skill(self):
+        drift = self.by["Drift net fishing"]
+        # XP/h has Hunter, Fishing and Total sub-columns; Fishing is the one that belongs to this page.
+        self.assertEqual(drift["xp_hr"], 88550)
+        self.assertEqual(drift["xp_hr_by_level"][0][0], 47)  # the Fishing level column, not the Hunter one (44)
+        self.assertEqual(
+            {(s["skill"], s["level"]) for s in drift["requirements"]["skills"]}, {("Fishing", 47), ("Hunter", 44)}
+        )
+        self.assertEqual(drift["requirements"]["quests"], ["Bone Voyage"])
 
     def test_gp_column_and_prose_requirements(self):
-        monk = self.by_name["Monkfish"]
-        self.assertEqual((monk["min_level"], monk["max_level"]), (62, None))
-        self.assertEqual((monk["xp_hr"], monk["gp_hr"]), (35800, 28310))
+        monk = self.by["Monkfish"]
+        self.assertEqual((monk["min_level"], monk["max_level"]), (62, 99))
+        self.assertEqual((monk["xp_hr"], monk["gp_hr"]), (42000, 34300))
         self.assertEqual(monk["requirements"]["quests"], ["Swan Song"])
-        self.assertEqual(monk["requirements"]["skills"], [{"skill": "Fishing", "level": 62}])
-        self.assertIn("Swan Song", monk["notes"])
+        self.assertEqual(monk["requirements"]["skills"], [{"skill": "Fishing", "level": 62}])  # the optional 75 Sailing is not required
 
-    def test_rows_without_numbers_are_skipped(self):
-        self.assertNotIn("Leechfin", self.by_name)
+    def test_prose_only_method(self):
+        crabs = self.by["Dark crabs"]
+        self.assertEqual(crabs["rate_source"], "prose")
+        self.assertEqual(crabs["xp_hr"], 40000)
 
     def test_ids_are_unique(self):
         ids = [m["id"] for m in self.methods]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_other_skills_xp_column_is_dropped(self):
+        methods, _ = parse_training_page(page("training_mining_excerpt.html"), "Mining", "u")
+        names = [m["name"] for m in methods]
+        self.assertEqual(names, ["Iron ore", "Granite"])
+        self.assertEqual(by_name(methods)["Granite"]["xp_hr"], 126000)  # not the Smithing column
+
+    def test_icon_only_headers_name_variants(self):
+        methods, _ = parse_training_page(page("training_ranged_excerpt.html"), "Ranged", "u")
+        self.assertEqual(
+            [m["name"] for m in methods],
+            ["Chinning maniacal monkeys (Chinchompa)", "Chinning maniacal monkeys (Red chinchompa)", "Chinning maniacal monkeys (Black chinchompa)"],
+        )
+
+    def test_prose_requirements_ignore_optional_and_parenthetical_text(self):
+        levels, quests = prose_requirements([
+            "Karambwan fishing needs 65 Fishing. Good teleports include a Sailor's amulet (requires 67 Sailing). "
+            "With 75 Sailing you can also fish at sea. Requires completion of Tai Bwo Wannai Trio to start. "
+            "Experience is better after you complete Enakhra's Lament can use the Pharaoh's sceptre."
+        ])
+        self.assertEqual(levels, {"Fishing": 65})
+        self.assertEqual(quests, ["Tai Bwo Wannai Trio"])
 
     def test_empty_page_warns(self):
         methods, warnings = parse_training_page("<p>none</p>", "Mining", "u")
@@ -125,11 +243,13 @@ class TrainingTests(unittest.TestCase):
 
 
 class ItemTests(unittest.TestCase):
-    def test_equip_requirement(self):
-        self.assertEqual(parse_item_requirements(fx.ITEM_LEAD), {"Ranged": 80, "Defence": 80})
+    def test_equip_requirements_from_real_leads(self):
+        self.assertEqual(parse_item_requirements(page("item_masori_body_f_lead.html")), {"Ranged": 80, "Defence": 80})
+        self.assertEqual(parse_item_requirements(page("item_dragon_boots_lead.html")), {"Defence": 60})  # "requiring 60 Defence to wear"
 
     def test_crafting_requirement_is_ignored(self):
-        self.assertIsNone(parse_item_requirements(fx.ITEM_CRAFT_ONLY))
+        html = "<div class='mw-parser-output'><p>The <b>Thing</b> requires level 90 Crafting to make.</p></div>"
+        self.assertIsNone(parse_item_requirements(html))
 
 
 if __name__ == "__main__":

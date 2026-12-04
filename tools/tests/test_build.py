@@ -1,21 +1,20 @@
 import json
+import re
 import tempfile
 import unittest
 import urllib.parse
 from pathlib import Path
 
 from tools import build_catalog
-from tools.tests import fixtures as fx
+from tools.tests.realpages import page
 from tools.wikiapi import WikiClient, WikiError
 
 PAGES = {
-    "Money making guide": fx.MMG_INDEX,
-    "Money making guide/Killing Vorkath": fx.MMG_DISAMBIG,
-    "Money making guide/Killing Vorkath (Toxic blowpipe)": fx.MMG_METHOD.replace("3,561,172", "2,900,000"),
-    "Money making guide/Killing Vorkath (Dragon hunter crossbow)": fx.MMG_METHOD,
-    "Money making guide/Picking flax": "<div class='mw-parser-output'><p>Nothing here.</p></div>",
-    "Pay-to-play Fishing training": fx.TRAINING,
-    "Masori body (f)": fx.ITEM_LEAD,
+    "Money making guide": page("mmg_index_excerpt.html"),
+    "Money making guide/Killing Vorkath (Dragon hunter crossbow)": page("mmg_method_vorkath_dhcb.html"),
+    "Pay-to-play Fishing training": page("training_fishing_excerpt.html"),
+    "Dragon boots": page("item_dragon_boots_lead.html"),
+    "Masori body (f)": page("item_masori_body_f_lead.html"),
 }
 
 
@@ -65,16 +64,17 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             cat = json.loads((out / "catalog.json").read_text())
             self.assertEqual(cat["meta"]["source"], "wiki")
-            names = [g["name"] for g in cat["gp"]]
-            # The disambiguation page expands to its variants; the plain flax guide has no profit on the page but does in the index.
-            self.assertIn("Killing Vorkath (Dragon hunter crossbow)", names)
-            self.assertIn("Killing Vorkath (Toxic blowpipe)", names)
-            self.assertIn("Picking flax", names)
+            self.assertEqual(len(cat["gp"]), 7)
             self.assertEqual([g["gp_hr"] for g in cat["gp"]], sorted((g["gp_hr"] for g in cat["gp"]), reverse=True))
-            dhcb = next(g for g in cat["gp"] if "Dragon hunter" in g["name"])
-            self.assertEqual(dhcb["requirements"]["quests"], ["Dragon Slayer II"])
-            self.assertEqual(dhcb["strategy_url"], "https://oldschool.runescape.wiki/w/Vorkath/Strategies")
-            self.assertTrue(any(x["skill"] == "Fishing" for x in cat["xp"]))
+            by = {g["name"]: g for g in cat["gp"]}
+            vork = by["Killing Vorkath (Dragon hunter crossbow)"]
+            self.assertEqual(vork["requirements"]["quests"], ["Dragon Slayer II"])  # from the method page
+            self.assertEqual(vork["strategy_url"], "https://oldschool.runescape.wiki/w/Vorkath/Strategies")
+            self.assertEqual(vork["category"], "Combat")
+            # Guides whose page is missing from the (fake) wiki still appear, with the index's own skills.
+            self.assertEqual(by["Opening sinister chests"]["requirements"]["skills"][0], {"skill": "Agility", "level": 49})
+            fishing = [x for x in cat["xp"] if x["skill"] == "Fishing"]
+            self.assertEqual(len(fishing), 9)
             self.assertTrue(any("Slayer" in w for w in cat["meta"]["warnings"]))  # no Slayer page in the fake wiki
             report = json.loads((out / "build-report.json").read_text())
             self.assertTrue(report["ok"])
@@ -105,10 +105,12 @@ class BuildTests(unittest.TestCase):
             self.run_build(out, FakeWiki(), "--mode", "full")
             before = json.loads((out / "catalog.json").read_text())
             changed = dict(PAGES)
-            changed["Money making guide"] = fx.MMG_INDEX.replace("3,561,172", "4,000,000")
+            changed["Money making guide"] = re.sub(r'data-sort-value="17789349[^"]*"', 'data-sort-value="19000000"', PAGES["Money making guide"])
             self.run_build(out, FakeWiki(changed), "--mode", "gp")
             after = json.loads((out / "catalog.json").read_text())
             self.assertEqual(after["xp"], before["xp"])
+            self.assertEqual(after["gp"][0]["gp_hr"], 19000000)
+            self.assertNotEqual(before["gp"][0]["gp_hr"], 19000000)
             self.assertEqual(after["meta"]["mode"], "gp")
 
     def test_too_few_methods_leaves_files_untouched(self):
@@ -132,7 +134,9 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([c["item"] for c in report["corrected"]], ["Masori body (f)"])
         self.assertEqual({r["skill"]: r["level"] for r in item["reqs"]}, {"Ranged": 80, "Defence": 80})
         self.assertEqual(item["reqs_source"], "wiki")
-        self.assertIn("Dragon boots", report["missing_pages"])
+        self.assertIn("Twisted bow", report["missing_pages"])
+        boots = next(i for st in doc["styles"].values() for items in st["slots"].values() for i in items if i["name"] == "Dragon boots")
+        self.assertEqual(boots["reqs_source"], "wiki-confirmed")
 
 
 class ClientTests(unittest.TestCase):

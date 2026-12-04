@@ -115,3 +115,19 @@ test("search covers requirement text", () => {
   assert.equal(matchesQuery(gp(), "ranged 90"), true);
   assert.equal(matchesQuery(gp(), "zulrah"), false);
 });
+
+test("skill notes from the wiki are carried through and recommended skills never gate", () => {
+  const ev = evaluateRequirements(
+    { skills: [{ skill: "Magic", level: 82, kind: "recommended", note: "for Magic Imbue" }, { skill: "Runecraft", level: 19 }] },
+    account({ Runecraft: 25, Magic: 50 }),
+  );
+  assert.equal(ev.skills[0].note, "for Magic Imbue");
+  assert.equal(ev.skills[1].note, "");
+  assert.equal(ev.qualified, true);
+});
+
+test("search matches the wiki subcategory", () => {
+  const entry = { id: "g", type: "gp", name: "Killing something", category: "Combat", subcategory: "Mid", gp_hr: 1, requirements: {} };
+  assert.equal(matchesQuery(entry, "combat mid"), true);
+  assert.equal(matchesQuery(entry, "herblore"), false);
+});

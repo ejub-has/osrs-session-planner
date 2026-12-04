@@ -20,7 +20,10 @@ _HEADING = re.compile(r"^h[1-6]$")
 
 def clean_text(value: str) -> str:
     value = re.sub(r"\[\s*\d+\s*\]|\[\s*[a-z]\s*\]", "", value)  # footnote markers
-    return re.sub(r"\s+", " ", value.replace(" ", " ")).strip()
+    value = re.sub(r"\s+", " ", value.replace("\u00a0", " ")).strip()
+    # Link text is joined with spaces, which leaves "( word )" and "word ,"; close those up.
+    value = re.sub(r"\s+([,.;:!?)\]])", r"\1", value)
+    return re.sub(r"([(\[])\s+", r"\1", value)
 
 
 def text_of(el: Tag | None) -> str:
@@ -152,3 +155,143 @@ def title_from_href(href: str) -> str | None:
     if not href.startswith("/w/"):
         return None
     return urllib.parse.unquote(href[3:].split("#", 1)[0]).replace("_", " ")
+
+
+# --------------------------------------------------------------------------------------------------
+# Helpers added after checking the parsers against real wiki pages (captured 2026-12-04).
+# --------------------------------------------------------------------------------------------------
+
+def first_int(text: str) -> int | None:
+    """'90+' -> 90, '1,500+' -> 1500, '70/80' -> 70, 'Decent' -> None."""
+    m = re.search(r"\d[\d,]*", text or "")
+    return int(m.group(0).replace(",", "")) if m else None
+
+
+def strip_brackets(text: str) -> str:
+    """Removes footnote markers such as '[ n 1 ]' and collapses whitespace."""
+    return re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", " ", text or "")).strip()
+
+
+def _skill_groups(cell: Tag) -> list[Tag]:
+    """<li> items, or <br>-separated lines when the cell has no list, or the cell itself."""
+    items = cell.find_all("li")
+    if items:
+        return items
+    pieces = re.split(r"<br\s*/?>", cell.decode_contents(), flags=re.I)
+    if len(pieces) > 1:
+        return [soup_of(f"<div>{piece}</div>").div for piece in pieces]
+    return [cell]
+
+
+_OPTIONAL_QUALIFIER = re.compile(r"\bfor\b", re.I)
+
+
+def skills_from_cell(cell: Tag) -> tuple[list[dict[str, Any]], list[str]]:
+    """Skill requirements from a Money making guide 'Skills' cell.
+
+    Each group (an <li>, a <br>-separated line, or the whole cell) lists skills followed by free text.
+    A group is recommended when its text, ignoring anything in parentheses, says "recommended"; it is
+    required when it says "required"; a group with only a "for <thing>" qualifier ("Magic 82 for Magic Imbue")
+    is an optional extra and counts as recommended. Any other group is required. Returns (skills, notes);
+    notes holds text with no level to attach to, such as "Hitpoints recommended" or "Combat level 90+".
+    """
+    skills: list[dict[str, Any]] = []
+    notes: list[str] = []
+    for group in _skill_groups(cell):
+        text = text_of(group)
+        if not text or re.fullmatch(r"(none|n/a|-)", text, re.I):
+            continue
+        outside = re.sub(r"\([^)]*\)", " ", text).lower()
+        if "recommend" in outside:
+            recommended = True
+        elif "required" in outside:
+            recommended = False
+        else:
+            recommended = bool(_OPTIONAL_QUALIFIER.search(outside))
+        spans = group.select("[data-skill]")
+        if not spans:
+            notes.append(text)
+            continue
+        remainder = text
+        for span in spans:
+            remainder = remainder.replace(text_of(span), " ", 1) if text_of(span) else remainder
+        remainder = re.sub(r"^[\s,;&]+|[\s,;&]+$", "", re.sub(r"\s+", " ", remainder))
+        qualifier = "" if re.fullmatch(r"(recommended|required)?", remainder, re.I) else remainder
+        for span in spans:
+            name = span.get("data-skill", "").strip()
+            raw_level = span.get("data-level", "")
+            level = first_int(raw_level)
+            if name not in SKILLS:
+                notes.append(f"{name} {raw_level}".strip() + (" (recommended)" if recommended else ""))
+                continue
+            if level is None or not 1 <= level <= 126:
+                notes.append(f"{name} recommended" if recommended else name)
+                continue
+            entry: dict[str, Any] = {"skill": name, "level": level}
+            if recommended:
+                entry["kind"] = "recommended"
+            extra = qualifier if len(spans) == 1 else ""
+            if raw_level and not re.fullmatch(r"\d+\+?", raw_level.strip()):
+                extra = f"{raw_level.strip()} {extra}".strip()
+            if extra:
+                entry["note"] = extra[:120]
+            if entry not in skills:
+                skills.append(entry)
+    return skills, notes
+
+
+def expand_table(table: Tag) -> list[list[dict[str, Any]]]:
+    """Rows of cells with colspan and rowspan applied. A spanning cell is the same dict in every slot it covers."""
+    rows: list[list[dict[str, Any]]] = []
+    pending: dict[int, tuple[int, dict[str, Any]]] = {}
+
+    def span(value: Any) -> int:
+        s = str(value or "1").strip()
+        return min(30, max(1, int(s))) if s.isdigit() else 1
+
+    for tr in table.find_all("tr"):
+        if tr.find_parent("table") is not table:
+            continue  # row belongs to a nested table
+        cells = tr.find_all(["th", "td"], recursive=False)
+        row: list[dict[str, Any]] = []
+        col = idx = 0
+        while idx < len(cells) or (pending and col <= max(pending)):
+            if col in pending:
+                remaining, info = pending[col]
+                row.append(info)
+                if remaining > 1:
+                    pending[col] = (remaining - 1, info)
+                else:
+                    del pending[col]
+                col += 1
+                continue
+            if idx >= len(cells):
+                row.append({"el": None, "icons": [], "text": "", "th": False, "skills": []})
+                col += 1
+                continue
+            el = cells[idx]
+            idx += 1
+            label = strip_brackets(text_of(el))
+            if not label and el.name == "th":
+                # Icon-only header cells (a chinchompa type, a ring) are named by their image alt text.
+                alts = [i.get("alt", "") for i in el.find_all("img") if not i.find_parent(attrs={"data-skill": True})]
+                label = clean_text(" ".join(a.replace("_", " ") for a in alts if a))
+            icons = [
+                a.get("title", "") for a in el.find_all("a", title=True)
+                if not a.find_parent(attrs={"data-skill": True}) and a.get("title")
+            ] if el.name == "th" else []
+            info = {
+                "el": el,
+                "icons": icons,
+                "text": label,
+                "th": el.name == "th",
+                "skills": [s.get("data-skill", "") for s in el.select("[data-skill]") if s.get("data-skill") not in ("", "Skills")],
+            }
+            rowspan = span(el.get("rowspan"))
+            for _ in range(span(el.get("colspan"))):
+                row.append(info)
+                if rowspan > 1:
+                    pending[col] = (rowspan - 1, info)
+                col += 1
+        rows.append(row)
+    return rows

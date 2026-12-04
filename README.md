@@ -61,16 +61,18 @@ A build that finds fewer than 20 GP or 10 XP methods refuses to write, so a wiki
 
 Until step 4 completes, the app shows a banner because `data/catalog.json` is a four-row sample.
 
-### Hiscores access
+### Hiscores access (a proxy is required)
 
-The app calls `https://secure.runescape.com/m=hiscore_oldschool/index_lite.json` straight from the browser. If that
-endpoint does not send CORS headers for your origin, the lookup fails with a "blocked" message. In that case:
+The probe run on 2026-12-04 showed that `https://secure.runescape.com/m=hiscore_oldschool/index_lite.json` answers
+without an `Access-Control-Allow-Origin` header, so a browser on GitHub Pages cannot read it directly. (The Grand Exchange
+price API and the wiki API do send `*`.) Account lookups therefore go through a small proxy that you host:
 
-1. Deploy `proxy/cloudflare-worker.js` as a Cloudflare Worker and set its `ALLOWED_ORIGIN` variable to your Pages origin.
+1. Deploy `proxy/cloudflare-worker.js` as a Cloudflare Worker and set its `ALLOWED_ORIGIN` variable to your Pages origin
+   (for example `https://ejub-has.github.io`).
 2. Put the worker URL in `js/config.js` as `hiscoresProxyUrl` and push.
 
 The worker accepts only `GET ?player=NAME` from that one origin, validates the name, and caches responses for 60 seconds.
-The app tries the direct request first and uses the proxy only when it is configured and the direct call is blocked.
+The app still tries the direct request first, so it keeps working if the hiscores ever add CORS headers.
 
 ## Develop
 
@@ -87,14 +89,22 @@ browser tests (`tests/e2e/run_e2e.py` needs Playwright).
 
 ## Known limits
 
-- The wiki parsers were written against page structures inspected on 2026-12-03 and tested on synthetic fixtures.
-  Run **Probe upstreams** to capture real pages; if a refresh logs warnings, the build report lists which pages did not parse.
-- XP/hr comes from the wiki's training pages, whose tables vary. Methods without a clear XP/hr column are skipped.
+- The parsers were checked against real pages captured on 2026-12-04: the Money making guide index (502 guides), one
+  method page, the Fishing, Woodcutting, Mining, Agility, Ranged and Magic training pages and three item pages
+  (`tools/tests/real/` holds trimmed copies). Other method pages share the same template but have not each been seen;
+  a refresh that cannot parse a page logs a warning and the build report lists it.
+- XP/hr comes from the wiki's training pages, whose tables vary. Each method keeps the column that belongs to the page's
+  skill, and one entry per XP/h group (for example AFK and 3-tick). Sub-variants such as harpoon tiers are collapsed to the
+  first column. Methods with no table are read from prose ("around 40,000 experience per hour"); those carry `rate_source: "prose"`.
+- Slayer and Farming have no per-method XP/hr tables on their training pages, so they yield few or no XP methods;
+  money making guides still cover them.
+- Skill requirements on money making guides follow the wiki's wording: a skill group marked "recommended", or qualified
+  by "for <thing>", is shown as recommended and does not block qualification.
 - Gear requirements were curated by hand and are checked against item pages by the `full` and `gear` modes;
   `reqs_source` records whether an item was `curated`, `wiki-confirmed` or corrected from the `wiki`.
 - GP/hr is the wiki's published figure for the day of the snapshot, not a live price calculation.
 - Timers and ticked quests live in the browser's local storage, so they do not sync between devices.
-- Sailing is included in the skill list; its hiscores position is assumed to follow Construction.
+- Sailing is the 24th skill in the live hiscores JSON (after Construction), as the probe confirmed.
 
 ## Licence
 

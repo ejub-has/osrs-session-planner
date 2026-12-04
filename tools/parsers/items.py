@@ -17,7 +17,7 @@ def parse_item_requirements(html: str) -> dict[str, int] | None:
     root = soup.select_one("div.mw-parser-output") or soup
     for p in root.find_all("p", limit=6):
         for sentence in re.split(r"(?<=[.!?])\s+", text_of(p)):
-            if _WEAR.search(sentence) and re.search(r"\brequire", sentence, re.I):
+            if _WEAR.search(sentence) and re.search(r"\brequir", sentence, re.I):
                 levels = extract_skill_levels(sentence)
                 if levels:
                     return levels

@@ -11,6 +11,7 @@ export function evaluateRequirements(requirements, account, questMarks = {}) {
     return {
       skill: s.skill,
       level: s.level,
+      note: s.note ?? "",
       kind,
       have,
       ok: have == null ? null : have >= s.level,

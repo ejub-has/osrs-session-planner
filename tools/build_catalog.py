@@ -187,7 +187,7 @@ def main(argv: list[str] | None = None, client: WikiClient | None = None) -> int
     ap.add_argument("--mode", choices=["full", "gp", "gear"], default="full")
     ap.add_argument("--out", default="data")
     ap.add_argument("--skills", default=",".join(DEFAULT_SKILLS))
-    ap.add_argument("--max-pages", type=int, default=400)
+    ap.add_argument("--max-pages", type=int, default=1000)
     ap.add_argument("--min-gp", type=int, default=MIN_GP)
     ap.add_argument("--min-xp", type=int, default=MIN_XP)
     args = ap.parse_args(argv)

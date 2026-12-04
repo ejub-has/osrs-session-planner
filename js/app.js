@@ -282,7 +282,8 @@ function reqChips(ev, max = 3) {
   const chips = [
     ...ev.skills.map((s) => {
       const cls = s.kind === "recommended" ? "rec" : s.ok === true ? "ok" : s.ok === false ? "bad" : "";
-      const title = s.kind === "recommended" ? "Recommended, not required" : s.ok == null ? "Required" : s.ok ? `Required, you have ${s.have}` : `Required, you have ${s.have}`;
+      const base = s.kind === "recommended" ? "Recommended, not required" : s.ok == null ? "Required" : `Required, you have ${s.have}`;
+      const title = s.note ? `${base}: ${s.note}` : base;
       return `<span class="chip ${cls}" title="${esc(title)}">${esc(s.skill)} ${s.level}</span>`;
     }),
     ...ev.quests.map((q) => `<span class="chip quest ${q.status === "done" ? "done" : ""}" title="Quest${q.status === "done" ? " (done)" : ""}">${esc(q.name)}</span>`),
@@ -306,6 +307,10 @@ function levelsLabel(e) {
   return e.max_level != null ? `${e.min_level}–${e.max_level}` : `${e.min_level}+`;
 }
 
+function categoryLabel(e) {
+  return [e.category, e.subcategory].filter(Boolean).join(" / ");
+}
+
 function methodRow(row, tab) {
   const e = row.entry;
   const rateSub = tab === "xp" && Array.isArray(e.xp_hr_by_level) && state.account
@@ -313,7 +318,7 @@ function methodRow(row, tab) {
     : tab === "xp" && Array.isArray(e.xp_hr_by_level) ? `<span class="rate-sub">best listed</span>` : "";
   const first = tab === "xp"
     ? `<td class="num">${esc(levelsLabel(e))}</td>`
-    : `<td>${esc(e.category ?? "—")}</td>`;
+    : `<td>${esc(categoryLabel(e))}</td>`;
   const secondRate = tab === "xp"
     ? `<td class="r"><span class="rate" title="${esc(full(e.gp_hr))}">${compact(e.gp_hr)}</span></td>`
     : `<td>${esc(e.intensity ?? "—")}</td>`;
@@ -497,7 +502,7 @@ function renderDrawer() {
   const li = (s) => {
     const cls2 = s.ok == null ? "" : s.ok ? "ok" : "bad";
     const have = s.ok == null ? "" : `you have ${s.have}`;
-    return `<li class="${cls2}"><span>${esc(s.skill)} ${s.level}${s.kind === "recommended" ? " (recommended)" : ""}</span><span class="have">${esc(have)}</span></li>`;
+    return `<li class="${cls2}"><span>${esc(s.skill)} ${s.level}${s.kind === "recommended" ? " (recommended)" : ""}${s.note ? ` <small class="hint">${esc(s.note)}</small>` : ""}</span><span class="have">${esc(have)}</span></li>`;
   };
   const questLi = (q, kind) => `
     <li><label style="display:flex;gap:8px;align-items:center;width:100%"><input type="checkbox" data-action="quest" data-name="${esc(q.name)}" ${marks[q.name] ? "checked" : ""} ${state.account ? "" : "disabled"}> <span>${esc(q.name)}${kind === "diary" ? ` <span class="have">diary</span>` : ""}</span></label></li>`;
@@ -506,7 +511,7 @@ function renderDrawer() {
   el.innerHTML = `
     <button class="btn small close" type="button" data-action="close-drawer" aria-label="Close details">Close</button>
     <h2>${esc(entry.name)}</h2>
-    <p class="hint">${esc(entry.type === "xp" ? entry.skill : entry.category ?? "Money making")}${entry.members === false ? ", free-to-play" : entry.members ? ", members" : ""}</p>
+    <p class="hint">${esc(entry.type === "xp" ? entry.skill : categoryLabel(entry) || "Money making")}${entry.members === false ? ", free-to-play" : entry.members ? ", members" : ""}</p>
     <div class="ratebox">${rates}</div>
     ${entry.assumption ? `<p class="hint" style="margin-top:8px">${esc(entry.assumption)}</p>` : ""}
     <section>
@@ -591,7 +596,7 @@ function exportCsv() {
         { label: "XP per hour", value: (r) => r.rate }, { label: "GP per hour", value: (r) => r.entry.gp_hr },
       ]
       : [
-        { label: "Method", value: (r) => r.entry.name }, { label: "Category", value: (r) => r.entry.category },
+        { label: "Method", value: (r) => r.entry.name }, { label: "Category", value: (r) => r.entry.category }, { label: "Subcategory", value: (r) => r.entry.subcategory },
         { label: "GP per hour", value: (r) => r.rate }, { label: "Intensity", value: (r) => r.entry.intensity },
       ];
     columns.push(

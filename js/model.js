@@ -38,7 +38,7 @@ export function effectiveRate(entry, account) {
 export function searchHaystack(entry) {
   const r = entry.requirements ?? {};
   return [
-    entry.name, entry.skill, entry.category, entry.intensity, entry.notes, entry.assumption,
+    entry.name, entry.skill, entry.category, entry.subcategory, entry.intensity, entry.notes, entry.assumption,
     ...(r.skills ?? []).map((s) => `${s.skill} ${s.level}`),
     ...(r.quests ?? []), ...(r.diaries ?? []), ...(r.items ?? []), ...(r.other ?? []),
   ].filter(Boolean).join(" ").toLowerCase();
