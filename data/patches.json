@@ -1,0 +1,63 @@
+{
+  "source": "https://oldschool.runescape.wiki/w/Seeds",
+  "retrieved": "2026-12-03",
+  "note": "Growth times are the wiki's minimums: disease can delay a crop, and tick alignment can let it finish a little earlier. Cactus total is computed from stage data (the wiki lists no total).",
+  "birdhouse": {
+    "minutes": 50,
+    "houses": 4,
+    "label": "Birdhouse run",
+    "source": "https://oldschool.runescape.wiki/w/Birdhouse"
+  },
+  "patches": [
+    { "id": "herb", "name": "Herb", "crops": [
+      { "name": "Any herb seed", "stage_minutes": 20, "stages": 4 }
+    ]},
+    { "id": "flower", "name": "Flower", "crops": [
+      { "name": "Any flower seed", "stage_minutes": 5, "stages": 4 }
+    ]},
+    { "id": "allotment", "name": "Allotment", "crops": [
+      { "name": "Potato, onion, cabbage, tomato", "stage_minutes": 10, "stages": 4 },
+      { "name": "Sweetcorn, strawberry", "stage_minutes": 10, "stages": 6 },
+      { "name": "Snape grass", "stage_minutes": 10, "stages": 7 },
+      { "name": "Watermelon", "stage_minutes": 10, "stages": 8 }
+    ]},
+    { "id": "hops", "name": "Hops", "crops": [
+      { "name": "Barley, hammerstone", "stage_minutes": 10, "stages": 4 },
+      { "name": "Asgarnian, jute", "stage_minutes": 10, "stages": 5 },
+      { "name": "Yanillian", "stage_minutes": 10, "stages": 6 },
+      { "name": "Krandorian", "stage_minutes": 10, "stages": 7 },
+      { "name": "Wildblood", "stage_minutes": 10, "stages": 8 },
+      { "name": "Flax", "stage_minutes": 20, "stages": 3 },
+      { "name": "Hemp", "stage_minutes": 20, "stages": 4 },
+      { "name": "Cotton", "stage_minutes": 20, "stages": 5 }
+    ]},
+    { "id": "bush", "name": "Bush", "crops": [
+      { "name": "Redberry", "stage_minutes": 20, "stages": 5 },
+      { "name": "Cadavaberry", "stage_minutes": 20, "stages": 6 },
+      { "name": "Dwellberry", "stage_minutes": 20, "stages": 7 },
+      { "name": "Jangerberry", "stage_minutes": 20, "stages": 8 }
+    ]},
+    { "id": "tree", "name": "Tree", "crops": [
+      { "name": "Oak", "stage_minutes": 40, "stages": 4 },
+      { "name": "Willow", "stage_minutes": 40, "stages": 6 },
+      { "name": "Maple", "stage_minutes": 40, "stages": 8 },
+      { "name": "Yew", "stage_minutes": 40, "stages": 10 },
+      { "name": "Magic", "stage_minutes": 40, "stages": 12 }
+    ]},
+    { "id": "fruit-tree", "name": "Fruit tree", "crops": [
+      { "name": "Any fruit tree", "stage_minutes": 160, "stages": 6 }
+    ]},
+    { "id": "cactus", "name": "Cactus", "crops": [
+      { "name": "Cactus", "stage_minutes": 80, "stages": 7, "computed": true }
+    ]},
+    { "id": "special", "name": "Special patches", "crops": [
+      { "name": "Giant seaweed", "stage_minutes": 10, "stages": 4 },
+      { "name": "Mushroom", "stage_minutes": 40, "stages": 6 },
+      { "name": "Belladonna", "stage_minutes": 80, "stages": 4 },
+      { "name": "Calquat", "stage_minutes": 160, "stages": 8 },
+      { "name": "Celastrus", "stage_minutes": 160, "stages": 5 },
+      { "name": "Redwood", "stage_minutes": 640, "stages": 10 },
+      { "name": "Hespori", "stage_minutes": 640, "stages": 3 }
+    ]}
+  ]
+}

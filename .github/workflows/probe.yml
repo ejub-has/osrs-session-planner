@@ -1,0 +1,32 @@
+name: Probe upstreams
+
+# One-off diagnostics, run manually. Records, from a GitHub runner:
+#   - whether the hiscores, Grand Exchange price API and wiki API send CORS headers for the Pages origin
+#   - raw rendered HTML of the wiki pages the parsers target (fixtures for parser tests)
+# Output is force-pushed to the `probe-results` branch so it can be read with plain git.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python tools/probe.py --out "$RUNNER_TEMP/probe-out"
+      - name: Publish results to probe-results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan probe-results
+          git rm -rf . --quiet
+          cp -r "$RUNNER_TEMP/probe-out/." .
+          git add -A
+          git commit -m "probe results $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --force origin probe-results

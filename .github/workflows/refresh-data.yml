@@ -1,0 +1,63 @@
+name: Refresh data
+
+# Builds data/catalog.json (and audits data/gear.json) from the OSRS Wiki, commits it, then redeploys the site.
+#   weekly (Monday)   full: money making guides, training pages, gear audit; only pages with a new wiki revision are fetched
+#   other days        gp:   money making guide index only, so GP/hr, category and intensity stay current
+#   manual            choose a mode (full, gp or gear)
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+    - cron: "43 4 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to refresh"
+        type: choice
+        options: [full, gp, gear]
+        default: full
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '17 4 * * 1' && 'full' || 'gp') }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r tools/requirements.txt
+      - name: Parser tests
+        run: python -m unittest discover -s . -t . -p "test_*.py"
+      - name: Build data (${{ env.MODE }})
+        run: python -m tools.build_catalog --mode "$MODE"
+      - name: Keep the build report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: data/build-report.json
+          if-no-files-found: ignore
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all data
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "data: refresh ($MODE)"
+            git push
+            # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start the deploy explicitly.
+            gh workflow run pages.yml --ref "${GITHUB_REF_NAME}"
+          fi

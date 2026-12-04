@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "source": "sample",
+    "generated_at": "2026-12-03T00:00:00Z",
+    "banner": "Sample data: four methods copied by hand from the wiki on 2026-12-03. Run the \"Refresh data\" workflow to load the full catalog.",
+    "license": "Content from the Old School RuneScape Wiki, CC BY-NC-SA 3.0",
+    "skills": ["Fishing"]
+  },
+  "xp": [
+    {
+      "id": "fishing-fly-fishing-afk",
+      "type": "xp",
+      "skill": "Fishing",
+      "name": "Fly fishing (AFK)",
+      "min_level": 20,
+      "max_level": null,
+      "xp_hr": 30000,
+      "xp_hr_by_level": [[20, 13000], [30, 25000], [40, 30000]],
+      "gp_hr": null,
+      "members": true,
+      "requirements": {
+        "skills": [{ "skill": "Fishing", "level": 20 }],
+        "quests": [], "diaries": [],
+        "items": ["Fly fishing rod", "Feathers"],
+        "other": []
+      },
+      "notes": "Rates at levels 20, 30 and 40 only (sample rows).",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training"
+    },
+    {
+      "id": "fishing-fly-fishing-3tick",
+      "type": "xp",
+      "skill": "Fishing",
+      "name": "Fly fishing (3-tick)",
+      "min_level": 20,
+      "max_level": null,
+      "xp_hr": 53000,
+      "xp_hr_by_level": [[20, 23000], [30, 45000], [40, 53000]],
+      "gp_hr": null,
+      "members": true,
+      "requirements": {
+        "skills": [{ "skill": "Fishing", "level": 20 }],
+        "quests": [], "diaries": [],
+        "items": ["Fly fishing rod", "Feathers"],
+        "other": []
+      },
+      "notes": "Rates at levels 20, 30 and 40 only (sample rows). 3-tick methods are high intensity.",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training"
+    },
+    {
+      "id": "fishing-monkfish",
+      "type": "xp",
+      "skill": "Fishing",
+      "name": "Monkfish",
+      "min_level": 62,
+      "max_level": null,
+      "xp_hr": 35800,
+      "gp_hr": 28310,
+      "members": true,
+      "requirements": {
+        "skills": [{ "skill": "Fishing", "level": 62 }],
+        "quests": ["Swan Song"], "diaries": [],
+        "items": [],
+        "other": []
+      },
+      "notes": "Sample row: level 62, 35,800 XP/hr, 28,310 GP/hr.",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training"
+    }
+  ],
+  "gp": [
+    {
+      "id": "killing-vorkath-dhcb",
+      "type": "gp",
+      "name": "Killing Vorkath (Dragon hunter crossbow)",
+      "gp_hr": 3561172,
+      "category": "Combat",
+      "intensity": null,
+      "members": true,
+      "style": "ranged",
+      "requirements": {
+        "skills": [
+          { "skill": "Ranged", "level": 90, "kind": "recommended" },
+          { "skill": "Defence", "level": 80, "kind": "recommended" },
+          { "skill": "Prayer", "level": 74, "kind": "recommended" },
+          { "skill": "Construction", "level": 82, "kind": "recommended" }
+        ],
+        "quests": ["Dragon Slayer II"],
+        "diaries": [],
+        "items": ["Dragon hunter crossbow", "Ruby dragon bolts (e)", "Diamond dragon bolts (e)", "Salve amulet"],
+        "other": ["Construction 82 for the Ornate rejuvenation pool", "Rune pouch", "Teleports"]
+      },
+      "assumption": "Profit assumes 30 kills per hour; up to 33 is possible with maxed stats and gear.",
+      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_Vorkath_(Dragon_hunter_crossbow)",
+      "strategy_url": "https://oldschool.runescape.wiki/w/Vorkath/Strategies"
+    }
+  ]
+}

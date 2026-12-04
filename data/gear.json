@@ -1,0 +1,1078 @@
+{
+ "meta": {
+  "curated": true,
+  "reviewed": "2026-12-03",
+  "note": "Ladders are a general best-first ranking, not a per-boss calculation. Skill requirements are checked against the wiki by the Refresh data workflow."
+ },
+ "styles": {
+  "melee": {
+   "label": "Melee",
+   "slots": {
+    "weapon": [
+     {
+      "name": "Scythe of vitur",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 80
+       }
+      ],
+      "two_handed": true,
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Osmumten's fang",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 82
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ghrazi rapier",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Abyssal tentacle",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Abyssal whip",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Dragon scimitar",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 60
+       }
+      ],
+      "notes": [
+       "Quest: Monkey Madness I"
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "shield": [
+     {
+      "name": "Avernic defender",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Dragon defender",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 60
+       },
+       {
+        "skill": "Defence",
+        "level": 60
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Rune defender",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 40
+       },
+       {
+        "skill": "Defence",
+        "level": 40
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "head": [
+     {
+      "name": "Torva full helm",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Neitiznot faceguard",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Helm of neitiznot",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 55
+       }
+      ],
+      "notes": [
+       "Quest: The Fremennik Isles"
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Berserker helm",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 45
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "cape": [
+     {
+      "name": "Infernal cape",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Fire cape",
+      "reqs": [],
+      "reqs_source": "curated"
+     }
+    ],
+    "neck": [
+     {
+      "name": "Amulet of rancour",
+      "reqs": [
+       {
+        "skill": "Hitpoints",
+        "level": 90
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Amulet of torture",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Amulet of fury",
+      "reqs": [],
+      "reqs_source": "curated"
+     }
+    ],
+    "body": [
+     {
+      "name": "Torva platebody",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Bandos chestplate",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 65
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Fighter torso",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 40
+       }
+      ],
+      "notes": [
+       "Minigame: Barbarian Assault"
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "legs": [
+     {
+      "name": "Torva platelegs",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Bandos tassets",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 65
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Rune platelegs",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 40
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "hands": [
+     {
+      "name": "Ferocious gloves",
+      "reqs": [
+       {
+        "skill": "Attack",
+        "level": 80
+       },
+       {
+        "skill": "Defence",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Barrows gloves",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 41
+       }
+      ],
+      "notes": [
+       "Quest: Recipe for Disaster"
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "feet": [
+     {
+      "name": "Primordial boots",
+      "reqs": [
+       {
+        "skill": "Strength",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Bandos boots",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 65
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Dragon boots",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 60
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Rune boots",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 40
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "ring": [
+     {
+      "name": "Berserker ring (i)",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ring of suffering (i)",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Warrior ring",
+      "reqs": [],
+      "reqs_source": "curated"
+     }
+    ]
+   }
+  },
+  "ranged": {
+   "label": "Ranged",
+   "slots": {
+    "weapon": [
+     {
+      "name": "Twisted bow",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 85
+       }
+      ],
+      "two_handed": true,
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Bow of faerdhinen",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 80
+       }
+      ],
+      "notes": [
+       "Quest: Song of the Elves"
+      ],
+      "two_handed": true,
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Toxic blowpipe",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Zaryte crossbow",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Armadyl crossbow",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Dragon hunter crossbow",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 65
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Rune crossbow",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 61
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "shield": [
+     {
+      "name": "Twisted buckler",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "head": [
+     {
+      "name": "Masori mask (f)",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 80
+       },
+       {
+        "skill": "Defence",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Armadyl helmet",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Karil's coif",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Robin hood hat",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 40
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "cape": [
+     {
+      "name": "Ava's assembler",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 70
+       }
+      ],
+      "notes": [
+       "Quest: Dragon Slayer II"
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ava's accumulator",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 50
+       }
+      ],
+      "notes": [
+       "Quest: Animal Magnetism"
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ava's attractor",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 30
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "neck": [
+     {
+      "name": "Necklace of anguish",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Amulet of fury",
+      "reqs": [],
+      "reqs_source": "curated"
+     }
+    ],
+    "body": [
+     {
+      "name": "Masori body (f)",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 80
+       },
+       {
+        "skill": "Defence",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Armadyl chestplate",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Karil's leathertop",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "legs": [
+     {
+      "name": "Masori chaps (f)",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 80
+       },
+       {
+        "skill": "Defence",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Armadyl chainskirt",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Karil's leatherskirt",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "hands": [
+     {
+      "name": "Zaryte vambraces",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 80
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Barrows gloves",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 41
+       }
+      ],
+      "notes": [
+       "Quest: Recipe for Disaster"
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "feet": [
+     {
+      "name": "Pegasian boots",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Dragon boots",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 60
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Snakeskin boots",
+      "reqs": [
+       {
+        "skill": "Ranged",
+        "level": 30
+       },
+       {
+        "skill": "Defence",
+        "level": 30
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "ring": [
+     {
+      "name": "Archers ring (i)",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ring of suffering (i)",
+      "reqs": [],
+      "reqs_source": "curated"
+     }
+    ]
+   }
+  },
+  "magic": {
+   "label": "Magic",
+   "slots": {
+    "weapon": [
+     {
+      "name": "Tumeken's shadow",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 85
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Sanguinesti staff",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Kodai wand",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Trident of the swamp",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Staff of the dead",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "shield": [
+     {
+      "name": "Arcane spirit shield",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       },
+       {
+        "skill": "Prayer",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Mage's book",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 60
+       }
+      ],
+      "notes": [
+       "Quest: Mage Arena"
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "head": [
+     {
+      "name": "Ancestral hat",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 65
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Virtus mask",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ahrim's hood",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Infinity hat",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 50
+       },
+       {
+        "skill": "Defence",
+        "level": 25
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "cape": [
+     {
+      "name": "Imbued saradomin cape",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 60
+       }
+      ],
+      "notes": [
+       "Quest: Mage Arena II"
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "neck": [
+     {
+      "name": "Occult necklace",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Amulet of fury",
+      "reqs": [],
+      "reqs_source": "curated"
+     }
+    ],
+    "body": [
+     {
+      "name": "Ancestral robe top",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 65
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Virtus robe top",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ahrim's robetop",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Infinity top",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 50
+       },
+       {
+        "skill": "Defence",
+        "level": 25
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "legs": [
+     {
+      "name": "Ancestral robe bottom",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 65
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Virtus robe bottom",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ahrim's robeskirt",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Infinity bottoms",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 50
+       },
+       {
+        "skill": "Defence",
+        "level": 25
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "hands": [
+     {
+      "name": "Tormented bracelet",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Barrows gloves",
+      "reqs": [
+       {
+        "skill": "Defence",
+        "level": 41
+       }
+      ],
+      "notes": [
+       "Quest: Recipe for Disaster"
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "feet": [
+     {
+      "name": "Eternal boots",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 75
+       },
+       {
+        "skill": "Defence",
+        "level": 75
+       }
+      ],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Infinity boots",
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 50
+       },
+       {
+        "skill": "Defence",
+        "level": 25
+       }
+      ],
+      "reqs_source": "curated"
+     }
+    ],
+    "ring": [
+     {
+      "name": "Seers ring (i)",
+      "reqs": [],
+      "reqs_source": "curated"
+     },
+     {
+      "name": "Ring of suffering (i)",
+      "reqs": [],
+      "reqs_source": "curated"
+     }
+    ]
+   }
+  }
+ }
+}

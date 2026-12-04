@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSRS session planner</title>
+  <meta name="description" content="Look up an Old School RuneScape account and see which XP methods, money makers and gear it can use, with farm run and birdhouse timers.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121a1e'/%3E%3Cpath d='M7 22l5-12 4 8 3-5 6 9z' fill='%234fb8d0'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23e0b043'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    try {
+      var p = JSON.parse(localStorage.getItem("osrs.prefs.v1") || "{}");
+      if (p.theme === "light" || p.theme === "dark") document.documentElement.setAttribute("data-theme", p.theme);
+      else if (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.setAttribute("data-theme", "light");
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to results</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M5 24l7-15 5 10 4-7 6 12z" fill="var(--xp)"/><circle cx="24" cy="8" r="3.2" fill="var(--gp)"/></svg>
+      <span>Session planner</span>
+    </div>
+    <form id="lookup" class="lookup" autocomplete="off" role="search">
+      <label class="sr" for="rsn">Player name</label>
+      <input id="rsn" name="rsn" type="text" maxlength="14" spellcheck="false" autocapitalize="off" placeholder="Look up a player">
+      <button type="submit" class="btn primary">Look up</button>
+    </form>
+    <div id="recent" class="recent" aria-label="Recent lookups"></div>
+    <button id="theme" class="btn ghost" type="button" aria-label="Switch colour theme">Theme</button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="shell">
+    <aside class="side" aria-label="Account">
+      <section id="account" class="card account"></section>
+      <section id="quests" class="card quests"></section>
+    </aside>
+
+    <main class="main">
+      <nav class="tabs" role="tablist" aria-label="Planner sections">
+        <button role="tab" id="tab-xp" data-action="tab" data-tab="xp" aria-controls="view">XP methods</button>
+        <button role="tab" id="tab-gp" data-action="tab" data-tab="gp" aria-controls="view">GP methods</button>
+        <button role="tab" id="tab-gear" data-action="tab" data-tab="gear" aria-controls="view">Gear</button>
+        <button role="tab" id="tab-runs" data-action="tab" data-tab="runs" aria-controls="view">Runs</button>
+      </nav>
+      <section id="toolbar" class="toolbar"></section>
+      <section id="view" class="view" role="tabpanel" tabindex="-1"></section>
+    </main>
+  </div>
+
+  <aside id="drawer" class="drawer" aria-label="Method details" hidden></aside>
+
+  <footer class="foot">
+    <p id="freshness"></p>
+    <p>Method data comes from the <a href="https://oldschool.runescape.wiki/" rel="noopener">Old School RuneScape Wiki</a> under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="noopener">CC BY-NC-SA 3.0</a>. This tool only reads public data and never touches the game client. It is not affiliated with Jagex.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

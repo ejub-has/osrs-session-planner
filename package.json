@@ -1,0 +1,12 @@
+{
+  "name": "osrs-session-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Account-aware OSRS XP, GP and gear planner with farm and birdhouse timers.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
