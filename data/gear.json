@@ -1,8 +1,15 @@
 {
  "meta": {
   "curated": true,
-  "reviewed": "2026-12-03",
-  "note": "Ladders are a general best-first ranking, not a per-boss calculation. Skill requirements are checked against the wiki by the Refresh data workflow."
+  "reviewed": "2026-12-04",
+  "note": "Ladders are a general best-first ranking, not a per-boss calculation. Skill requirements are checked against the wiki by the Refresh data workflow.",
+  "audited_at": "2026-12-04T03:37:56Z",
+  "audit": {
+   "confirmed": 46,
+   "corrected": 19,
+   "unparsed": 20,
+   "missing_pages": 0
+  }
  },
  "styles": {
   "melee": {
@@ -15,10 +22,14 @@
        {
         "skill": "Attack",
         "level": 80
+       },
+       {
+        "skill": "Strength",
+        "level": 90
        }
       ],
       "two_handed": true,
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Osmumten's fang",
@@ -28,17 +39,17 @@
         "level": 82
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Ghrazi rapier",
       "reqs": [
        {
         "skill": "Attack",
-        "level": 75
+        "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Abyssal tentacle",
@@ -48,7 +59,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Abyssal whip",
@@ -58,7 +69,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Dragon scimitar",
@@ -87,21 +98,17 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Dragon defender",
       "reqs": [
        {
-        "skill": "Attack",
-        "level": 60
-       },
-       {
         "skill": "Defence",
         "level": 60
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Rune defender",
@@ -115,7 +122,7 @@
         "level": 40
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "head": [
@@ -127,7 +134,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Neitiznot faceguard",
@@ -137,7 +144,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Helm of neitiznot",
@@ -150,7 +157,7 @@
       "notes": [
        "Quest: The Fremennik Isles"
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Berserker helm",
@@ -184,12 +191,17 @@
         "level": 90
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Amulet of torture",
-      "reqs": [],
-      "reqs_source": "curated"
+      "reqs": [
+       {
+        "skill": "Hitpoints",
+        "level": 75
+       }
+      ],
+      "reqs_source": "wiki"
      },
      {
       "name": "Amulet of fury",
@@ -206,7 +218,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Bandos chestplate",
@@ -216,7 +228,7 @@
         "level": 65
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Fighter torso",
@@ -229,7 +241,7 @@
       "notes": [
        "Minigame: Barbarian Assault"
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "legs": [
@@ -241,7 +253,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Bandos tassets",
@@ -251,7 +263,7 @@
         "level": 65
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Rune platelegs",
@@ -261,7 +273,7 @@
         "level": 40
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "hands": [
@@ -277,7 +289,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Barrows gloves",
@@ -306,7 +318,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Bandos boots",
@@ -316,7 +328,7 @@
         "level": 65
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Dragon boots",
@@ -326,7 +338,7 @@
         "level": 60
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Rune boots",
@@ -336,7 +348,7 @@
         "level": 40
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "ring": [
@@ -371,7 +383,7 @@
        }
       ],
       "two_handed": true,
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Bow of faerdhinen",
@@ -379,13 +391,17 @@
        {
         "skill": "Ranged",
         "level": 80
+       },
+       {
+        "skill": "Agility",
+        "level": 70
        }
       ],
       "notes": [
        "Quest: Song of the Elves"
       ],
       "two_handed": true,
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Toxic blowpipe",
@@ -395,7 +411,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Zaryte crossbow",
@@ -405,7 +421,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Armadyl crossbow",
@@ -415,17 +431,17 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Dragon hunter crossbow",
       "reqs": [
        {
         "skill": "Ranged",
-        "level": 65
+        "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Rune crossbow",
@@ -435,7 +451,7 @@
         "level": 61
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "shield": [
@@ -451,7 +467,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "head": [
@@ -467,7 +483,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Armadyl helmet",
@@ -481,7 +497,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Karil's coif",
@@ -505,7 +521,7 @@
         "level": 40
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "cape": [
@@ -520,7 +536,7 @@
       "notes": [
        "Quest: Dragon Slayer II"
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Ava's accumulator",
@@ -549,8 +565,13 @@
     "neck": [
      {
       "name": "Necklace of anguish",
-      "reqs": [],
-      "reqs_source": "curated"
+      "reqs": [
+       {
+        "skill": "Hitpoints",
+        "level": 75
+       }
+      ],
+      "reqs_source": "wiki"
      },
      {
       "name": "Amulet of fury",
@@ -571,7 +592,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Armadyl chestplate",
@@ -585,7 +606,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Karil's leathertop",
@@ -615,7 +636,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Armadyl chainskirt",
@@ -629,7 +650,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Karil's leatherskirt",
@@ -653,9 +674,13 @@
        {
         "skill": "Ranged",
         "level": 80
+       },
+       {
+        "skill": "Defence",
+        "level": 45
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Barrows gloves",
@@ -684,7 +709,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Dragon boots",
@@ -694,7 +719,7 @@
         "level": 60
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Snakeskin boots",
@@ -737,37 +762,37 @@
         "level": 85
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Sanguinesti staff",
       "reqs": [
        {
         "skill": "Magic",
-        "level": 75
+        "level": 82
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Kodai wand",
       "reqs": [
        {
         "skill": "Magic",
-        "level": 75
+        "level": 80
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Trident of the swamp",
       "reqs": [
        {
         "skill": "Magic",
-        "level": 75
+        "level": 78
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Staff of the dead",
@@ -775,9 +800,13 @@
        {
         "skill": "Magic",
         "level": 75
+       },
+       {
+        "skill": "Attack",
+        "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      }
     ],
     "shield": [
@@ -785,15 +814,19 @@
       "name": "Arcane spirit shield",
       "reqs": [
        {
-        "skill": "Magic",
+        "skill": "Defence",
         "level": 75
+       },
+       {
+        "skill": "Magic",
+        "level": 65
        },
        {
         "skill": "Prayer",
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Mage's book",
@@ -806,7 +839,7 @@
       "notes": [
        "Quest: Mage Arena"
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "head": [
@@ -822,35 +855,31 @@
         "level": 65
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Virtus mask",
       "reqs": [
        {
         "skill": "Magic",
-        "level": 75
+        "level": 78
        },
        {
         "skill": "Defence",
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Ahrim's hood",
       "reqs": [
        {
         "skill": "Magic",
-        "level": 70
-       },
-       {
-        "skill": "Defence",
-        "level": 70
+        "level": 1
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Infinity hat",
@@ -864,7 +893,7 @@
         "level": 25
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "cape": [
@@ -885,8 +914,13 @@
     "neck": [
      {
       "name": "Occult necklace",
-      "reqs": [],
-      "reqs_source": "curated"
+      "reqs": [
+       {
+        "skill": "Magic",
+        "level": 70
+       }
+      ],
+      "reqs_source": "wiki"
      },
      {
       "name": "Amulet of fury",
@@ -907,21 +941,21 @@
         "level": 65
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Virtus robe top",
       "reqs": [
        {
         "skill": "Magic",
-        "level": 75
+        "level": 78
        },
        {
         "skill": "Defence",
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Ahrim's robetop",
@@ -949,7 +983,7 @@
         "level": 25
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "legs": [
@@ -965,21 +999,21 @@
         "level": 65
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Virtus robe bottom",
       "reqs": [
        {
         "skill": "Magic",
-        "level": 75
+        "level": 78
        },
        {
         "skill": "Defence",
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki"
      },
      {
       "name": "Ahrim's robeskirt",
@@ -1007,14 +1041,19 @@
         "level": 25
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "hands": [
      {
       "name": "Tormented bracelet",
-      "reqs": [],
-      "reqs_source": "curated"
+      "reqs": [
+       {
+        "skill": "Hitpoints",
+        "level": 75
+       }
+      ],
+      "reqs_source": "wiki"
      },
      {
       "name": "Barrows gloves",
@@ -1043,7 +1082,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Infinity boots",
@@ -1057,7 +1096,7 @@
         "level": 25
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "ring": [

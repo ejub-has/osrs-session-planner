@@ -1,0 +1,206 @@
+{
+ "confirmed": 46,
+ "corrected": [
+  {
+   "item": "Scythe of vitur",
+   "curated": {
+    "Attack": 80
+   },
+   "wiki": {
+    "Attack": 80,
+    "Strength": 90
+   }
+  },
+  {
+   "item": "Ghrazi rapier",
+   "curated": {
+    "Attack": 75
+   },
+   "wiki": {
+    "Attack": 80
+   }
+  },
+  {
+   "item": "Dragon defender",
+   "curated": {
+    "Attack": 60,
+    "Defence": 60
+   },
+   "wiki": {
+    "Defence": 60
+   }
+  },
+  {
+   "item": "Amulet of torture",
+   "curated": {},
+   "wiki": {
+    "Hitpoints": 75
+   }
+  },
+  {
+   "item": "Bow of faerdhinen",
+   "curated": {
+    "Ranged": 80
+   },
+   "wiki": {
+    "Ranged": 80,
+    "Agility": 70
+   }
+  },
+  {
+   "item": "Dragon hunter crossbow",
+   "curated": {
+    "Ranged": 65
+   },
+   "wiki": {
+    "Ranged": 70
+   }
+  },
+  {
+   "item": "Necklace of anguish",
+   "curated": {},
+   "wiki": {
+    "Hitpoints": 75
+   }
+  },
+  {
+   "item": "Zaryte vambraces",
+   "curated": {
+    "Ranged": 80
+   },
+   "wiki": {
+    "Ranged": 80,
+    "Defence": 45
+   }
+  },
+  {
+   "item": "Sanguinesti staff",
+   "curated": {
+    "Magic": 75
+   },
+   "wiki": {
+    "Magic": 82
+   }
+  },
+  {
+   "item": "Kodai wand",
+   "curated": {
+    "Magic": 75
+   },
+   "wiki": {
+    "Magic": 80
+   }
+  },
+  {
+   "item": "Trident of the swamp",
+   "curated": {
+    "Magic": 75
+   },
+   "wiki": {
+    "Magic": 78
+   }
+  },
+  {
+   "item": "Staff of the dead",
+   "curated": {
+    "Magic": 75
+   },
+   "wiki": {
+    "Magic": 75,
+    "Attack": 75
+   }
+  },
+  {
+   "item": "Arcane spirit shield",
+   "curated": {
+    "Magic": 75,
+    "Prayer": 70
+   },
+   "wiki": {
+    "Defence": 75,
+    "Magic": 65,
+    "Prayer": 70
+   }
+  },
+  {
+   "item": "Virtus mask",
+   "curated": {
+    "Magic": 75,
+    "Defence": 75
+   },
+   "wiki": {
+    "Magic": 78,
+    "Defence": 75
+   }
+  },
+  {
+   "item": "Ahrim's hood",
+   "curated": {
+    "Magic": 70,
+    "Defence": 70
+   },
+   "wiki": {
+    "Magic": 1
+   }
+  },
+  {
+   "item": "Occult necklace",
+   "curated": {},
+   "wiki": {
+    "Magic": 70
+   }
+  },
+  {
+   "item": "Virtus robe top",
+   "curated": {
+    "Magic": 75,
+    "Defence": 75
+   },
+   "wiki": {
+    "Magic": 78,
+    "Defence": 75
+   }
+  },
+  {
+   "item": "Virtus robe bottom",
+   "curated": {
+    "Magic": 75,
+    "Defence": 75
+   },
+   "wiki": {
+    "Magic": 78,
+    "Defence": 75
+   }
+  },
+  {
+   "item": "Tormented bracelet",
+   "curated": {},
+   "wiki": {
+    "Hitpoints": 75
+   }
+  }
+ ],
+ "unparsed": [
+  "Dragon scimitar",
+  "Berserker helm",
+  "Infernal cape",
+  "Fire cape",
+  "Amulet of fury",
+  "Barrows gloves",
+  "Berserker ring (i)",
+  "Ring of suffering (i)",
+  "Warrior ring",
+  "Karil's coif",
+  "Ava's accumulator",
+  "Ava's attractor",
+  "Karil's leathertop",
+  "Karil's leatherskirt",
+  "Snakeskin boots",
+  "Archers ring (i)",
+  "Imbued saradomin cape",
+  "Ahrim's robetop",
+  "Ahrim's robeskirt",
+  "Seers ring (i)"
+ ],
+ "missing_pages": []
+}
