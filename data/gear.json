@@ -3,11 +3,11 @@
   "curated": true,
   "reviewed": "2026-12-04",
   "note": "Ladders are a general best-first ranking, not a per-boss calculation. Skill requirements are checked against the wiki by the Refresh data workflow.",
-  "audited_at": "2026-12-04T03:37:56Z",
+  "audited_at": "2026-12-04T03:43:31Z",
   "audit": {
-   "confirmed": 46,
-   "corrected": 19,
-   "unparsed": 20,
+   "confirmed": 72,
+   "disagreements": 0,
+   "unparsed": 13,
    "missing_pages": 0
   }
  },
@@ -29,7 +29,7 @@
        }
       ],
       "two_handed": true,
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Osmumten's fang",
@@ -49,7 +49,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Abyssal tentacle",
@@ -108,7 +108,7 @@
         "level": 60
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Rune defender",
@@ -167,7 +167,7 @@
         "level": 45
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "cape": [
@@ -201,7 +201,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Amulet of fury",
@@ -401,7 +401,7 @@
        "Quest: Song of the Elves"
       ],
       "two_handed": true,
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Toxic blowpipe",
@@ -441,7 +441,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Rune crossbow",
@@ -511,7 +511,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Robin hood hat",
@@ -571,7 +571,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Amulet of fury",
@@ -620,7 +620,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "legs": [
@@ -664,7 +664,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "hands": [
@@ -680,7 +680,7 @@
         "level": 45
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Barrows gloves",
@@ -733,7 +733,7 @@
         "level": 30
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "ring": [
@@ -772,7 +772,7 @@
         "level": 82
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Kodai wand",
@@ -782,7 +782,7 @@
         "level": 80
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Trident of the swamp",
@@ -792,7 +792,7 @@
         "level": 78
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Staff of the dead",
@@ -806,7 +806,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "shield": [
@@ -826,7 +826,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Mage's book",
@@ -869,17 +869,21 @@
         "level": 75
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Ahrim's hood",
       "reqs": [
        {
         "skill": "Magic",
-        "level": 1
+        "level": 70
+       },
+       {
+        "skill": "Defence",
+        "level": 70
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Infinity hat",
@@ -920,7 +924,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Amulet of fury",
@@ -955,7 +959,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Ahrim's robetop",
@@ -969,7 +973,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Infinity top",
@@ -1013,7 +1017,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Ahrim's robeskirt",
@@ -1027,7 +1031,7 @@
         "level": 70
        }
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Infinity bottoms",
@@ -1053,7 +1057,7 @@
         "level": 75
        }
       ],
-      "reqs_source": "wiki"
+      "reqs_source": "wiki-confirmed"
      },
      {
       "name": "Barrows gloves",

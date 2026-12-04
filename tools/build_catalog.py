@@ -33,8 +33,13 @@ def training_titles(skill: str) -> list[str]:
     return [f"Pay-to-play {skill} training", f"{skill} training"]
 
 
+# Bump when a parser changes what it extracts. Cached results carry the version they were parsed with, and a
+# result from another version is parsed again, so a fixed parser is never masked by an unchanged wiki revision.
+PARSER_VERSION = 2
+
+
 class CachedWiki:
-    """Fetches a page only when its revision differs from the cached parse result."""
+    """Fetches a page only when its revision and the parser version match the cached parse result."""
 
     def __init__(self, client: WikiClient, cache: dict[str, Any]) -> None:
         self.client = client
@@ -56,7 +61,7 @@ class CachedWiki:
         if revid is None:
             return None
         hit = self.cache.get(key)
-        if hit and hit.get("revid") == revid:
+        if hit and hit.get("revid") == revid and hit.get("v") == PARSER_VERSION:
             self.reused += 1
             return hit["result"], revid
         page = self.client.parse_page(title, section=section)
@@ -64,7 +69,7 @@ class CachedWiki:
             return None
         self.fetched += 1
         result = parse(page["html"])
-        self.cache[key] = {"revid": page["revid"] or revid, "result": result}
+        self.cache[key] = {"revid": page["revid"] or revid, "v": PARSER_VERSION, "result": result}
         return result, page["revid"] or revid
 
 

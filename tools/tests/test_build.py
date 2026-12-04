@@ -99,6 +99,21 @@ class BuildTests(unittest.TestCase):
             self.run_build(out, later, "--mode", "full")
             self.assertIn("Pay-to-play Fishing training", later.parse_calls())
 
+    def test_results_from_an_older_parser_are_parsed_again(self):
+        import tools.build_catalog as bc
+
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            self.run_build(out, FakeWiki(), "--mode", "full")
+            cache = json.loads((out / "build-cache.json").read_text())
+            self.assertTrue(all(e["v"] == bc.PARSER_VERSION for e in cache.values()))
+            for e in cache.values():
+                e["v"] = bc.PARSER_VERSION - 1
+            (out / "build-cache.json").write_text(json.dumps(cache))
+            later = FakeWiki()
+            self.run_build(out, later, "--mode", "full")
+            self.assertIn("Pay-to-play Fishing training", later.parse_calls())
+
     def test_gp_mode_keeps_existing_xp(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)

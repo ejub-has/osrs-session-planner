@@ -57,6 +57,9 @@ def extract_skill_levels(text: str) -> dict[str, int]:
         m = matches[i]
         kind = m.lastgroup
         if kind == "num":
+            if text[m.end():m.end() + 1] == "%":  # "+1% Magic damage" is a bonus, not a level
+                i += 1
+                continue
             level = int(m.group("num"))
             j, prev, skills = i + 1, m, []
             while j < len(matches) and matches[j].lastgroup in ("sep", "skill"):

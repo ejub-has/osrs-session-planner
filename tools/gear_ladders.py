@@ -2,8 +2,9 @@
 
 This is the one hand-maintained dataset in the project. The wiki has no single machine-readable
 "best in slot" list, so the ordering here is a general ranking, not a per-boss calculation. Skill
-requirements are curated from experience and then checked against the wiki by tools/audit_gear.py,
-which corrects any requirement it can parse unambiguously.
+requirements are checked against each item's wiki lead by the gear audit in tools/build_catalog.py. The audit
+only reports disagreements (data/gear-audit.json); a person changes values here after reading the wiki text.
+The 2026-12-04 audit found 18 requirements that differed from the wiki, and all 18 were updated from the lead text.
 
 Quests, diaries and minigames are notes only: they never decide whether an item counts as usable.
 """
@@ -30,16 +31,16 @@ LADDERS: dict[str, dict[str, Any]] = {
         "label": "Melee",
         "slots": {
             "weapon": [
-                item("Scythe of vitur", {"Attack": 80}, two_handed=True),
+                item("Scythe of vitur", {"Attack": 80, "Strength": 90}, two_handed=True),
                 item("Osmumten's fang", {"Attack": 82}),
-                item("Ghrazi rapier", {"Attack": 75}),
+                item("Ghrazi rapier", {"Attack": 80}),
                 item("Abyssal tentacle", {"Attack": 75}),
                 item("Abyssal whip", {"Attack": 70}),
                 item("Dragon scimitar", {"Attack": 60}, ["Quest: Monkey Madness I"]),
             ],
             "shield": [
                 item("Avernic defender", {"Attack": 70, "Defence": 70}),
-                item("Dragon defender", {"Attack": 60, "Defence": 60}),
+                item("Dragon defender", {"Defence": 60}),
                 item("Rune defender", {"Attack": 40, "Defence": 40}),
             ],
             "head": [
@@ -54,7 +55,7 @@ LADDERS: dict[str, dict[str, Any]] = {
             ],
             "neck": [
                 item("Amulet of rancour", {"Hitpoints": 90}),
-                item("Amulet of torture"),
+                item("Amulet of torture", {"Hitpoints": 75}),
                 item("Amulet of fury"),
             ],
             "body": [
@@ -89,11 +90,11 @@ LADDERS: dict[str, dict[str, Any]] = {
         "slots": {
             "weapon": [
                 item("Twisted bow", {"Ranged": 85}, two_handed=True),
-                item("Bow of faerdhinen", {"Ranged": 80}, ["Quest: Song of the Elves"], two_handed=True),
+                item("Bow of faerdhinen", {"Ranged": 80, "Agility": 70}, ["Quest: Song of the Elves"], two_handed=True),
                 item("Toxic blowpipe", {"Ranged": 75}),
                 item("Zaryte crossbow", {"Ranged": 80}),
                 item("Armadyl crossbow", {"Ranged": 70}),
-                item("Dragon hunter crossbow", {"Ranged": 65}),
+                item("Dragon hunter crossbow", {"Ranged": 70}),
                 item("Rune crossbow", {"Ranged": 61}),
             ],
             "shield": [
@@ -111,7 +112,7 @@ LADDERS: dict[str, dict[str, Any]] = {
                 item("Ava's attractor", {"Ranged": 30}),
             ],
             "neck": [
-                item("Necklace of anguish"),
+                item("Necklace of anguish", {"Hitpoints": 75}),
                 item("Amulet of fury"),
             ],
             "body": [
@@ -125,7 +126,7 @@ LADDERS: dict[str, dict[str, Any]] = {
                 item("Karil's leatherskirt", {"Ranged": 70, "Defence": 70}),
             ],
             "hands": [
-                item("Zaryte vambraces", {"Ranged": 80}),
+                item("Zaryte vambraces", {"Ranged": 80, "Defence": 45}),
                 item("Barrows gloves", {"Defence": 41}, ["Quest: Recipe for Disaster"]),
             ],
             "feet": [
@@ -144,18 +145,18 @@ LADDERS: dict[str, dict[str, Any]] = {
         "slots": {
             "weapon": [
                 item("Tumeken's shadow", {"Magic": 85}),
-                item("Sanguinesti staff", {"Magic": 75}),
-                item("Kodai wand", {"Magic": 75}),
-                item("Trident of the swamp", {"Magic": 75}),
-                item("Staff of the dead", {"Magic": 75}),
+                item("Sanguinesti staff", {"Magic": 82}),
+                item("Kodai wand", {"Magic": 80}),
+                item("Trident of the swamp", {"Magic": 78}),
+                item("Staff of the dead", {"Magic": 75, "Attack": 75}),
             ],
             "shield": [
-                item("Arcane spirit shield", {"Magic": 75, "Prayer": 70}),
+                item("Arcane spirit shield", {"Defence": 75, "Magic": 65, "Prayer": 70}),
                 item("Mage's book", {"Magic": 60}, ["Quest: Mage Arena"]),
             ],
             "head": [
                 item("Ancestral hat", {"Magic": 75, "Defence": 65}),
-                item("Virtus mask", {"Magic": 75, "Defence": 75}),
+                item("Virtus mask", {"Magic": 78, "Defence": 75}),
                 item("Ahrim's hood", {"Magic": 70, "Defence": 70}),
                 item("Infinity hat", {"Magic": 50, "Defence": 25}),
             ],
@@ -163,23 +164,23 @@ LADDERS: dict[str, dict[str, Any]] = {
                 item("Imbued saradomin cape", {"Magic": 60}, ["Quest: Mage Arena II"]),
             ],
             "neck": [
-                item("Occult necklace"),
+                item("Occult necklace", {"Magic": 70}),
                 item("Amulet of fury"),
             ],
             "body": [
                 item("Ancestral robe top", {"Magic": 75, "Defence": 65}),
-                item("Virtus robe top", {"Magic": 75, "Defence": 75}),
+                item("Virtus robe top", {"Magic": 78, "Defence": 75}),
                 item("Ahrim's robetop", {"Magic": 70, "Defence": 70}),
                 item("Infinity top", {"Magic": 50, "Defence": 25}),
             ],
             "legs": [
                 item("Ancestral robe bottom", {"Magic": 75, "Defence": 65}),
-                item("Virtus robe bottom", {"Magic": 75, "Defence": 75}),
+                item("Virtus robe bottom", {"Magic": 78, "Defence": 75}),
                 item("Ahrim's robeskirt", {"Magic": 70, "Defence": 70}),
                 item("Infinity bottoms", {"Magic": 50, "Defence": 25}),
             ],
             "hands": [
-                item("Tormented bracelet"),
+                item("Tormented bracelet", {"Hitpoints": 75}),
                 item("Barrows gloves", {"Defence": 41}, ["Quest: Recipe for Disaster"]),
             ],
             "feet": [

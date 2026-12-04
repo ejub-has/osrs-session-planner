@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from bs4 import BeautifulSoup
@@ -106,6 +107,34 @@ class MmgIndexTests(unittest.TestCase):
         self.assertFalse(is_disambiguation(page("mmg_method_vorkath_dhcb.html")))
         self.assertIn(("Money making guide/Killing Vorkath (Dragon hunter crossbow)", "Killing Vorkath (Dragon hunter crossbow)"),
                       disambiguation_targets(html))
+
+
+class ItemLeadTests(unittest.TestCase):
+    """Real lead paragraphs captured 2026-12-04, including the ones the first gear audit got wrong."""
+
+    LEADS = json.loads(page("item_leads_excerpt.json"))
+
+    def reqs(self, name):
+        return parse_item_requirements("<div class='mw-parser-output'>" + "".join(self.LEADS[name]) + "</div>")
+
+    def test_must_have_wording(self):
+        self.assertEqual(self.reqs("Ahrim's hood"), {"Defence": 70, "Magic": 70})  # was read as Magic 1
+
+    def test_two_skills_joined_by_and(self):
+        self.assertEqual(self.reqs("Scythe of vitur"), {"Attack": 80, "Strength": 90})
+        self.assertEqual(self.reqs("Zaryte vambraces"), {"Ranged": 80, "Defence": 45})
+
+    def test_level_before_the_word_in(self):
+        self.assertEqual(self.reqs("Virtus mask"), {"Magic": 78, "Defence": 75})
+
+    def test_a_single_requirement_is_not_padded(self):
+        self.assertEqual(self.reqs("Dragon defender"), {"Defence": 60})
+
+    def test_enchant_requirement_is_not_an_equip_requirement(self):
+        self.assertEqual(self.reqs("Amulet of torture"), {"Hitpoints": 75})
+
+    def test_percentage_bonus_is_not_a_level(self):
+        self.assertEqual(extract_skill_levels("It provides +1% Magic damage."), {})
 
 
 class HubPageTests(unittest.TestCase):

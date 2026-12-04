@@ -6,6 +6,8 @@ import re
 from .common import extract_skill_levels, soup_of, text_of
 
 _WEAR = re.compile(r"\b(equip|equipped|wield|wielded|wear|worn)\b", re.I)
+# "requirements" (as in "higher level requirements to wear") does not state a level, so it is not matched.
+_NEED = re.compile(r"\b(requires?|requiring|required|must have|needs?)\b", re.I)
 
 
 def parse_item_requirements(html: str) -> dict[str, int] | None:
@@ -17,7 +19,7 @@ def parse_item_requirements(html: str) -> dict[str, int] | None:
     root = soup.select_one("div.mw-parser-output") or soup
     for p in root.find_all("p", limit=6):
         for sentence in re.split(r"(?<=[.!?])\s+", text_of(p)):
-            if _WEAR.search(sentence) and re.search(r"\brequir", sentence, re.I):
+            if _WEAR.search(sentence) and _NEED.search(sentence):
                 levels = extract_skill_levels(sentence)
                 if levels:
                     return levels
