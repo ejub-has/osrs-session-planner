@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import urllib.parse
 from pathlib import Path
@@ -96,6 +97,21 @@ def main() -> int:
         (out / "fixtures" / f"{slug(title)}.json").write_text(json.dumps(page), encoding="utf-8")
         report[f"fixture:{title}"] = {"revid": page["revid"], "chars": len(page["html"])}
         print(f"fixture {title}: {len(page['html'])} chars")
+
+    # Lead paragraphs of every gear item, so requirement wording can be reviewed offline (no HTML parser needed here).
+    try:
+        from tools.gear_ladders import build_gear_document
+
+        doc = build_gear_document("probe")
+        names = sorted({i["name"] for st in doc["styles"].values() for items in st["slots"].values() for i in items})
+        leads: dict[str, list[str] | None] = {}
+        for name in names:
+            page = client.parse_page(name, section=0)
+            leads[name] = None if page is None else re.findall(r"<p>.*?</p>", page["html"], flags=re.S)[:3]
+        (out / "gear_leads.json").write_text(json.dumps(leads), encoding="utf-8")
+        print(f"gear leads: {sum(1 for v in leads.values() if v)}/{len(names)} pages")
+    except Exception as err:  # noqa: BLE001
+        print(f"gear leads failed: {err}")
 
     (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return 0

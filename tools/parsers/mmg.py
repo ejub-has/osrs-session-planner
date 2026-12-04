@@ -122,15 +122,23 @@ def parse_mmg_index(html: str) -> tuple[list[dict[str, Any]], list[str]]:
 
 
 def is_disambiguation(html: str) -> bool:
-    low = html.lower()
-    return "may refer to" in low and "disambiguation" in low
+    """True for a hub page that only lists guides. A method page (it has an mmg-table) never is one, even if
+    its text mentions the word, which happened for a real guide on 2026-12-04."""
+    soup = soup_of(html)
+    if soup.select_one("table.mmg-table"):
+        return False
+    if soup.select_one("table.disambig"):
+        return True
+    first = soup.find("p")
+    return bool(first and "may refer to" in text_of(first).lower())
 
 
 def disambiguation_targets(html: str) -> list[tuple[str, str]]:
-    """(title, display name) of every guide a disambiguation page points to."""
+    """(title, display name) of every guide a hub page lists. Only the page's own bullet list counts; links in
+    navigation boxes further down the page are ignored."""
     soup = soup_of(html)
     out: list[tuple[str, str]] = []
-    for a in soup.select("div.mw-parser-output li a[href]"):
+    for a in soup.select("div.mw-parser-output > ul > li a[href]"):
         title = title_from_href(a["href"])
         if title and title.startswith(MMG_PREFIX) and (title, guide_name(title)) not in out:
             out.append((title, guide_name(title)))

@@ -90,6 +90,7 @@ def build_gp(wiki: CachedWiki, full: bool, warnings: list[str], max_pages: int) 
     if full:
         wiki.prime([r["title"] for r in rows][:max_pages])
     entries: list[dict[str, Any]] = []
+    listed = {r["title"] for r in rows}
     for row in rows[:max_pages]:
         url = wiki_url(row["title"])
         cached = wiki.cache.get(row["title"])
@@ -100,7 +101,10 @@ def build_gp(wiki: CachedWiki, full: bool, warnings: list[str], max_pages: int) 
         elif cached:
             detail = cached.get("result")
         if detail and detail.get("variants"):
+            # A hub page: replace it with its variants, except those the index already lists as rows of their own.
             for vt, vname in detail["variants"]:
+                if vt in listed:
+                    continue
                 vgot = wiki.get(vt, lambda html, t=vt: _method_payload(html, t)) if full else None
                 vdetail = (vgot[0] if vgot else (wiki.cache.get(vt) or {}).get("result"))
                 if vdetail and vdetail.get("detail"):
@@ -111,7 +115,11 @@ def build_gp(wiki: CachedWiki, full: bool, warnings: list[str], max_pages: int) 
     for e in entries:
         if e["gp_hr"] is None:
             warnings.append(f"No GP/hr found for {e['name']}.")
-    return sorted((e for e in entries if e["gp_hr"] is not None), key=lambda e: -e["gp_hr"])
+    best: dict[str, dict[str, Any]] = {}
+    for e in entries:
+        if e["gp_hr"] is not None and (e["id"] not in best or e["gp_hr"] > best[e["id"]]["gp_hr"]):
+            best[e["id"]] = e
+    return sorted(best.values(), key=lambda e: -e["gp_hr"])
 
 
 def _method_payload(html: str, title: str) -> dict[str, Any]:
@@ -149,10 +157,15 @@ def _training_payload(html: str, skill: str, url: str) -> dict[str, Any]:
 
 
 def audit_gear(wiki: CachedWiki, doc: dict[str, Any]) -> dict[str, Any]:
-    """Checks every curated requirement against the item page lead; the wiki wins when it states something."""
+    """Compares every curated requirement with the item page lead. Report only: curated values are never overwritten.
+
+    The first real audit (2026-12-04) showed that a lead sentence can omit one of two requirements or mention
+    another item's level, so automatic corrections were wrong for some items (for example Ahrim's hood read as
+    Magic 1). Disagreements are written to gear-audit.json for a person to adjudicate.
+    """
     names = sorted({i["name"] for style in doc["styles"].values() for items in style["slots"].values() for i in items})
     wiki.prime(names)
-    report: dict[str, Any] = {"confirmed": 0, "corrected": [], "unparsed": [], "missing_pages": []}
+    report: dict[str, Any] = {"confirmed": 0, "disagreements": [], "unparsed": [], "missing_pages": []}
     parsed: dict[str, dict[str, int] | None] = {}
     for name in names:
         got = wiki.get(name, lambda html: {"reqs": parse_item_requirements(html)}, section=0)
@@ -165,18 +178,18 @@ def audit_gear(wiki: CachedWiki, doc: dict[str, Any]) -> dict[str, Any]:
         for items in style["slots"].values():
             for item in items:
                 wiki_reqs = parsed.get(item["name"])
-                if not wiki_reqs:
-                    if item["name"] not in report["missing_pages"] and item["name"] not in report["unparsed"]:
-                        report["unparsed"].append(item["name"])
-                    continue
                 curated = {r["skill"]: r["level"] for r in item["reqs"]}
-                if curated == wiki_reqs:
+                if item["name"] in report["missing_pages"]:
+                    continue
+                if not wiki_reqs:
+                    if item["name"] not in report["unparsed"]:
+                        report["unparsed"].append(item["name"])
+                elif curated == wiki_reqs:
+                    if item.get("reqs_source") != "wiki-confirmed":
+                        report["confirmed"] += 1
                     item["reqs_source"] = "wiki-confirmed"
-                    report["confirmed"] += 1
-                else:
-                    report["corrected"].append({"item": item["name"], "curated": curated, "wiki": wiki_reqs})
-                    item["reqs"] = [{"skill": s, "level": lv} for s, lv in wiki_reqs.items()]
-                    item["reqs_source"] = "wiki"
+                elif not any(d["item"] == item["name"] for d in report["disagreements"]):
+                    report["disagreements"].append({"item": item["name"], "curated": curated, "wiki": wiki_reqs})
     doc["meta"]["audited_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     doc["meta"]["audit"] = {k: (v if isinstance(v, int) else len(v)) for k, v in report.items()}
     return report
@@ -239,7 +252,7 @@ def main(argv: list[str] | None = None, client: WikiClient | None = None) -> int
         report = audit_gear(wiki, doc)
         write_json(out / "gear.json", doc)
         write_json(out / "gear-audit.json", report)
-        print(f"Gear: {report['confirmed']} confirmed, {len(report['corrected'])} corrected, "
+        print(f"Gear: {report['confirmed']} confirmed, {len(report['disagreements'])} disagree, "
               f"{len(report['unparsed'])} unparsed, {len(report['missing_pages'])} missing pages.")
 
     write_json(cache_path, cache)

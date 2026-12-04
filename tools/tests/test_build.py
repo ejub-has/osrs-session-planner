@@ -125,15 +125,16 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(json.loads((out / "catalog.json").read_text()), {"keep": "me"})
             self.assertFalse(json.loads((out / "build-report.json").read_text())["ok"])
 
-    def test_gear_audit_corrects_and_confirms(self):
+    def test_gear_audit_reports_disagreements_without_overwriting(self):
         doc = build_catalog.build_gear_document("2026-12-03")
         item = next(i for s in doc["styles"].values() for items in s["slots"].values() for i in items if i["name"] == "Masori body (f)")
         item["reqs"] = [{"skill": "Ranged", "level": 70}, {"skill": "Defence", "level": 80}]  # wrong on purpose
         wiki = build_catalog.CachedWiki(make_client(FakeWiki()), {})
         report = build_catalog.audit_gear(wiki, doc)
-        self.assertEqual([c["item"] for c in report["corrected"]], ["Masori body (f)"])
-        self.assertEqual({r["skill"]: r["level"] for r in item["reqs"]}, {"Ranged": 80, "Defence": 80})
-        self.assertEqual(item["reqs_source"], "wiki")
+        self.assertEqual([c["item"] for c in report["disagreements"]], ["Masori body (f)"])
+        self.assertEqual(report["disagreements"][0]["wiki"], {"Ranged": 80, "Defence": 80})
+        self.assertEqual({r["skill"]: r["level"] for r in item["reqs"]}, {"Ranged": 70, "Defence": 80})  # curated value kept
+        self.assertEqual(item["reqs_source"], "curated")
         self.assertIn("Twisted bow", report["missing_pages"])
         boots = next(i for st in doc["styles"].values() for items in st["slots"].values() for i in items if i["name"] == "Dragon boots")
         self.assertEqual(boots["reqs_source"], "wiki-confirmed")

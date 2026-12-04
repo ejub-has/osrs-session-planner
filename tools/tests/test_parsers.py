@@ -108,6 +108,22 @@ class MmgIndexTests(unittest.TestCase):
                       disambiguation_targets(html))
 
 
+class HubPageTests(unittest.TestCase):
+    def test_method_page_mentioning_the_phrase_is_not_a_hub(self):
+        # A real guide was misread as a hub on 2026-12-04 and pulled in every link of the navigation box.
+        html = page("mmg_method_vorkath_dhcb.html").replace("</div>", "<p>This guide may refer to disambiguation pages.</p></div>")
+        self.assertFalse(is_disambiguation(html))
+
+    def test_only_the_pages_own_list_counts(self):
+        html = (
+            "<div class='mw-parser-output'><p>Money making guide/X may refer to:</p>"
+            "<ul><li><a href='/w/Money_making_guide/A'>A</a></li></ul>"
+            "<div class='navbox'><ul><li><a href='/w/Money_making_guide/B'>B</a></li></ul></div></div>"
+        )
+        self.assertTrue(is_disambiguation(html))
+        self.assertEqual(disambiguation_targets(html), [("Money making guide/A", "A")])
+
+
 class MmgMethodTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
