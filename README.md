@@ -101,7 +101,8 @@ browser tests (`tests/e2e/run_e2e.py` needs Playwright).
 - Skill requirements on money making guides follow the wiki's wording: a skill group marked "recommended", or qualified
   by "for <thing>", is shown as recommended and does not block qualification.
 - Gear requirements were curated by hand and are checked against item pages by the `full` and `gear` modes;
-  `reqs_source` records whether an item was `curated`, `wiki-confirmed` or corrected from the `wiki`.
+  `reqs_source` records whether an item is `curated` or `wiki-confirmed`. The audit only reports differences
+  (`data/gear-audit.json`); it never overwrites the curated ladder.
 - GP/hr is the wiki's published figure for the day of the snapshot, not a live price calculation.
 - Timers and ticked quests live in the browser's local storage, so they do not sync between devices.
 - Sailing is the 24th skill in the live hiscores JSON (after Construction), as the probe confirmed.
