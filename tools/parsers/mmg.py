@@ -121,6 +121,11 @@ def parse_mmg_index(html: str) -> tuple[list[dict[str, Any]], list[str]]:
     return unique, warnings
 
 
+def is_ironman_only(row: dict) -> bool:
+    """Guides filed under the Ironman category exist only for ironman accounts; this planner is for regular ones."""
+    return str(row.get("category") or "").strip().lower() == "ironman"
+
+
 def is_disambiguation(html: str) -> bool:
     """True for a hub page that only lists guides. A method page (it has an mmg-table) never is one, even if
     its text mentions the word, which happened for a real guide on 2026-12-04."""

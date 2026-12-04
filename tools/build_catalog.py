@@ -19,7 +19,8 @@ from typing import Any, Callable
 from .gear_ladders import build_gear_document
 from .parsers.items import parse_item_requirements
 from .parsers.mmg import (
-    MMG_PREFIX, disambiguation_targets, is_disambiguation, mmg_entry, parse_mmg_index, parse_mmg_method,
+    MMG_PREFIX, disambiguation_targets, is_disambiguation, is_ironman_only, mmg_entry, parse_mmg_index,
+    parse_mmg_method,
 )
 from .parsers.training import parse_training_page
 from .wikiapi import WikiClient, wiki_url
@@ -97,6 +98,8 @@ def build_gp(wiki: CachedWiki, full: bool, warnings: list[str], max_pages: int) 
     entries: list[dict[str, Any]] = []
     listed = {r["title"] for r in rows}
     for row in rows[:max_pages]:
+        if is_ironman_only(row):
+            continue
         url = wiki_url(row["title"])
         cached = wiki.cache.get(row["title"])
         detail = None

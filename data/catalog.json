@@ -14,7 +14,7 @@
    "Woodcutting"
   ],
   "counts": {
-   "gp": 502,
+   "gp": 501,
    "xp": 76
   },
   "warnings": [
@@ -11617,46 +11617,6 @@
    "assumption": "Assumes 3500 hides per hour",
    "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Tanning_black_dragonhide",
    "strategy_url": null
-  },
-  {
-   "id": "making-elemental-battlestaves-ironman",
-   "type": "gp",
-   "name": "Making elemental battlestaves (Ironman)",
-   "gp_hr": 1006635,
-   "category": "Ironman",
-   "subcategory": null,
-   "intensity": "Moderate",
-   "members": true,
-   "style": null,
-   "requirements": {
-    "skills": [
-     {
-      "skill": "Crafting",
-      "level": 58
-     },
-     {
-      "skill": "Magic",
-      "level": 60
-     }
-    ],
-    "quests": [],
-    "diaries": [],
-    "items": [
-     "Enough Coins to purchase a decent supply of battlestaves, or available staves from other sources",
-     "Unpowered orbs",
-     "Cosmic runes",
-     "Air staff / Air runes for Air battlestaves",
-     "Amulet of glory or an amulet of glory (mounted)"
-    ],
-    "other": [
-     "Paddewwa teleport (tablet) and looting bag for closer teleports and longer trips.",
-     "Ring of dueling to restore run energy and Games necklaces for resetting at Corporeal beast"
-    ]
-   },
-   "assumption": "Assumes 525 orbs charged per hour",
-   "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Making_elemental_battlestaves_(Ironman)",
-   "strategy_url": null,
-   "notes": "Experience per hour: Magic 39,900, Crafting 72,188"
   },
   {
    "id": "killing-lizardman-shamans-settlement-or-temple",

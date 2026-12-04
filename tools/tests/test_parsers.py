@@ -137,6 +137,15 @@ class ItemLeadTests(unittest.TestCase):
         self.assertEqual(extract_skill_levels("It provides +1% Magic damage."), {})
 
 
+class IronmanTests(unittest.TestCase):
+    def test_ironman_category_is_excluded(self):
+        from tools.parsers.mmg import is_ironman_only
+
+        self.assertTrue(is_ironman_only({"category": "Ironman"}))
+        self.assertFalse(is_ironman_only({"category": "Skilling"}))
+        self.assertFalse(is_ironman_only({"category": None}))
+
+
 class HubPageTests(unittest.TestCase):
     def test_method_page_mentioning_the_phrase_is_not_a_hub(self):
         # A real guide was misread as a hub on 2026-12-04 and pulled in every link of the navigation box.
