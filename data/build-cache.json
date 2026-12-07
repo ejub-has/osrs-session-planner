@@ -1754,7 +1754,7 @@
   }
  },
  "Money making guide/Killing Araxxor": {
-  "revid": 15417824,
+  "revid": 15427578,
   "v": 2,
   "result": {
    "detail": {
@@ -1818,22 +1818,22 @@
       "Food & Potions: Divine super combat potions, Divine ranging potions, Super restores or Prayer potions, Anglerfish, Extended anti-venom+"
      ]
     },
-    "profit": 5088797,
+    "profit": 4633428,
     "xp": [
      {
       "skill": "Combat level",
-      "xp_hr": 283392
+      "xp_hr": 264910
      },
      {
       "skill": "Hitpoints",
-      "xp_hr": 94228
+      "xp_hr": 88083
      },
      {
       "skill": "Slayer",
-      "xp_hr": 82545
+      "xp_hr": 77161
      }
     ],
-    "assumption": "Assumes 46 kills per hour",
+    "assumption": "Assumes 43 kills per hour",
     "strategy_url": "https://oldschool.runescape.wiki/w/Araxxor/Strategies",
     "style": "melee"
    },
@@ -2973,7 +2973,7 @@
   }
  },
  "Money making guide/Killing the Alchemical Hydra": {
-  "revid": 15358701,
+  "revid": 15427725,
   "v": 2,
   "result": {
    "detail": {
@@ -3022,7 +3022,7 @@
       "for shortcuts)"
      ]
     },
-    "profit": 3779007,
+    "profit": 3769128,
     "xp": [
      {
       "skill": "Slayer",
@@ -7334,6 +7334,7 @@
  },
  "Money making guide/Making anchovy pizzas": {
   "revid": 14199425,
+  "v": 2,
   "result": {
    "detail": {
     "requirements": {
@@ -7346,12 +7347,12 @@
      "quests": [],
      "diaries": [],
      "items": [
-      "450,000",
+      "420,000",
       "+ recommended"
      ],
      "other": []
     },
-    "profit": -20000,
+    "profit": 80000,
     "xp": [
      {
       "skill": "Cooking",
@@ -8663,6 +8664,7 @@
  },
  "Money making guide/Stringing maple longbows": {
   "revid": 14355713,
+  "v": 2,
   "result": {
    "detail": {
     "requirements": {
@@ -8680,7 +8682,7 @@
      ],
      "other": []
     },
-    "profit": 40800,
+    "profit": 127200,
     "xp": [
      {
       "skill": "Fletching",
@@ -14254,7 +14256,7 @@
   }
  },
  "Money making guide/Crafting double astral runes (Teleport to Boat)": {
-  "revid": 15422981,
+  "revid": 15423966,
   "v": 2,
   "result": {
    "detail": {
@@ -14296,11 +14298,11 @@
      ],
      "other": []
     },
-    "profit": 3063242,
+    "profit": 3000406,
     "xp": [
      {
       "skill": "Runecraft",
-      "xp_hr": 57420
+      "xp_hr": 56550
      }
     ],
     "assumption": "Assumes 100 trips per hour",
@@ -18116,7 +18118,7 @@
   }
  },
  "Money making guide/Catching snowy knights": {
-  "revid": 15403671,
+  "revid": 15427730,
   "v": 2,
   "result": {
    "detail": {
@@ -18140,7 +18142,7 @@
       "Weight-reducing clothing (recommended)"
      ]
     },
-    "profit": 917282,
+    "profit": 920745,
     "xp": [
      {
       "skill": "Hunter",
@@ -19680,7 +19682,7 @@
   }
  },
  "Money making guide/Fletching ogre arrow shafts": {
-  "revid": 15014847,
+  "revid": 15427799,
   "v": 2,
   "result": {
    "detail": {
@@ -21564,28 +21566,39 @@
   }
  },
  "Money making guide/Collecting ruby rings": {
-  "revid": 15414469,
+  "revid": 15423913,
   "v": 2,
   "result": {
    "detail": {
     "requirements": {
-     "skills": [],
+     "skills": [
+      {
+       "skill": "Magic",
+       "level": 55,
+       "note": "(recommended)"
+      }
+     ],
      "quests": [],
      "diaries": [],
      "items": [
-      "Ruby Ring"
+      "Staff of fire and nature runes (if using High Level Alchemy)"
      ],
      "other": [
-      "Completed steps to obtain the",
-      "Robes of Ruin",
-      "."
+      "Completed the first step in obtaining the Robes of Ruin (see",
+      "its page",
+      ")."
      ]
     },
-    "profit": 242250,
-    "xp": [],
-    "assumption": "Assumes 250 rings per hour",
+    "profit": 315600,
+    "xp": [
+     {
+      "skill": "Magic",
+      "xp_hr": 19500
+     }
+    ],
+    "assumption": "Assumes 300 rings per hour",
     "strategy_url": null,
-    "style": null
+    "style": "magic"
    },
    "warnings": []
   }
@@ -22504,7 +22517,7 @@
   }
  },
  "Money making guide/Collecting eclipse red bottles": {
-  "revid": 15235896,
+  "revid": 15424140,
   "v": 2,
   "result": {
    "detail": {
@@ -22973,7 +22986,7 @@
   }
  },
  "Money making guide/Collecting chaos runes": {
-  "revid": 15423417,
+  "revid": 15424373,
   "v": 2,
   "result": {
    "detail": {
@@ -22999,7 +23012,7 @@
      ],
      "other": []
     },
-    "profit": 136500,
+    "profit": 145500,
     "xp": [],
     "assumption": "Assumes 1500 chaos runes per hour",
     "strategy_url": null,
@@ -26272,7 +26285,7 @@
   }
  },
  "Pay-to-play Mining training": {
-  "revid": 15423181,
+  "revid": 15427404,
   "v": 2,
   "result": {
    "methods": [
@@ -26918,7 +26931,7 @@
   }
  },
  "Pay-to-play Agility training": {
-  "revid": 15421837,
+  "revid": 15427641,
   "v": 2,
   "result": {
    "methods": [
@@ -26953,7 +26966,7 @@
      "skill": "Agility",
      "name": "Wilderness Agility Course",
      "min_level": 47,
-     "max_level": 62,
+     "max_level": 64,
      "xp_hr": 60000,
      "members": true,
      "requirements": {
@@ -26968,16 +26981,43 @@
       "items": [],
       "other": []
      },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Agility_training#Levels_47%E2%80%9362:_Wilderness_Agility_Course",
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Agility_training#Levels_47%E2%80%9364:_Wilderness_Agility_Course",
      "rate_source": "prose",
      "notes": "The Wilderness Agility Course offers the fastest experience rates from level 47 to 62. Level 52 is normally required to enter the course, but this can be boosted from level 47 with a summer pie. However, level 49 is required to pass the pipe obstacle, requiring occasional re-boosting if below. The e"
     },
     {
-     "id": "agility-hallowed-sepulchre-grand-coffin-62",
+     "id": "agility-prison-of-r-un-high-intensity-65",
+     "type": "xp",
+     "skill": "Agility",
+     "name": "Prison of Ræun (high intensity)",
+     "min_level": 65,
+     "max_level": 76,
+     "xp_hr": 70000,
+     "members": true,
+     "requirements": {
+      "skills": [
+       {
+        "skill": "Agility",
+        "level": 65
+       }
+      ],
+      "quests": [
+       "The Graveyard"
+      ],
+      "diaries": [],
+      "items": [],
+      "other": []
+     },
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Agility_training#Levels_65-71%2F76:_Prison_of_R%C3%A6un_(high_intensity)",
+     "rate_source": "prose",
+     "notes": "Unlocked by completing The Graveyard, the Prison of Ræun agility course provides two parallel paths for agility training, a high intensity and low intensity path. The high intensity path requires rapid, precise clicks over a large portion of the course, and provides around 70,000 experience per hour"
+    },
+    {
+     "id": "agility-hallowed-sepulchre-grand-coffin-72",
      "type": "xp",
      "skill": "Agility",
      "name": "Hallowed Sepulchre (grand coffin)",
-     "min_level": 62,
+     "min_level": 72,
      "max_level": 99,
      "xp_hr": 98500,
      "members": true,
@@ -26985,7 +27025,7 @@
       "skills": [
        {
         "skill": "Agility",
-        "level": 62
+        "level": 72
        }
       ],
       "quests": [
@@ -26995,7 +27035,7 @@
       "items": [],
       "other": []
      },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Agility_training#Levels_62%E2%80%9399:_Hallowed_Sepulchre",
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Agility_training#Levels_72%2F77-99:_Hallowed_Sepulchre",
      "xp_hr_by_level": [
       [
        52,
@@ -27018,14 +27058,14 @@
        98500
       ]
      ],
-     "notes": "The Hallowed Sepulchre offers the fastest experience from level 62 onwards. In the Sepulchre, the player will need to run through each floor while avoiding various traps. Doing so as quickly as possible requires good practice and timing, especially on the later floors. To access the Hallowed Sepulch"
+     "notes": "Unlocked by completing Sins of the Father, the Hallowed Sepulchre offers the fastest Agility experience in the game. Players will need to run through each floor while avoiding various timing-based traps. Doing so as quickly as possible requires good practice and timing, especially on the later floor"
     },
     {
-     "id": "agility-hallowed-sepulchre-f4-f5-looting-62",
+     "id": "agility-hallowed-sepulchre-f4-f5-looting-72",
      "type": "xp",
      "skill": "Agility",
      "name": "Hallowed Sepulchre (F4–F5 looting)",
-     "min_level": 62,
+     "min_level": 72,
      "max_level": 99,
      "xp_hr": 85800,
      "members": true,
@@ -27033,7 +27073,7 @@
       "skills": [
        {
         "skill": "Agility",
-        "level": 62
+        "level": 72
        }
       ],
       "quests": [
@@ -27043,7 +27083,7 @@
       "items": [],
       "other": []
      },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Agility_training#Levels_62%E2%80%9399:_Hallowed_Sepulchre",
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Agility_training#Levels_72%2F77-99:_Hallowed_Sepulchre",
      "xp_hr_by_level": [
       [
        77,
@@ -27054,7 +27094,7 @@
        85800
       ]
      ],
-     "notes": "The Hallowed Sepulchre offers the fastest experience from level 62 onwards. In the Sepulchre, the player will need to run through each floor while avoiding various traps. Doing so as quickly as possible requires good practice and timing, especially on the later floors. To access the Hallowed Sepulch"
+     "notes": "Unlocked by completing Sins of the Father, the Hallowed Sepulchre offers the fastest Agility experience in the game. Players will need to run through each floor while avoiding various timing-based traps. Doing so as quickly as possible requires good practice and timing, especially on the later floor"
     },
     {
      "id": "agility-rooftop-agility-courses-1",
@@ -27378,7 +27418,7 @@
   }
  },
  "Pay-to-play Ranged training": {
-  "revid": 15423432,
+  "revid": 15424465,
   "v": 2,
   "result": {
    "methods": [
@@ -27655,159 +27695,10 @@
   }
  },
  "Pay-to-play Magic training": {
-  "revid": 15415233,
+  "revid": 15427833,
   "v": 2,
   "result": {
    "methods": [
-    {
-     "id": "magic-enchanting-bolts-4",
-     "type": "xp",
-     "skill": "Magic",
-     "name": "Enchanting bolts",
-     "min_level": 4,
-     "max_level": 99,
-     "xp_hr": 533500,
-     "members": true,
-     "requirements": {
-      "skills": [
-       {
-        "skill": "Magic",
-        "level": 4
-       }
-      ],
-      "quests": [],
-      "diaries": [],
-      "items": [],
-      "other": []
-     },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_4%E2%80%9355%2F99:_Enchanting_bolts",
-     "xp_hr_by_level": [
-      [
-       4,
-       49500
-      ],
-      [
-       7,
-       93500
-      ],
-      [
-       24,
-       159500
-      ],
-      [
-       27,
-       203500
-      ],
-      [
-       29,
-       181500
-      ],
-      [
-       49,
-       324500
-      ],
-      [
-       57,
-       368500
-      ],
-      [
-       68,
-       429000
-      ],
-      [
-       87,
-       533500
-      ]
-     ],
-     "notes": "Enchanting gem-tipped bolts using the Enchant Crossbow Bolt spell is one of the fastest ways to train magic and can be done while running or doing other activities. Each cast enchants a set of 10 bolts, and is automatically done every 3 ticks for 10 sets. With accurate timing, players can speed up t"
-    },
-    {
-     "id": "magic-enchanting-bolts-table-2-4",
-     "type": "xp",
-     "skill": "Magic",
-     "name": "Enchanting bolts (table 2)",
-     "min_level": 4,
-     "max_level": 99,
-     "xp_hr": 533500,
-     "members": true,
-     "requirements": {
-      "skills": [
-       {
-        "skill": "Magic",
-        "level": 4
-       }
-      ],
-      "quests": [],
-      "diaries": [],
-      "items": [],
-      "other": []
-     },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_4%E2%80%9355%2F99:_Enchanting_bolts",
-     "xp_hr_by_level": [
-      [
-       4,
-       49500
-      ],
-      [
-       7,
-       93500
-      ],
-      [
-       24,
-       159500
-      ],
-      [
-       27,
-       203500
-      ],
-      [
-       29,
-       181500
-      ],
-      [
-       49,
-       324500
-      ],
-      [
-       57,
-       368500
-      ],
-      [
-       68,
-       429000
-      ],
-      [
-       87,
-       533500
-      ]
-     ],
-     "notes": "Enchanting gem-tipped bolts using the Enchant Crossbow Bolt spell is one of the fastest ways to train magic and can be done while running or doing other activities. Each cast enchants a set of 10 bolts, and is automatically done every 3 ticks for 10 sets. With accurate timing, players can speed up t"
-    },
-    {
-     "id": "magic-lvl-1-enchant-7",
-     "type": "xp",
-     "skill": "Magic",
-     "name": "Lvl-1 Enchant",
-     "min_level": 7,
-     "max_level": 21,
-     "xp_hr": 32000,
-     "members": true,
-     "requirements": {
-      "skills": [
-       {
-        "skill": "Magic",
-        "level": 7
-       }
-      ],
-      "quests": [],
-      "diaries": [],
-      "items": [],
-      "other": []
-     },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_7%E2%80%9321:_Lvl-1_Enchant",
-     "rate_source": "prose",
-     "notes": "From level 7 to 21, enchant sapphire or opal jewellery by using the Lvl-1 Enchant spell. The spell can be cast manually every 3 ticks, and each cast gives 17.5 experience. Players can gain up to around 32,000 experience per hour. It will take 250 casts to get from level 7 to 21. Another option is to"
-    },
     {
      "id": "magic-low-level-alchemy-21",
      "type": "xp",
@@ -27831,7 +27722,7 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_21%E2%80%9355:_Low_Level_Alchemy",
      "rate_source": "prose",
-     "notes": "At level 21, cast Low Level Alchemy (also known as \"low alching\") to convert items into coins. The spell can be cast every 3 ticks, and each cast gives 31 experience. This method can be done while doing other activities, such as questing, training Agility, or while running. Cast Low Level Alchemy on"
+     "notes": "At level 21, cast Low Level Alchemy (also known as \"low alching\") to convert items into coins. The spell gives 31 experience and can be cast every 3 ticks, which gives around 60,000 experience per hour when standing still. This can be done while doing other activities, such as questing, training Agi"
     },
     {
      "id": "magic-splashing-combat-spells-1",
@@ -27851,7 +27742,7 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_1%E2%80%9355:_Splashing_combat_spells",
      "rate_source": "prose",
-     "notes": "Splashing combat spells on weak monsters offers very slow experience, but only requires player input once every 20 minutes. To splash, attack an NPC while wearing equipment that gives at least -64 Magic attack bonus. Although no damage is dealt, players will still gain the base experience from casti"
+     "notes": "For more information, see Splashing/Guide. Splashing combat spells on weak monsters offers very slow experience, but only requires player input once every 20 minutes (as opposed to every 10 minutes at Gemstone Crab). To splash, attack an NPC while wearing equipment that gives at least -64 Magic atta"
     },
     {
      "id": "magic-grand-library-of-great-kourend-20",
@@ -27921,7 +27812,7 @@
        222750
       ]
      ],
-     "notes": "This minigame, which involves finding and delivering the requested books to characters in the Arceuus Library, offers fantastic experience rates without spending any runes. Each book delivered provides XP equivalent to 15 times the player's magic level (for reference, a genie lamp provides XP that i"
+     "notes": "This activity, which involves finding and delivering an NPC's requested book in the Arceuus Library, offers competitive experience rates without spending any runes. Each book delivered provides XP equal to 15 times the player's magic level. However, this method de facto requires the use of the Koure"
     },
     {
      "id": "magic-camelot-teleport-45",
@@ -27947,6 +27838,130 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_45%E2%80%9355:_Camelot_Teleport",
      "rate_source": "prose",
      "notes": "Repeatedly casting Camelot Teleport offers around 80,000 experience per hour, with 55.5 experience per cast. Training from level 45 to 55 requires a total of 1,895 law runes, which costs −221,715 assuming a staff of air is equipped."
+    },
+    {
+     "id": "magic-enchanting-bolts-4",
+     "type": "xp",
+     "skill": "Magic",
+     "name": "Enchanting bolts",
+     "min_level": 4,
+     "max_level": 99,
+     "xp_hr": 533500,
+     "members": true,
+     "requirements": {
+      "skills": [
+       {
+        "skill": "Magic",
+        "level": 4
+       }
+      ],
+      "quests": [],
+      "diaries": [],
+      "items": [],
+      "other": []
+     },
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_4%E2%80%9355%2F99:_Enchanting_bolts",
+     "xp_hr_by_level": [
+      [
+       4,
+       49500
+      ],
+      [
+       7,
+       93500
+      ],
+      [
+       24,
+       159500
+      ],
+      [
+       27,
+       203500
+      ],
+      [
+       29,
+       181500
+      ],
+      [
+       49,
+       324500
+      ],
+      [
+       57,
+       368500
+      ],
+      [
+       68,
+       429000
+      ],
+      [
+       87,
+       533500
+      ]
+     ],
+     "notes": "Enchanting gem-tipped bolts via the Enchant Crossbow Bolt spell is one of the fastest ways to train magic; players can gain 200k experience per hour at level 27 Magic and 325k per hour at level 49. Each cast enchants a set of 10 bolts, and is automatically done every 3 ticks for 10 sets. With accura"
+    },
+    {
+     "id": "magic-enchanting-bolts-table-2-4",
+     "type": "xp",
+     "skill": "Magic",
+     "name": "Enchanting bolts (table 2)",
+     "min_level": 4,
+     "max_level": 99,
+     "xp_hr": 533500,
+     "members": true,
+     "requirements": {
+      "skills": [
+       {
+        "skill": "Magic",
+        "level": 4
+       }
+      ],
+      "quests": [],
+      "diaries": [],
+      "items": [],
+      "other": []
+     },
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_4%E2%80%9355%2F99:_Enchanting_bolts",
+     "xp_hr_by_level": [
+      [
+       4,
+       49500
+      ],
+      [
+       7,
+       93500
+      ],
+      [
+       24,
+       159500
+      ],
+      [
+       27,
+       203500
+      ],
+      [
+       29,
+       181500
+      ],
+      [
+       49,
+       324500
+      ],
+      [
+       57,
+       368500
+      ],
+      [
+       68,
+       429000
+      ],
+      [
+       87,
+       533500
+      ]
+     ],
+     "notes": "Enchanting gem-tipped bolts via the Enchant Crossbow Bolt spell is one of the fastest ways to train magic; players can gain 200k experience per hour at level 27 Magic and 325k per hour at level 49. Each cast enchants a set of 10 bolts, and is automatically done every 3 ticks for 10 sets. With accura"
     },
     {
      "id": "magic-high-level-alchemy-55",
@@ -27999,10 +28014,10 @@
      "notes": "After completing the Desert Treasure I quest, the player unlocks Ancient Magicks. The burst and barrage spells on this spellbook can be used to kill multiple monsters at once in multi-combat areas. This offers very fast experience, but can be somewhat expensive depending on the spell used and the mo"
     },
     {
-     "id": "magic-cure-me-71",
+     "id": "magic-cure-me-at-araxtyes-71",
      "type": "xp",
      "skill": "Magic",
-     "name": "Cure Me",
+     "name": "Cure Me at Araxtyes",
      "min_level": 71,
      "max_level": null,
      "xp_hr": 414000,
@@ -28011,7 +28026,7 @@
       "skills": [
        {
         "skill": "Magic",
-        "level": 74
+        "level": 71
        }
       ],
       "quests": [],
@@ -28019,34 +28034,9 @@
       "items": [],
       "other": []
      },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_71%2B_Cure_Me",
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_71%2B_Cure_Me_at_Araxtyes",
      "rate_source": "prose",
-     "notes": "Starting at level 71 Magic, or as early as level 65 with access to boosts, casting Cure Me from the Lunar spellbook can achieve up to 414,000 experience per hour optimally, costing −3,846,000 per hour, not including Prayer potions. Cure Me can be cast once every game tick (0.6 seconds), and the Arax"
-    },
-    {
-     "id": "magic-potion-share-81",
-     "type": "xp",
-     "skill": "Magic",
-     "name": "Potion share",
-     "min_level": 81,
-     "max_level": null,
-     "xp_hr": 140000,
-     "members": true,
-     "requirements": {
-      "skills": [
-       {
-        "skill": "Magic",
-        "level": 81
-       }
-      ],
-      "quests": [],
-      "diaries": [],
-      "items": [],
-      "other": []
-     },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_81%2B_Potion_share",
-     "rate_source": "prose",
-     "notes": "Starting at level 81 Magic, or earlier with access to boosts, casting Stat Restore Pot Share from the Lunar spellbook can achieve up to around 140,000 experience per hour optimally, costing −534,750 per hour, assuming a Mud battlestaff or similar is used to save runes. This method also needs a secon"
+     "notes": "Starting at level 71 Magic (or level 65 with expensive boosts) casting Cure Me from the Lunar spellbook can achieve up to 414,000 experience per hour with good focus, but costs −3,762,000 per hour. Cure Me can be cast once every game tick (0.6 seconds), and the Araxytes in the Morytania Spider Cave "
     },
     {
      "id": "magic-profitable-methods-7",
@@ -28174,7 +28164,7 @@
   }
  },
  "Abyssal tentacle#0": {
-  "revid": 15416541,
+  "revid": 15427676,
   "v": 2,
   "result": {
    "reqs": {
@@ -28192,7 +28182,7 @@
   }
  },
  "Ahrim's hood#0": {
-  "revid": 15411957,
+  "revid": 15424653,
   "v": 2,
   "result": {
    "reqs": {
@@ -28222,7 +28212,7 @@
   }
  },
  "Amulet of fury#0": {
-  "revid": 15386872,
+  "revid": 15424705,
   "v": 2,
   "result": {
    "reqs": null
@@ -28394,7 +28384,7 @@
   }
  },
  "Barrows gloves#0": {
-  "revid": 15420847,
+  "revid": 15427005,
   "v": 2,
   "result": {
    "reqs": null
@@ -28599,7 +28589,7 @@
   }
  },
  "Kodai wand#0": {
-  "revid": 15413050,
+  "revid": 15427647,
   "v": 2,
   "result": {
    "reqs": {
@@ -28937,6 +28927,130 @@
     "Ranged": 80,
     "Defence": 45
    }
+  }
+ },
+ "Money making guide/Dismantling bracelets of ethereum": {
+  "revid": 14918242,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "24,900,000.00",
+      "+"
+     ],
+     "other": [
+      "Please note that a large portion of the time, this method isn't profitable as bracelets of ether fluctuate between 43,000 coins and 44,000 coins, and the 250 revenant ether fluctuate between 150 and 180 coins each."
+     ]
+    },
+    "profit": 374500,
+    "xp": [],
+    "assumption": "Assumes 3500 bracelets per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Fletching moonlight antler bolts": {
+  "revid": 15131902,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Fletching",
+       "level": 72
+      }
+     ],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "5,000,000 + recommended",
+      "Chisel"
+     ],
+     "other": []
+    },
+    "profit": 307800,
+    "xp": [
+     {
+      "skill": "Fletching",
+      "xp_hr": 21600
+     }
+    ],
+    "assumption": "Assumes 1800 antlers per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Cutting amethyst arrowtips": {
+  "revid": 14925398,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Crafting",
+       "level": 85
+      }
+     ],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "10,000,000 + recommended",
+      "Chisel",
+      "Amethysts"
+     ],
+     "other": []
+    },
+    "profit": 192500,
+    "xp": [],
+    "assumption": null,
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Crafting diamond bracelets": {
+  "revid": 15356032,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Crafting",
+       "level": 58
+      }
+     ],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "Bracelet mould required",
+      "Weight-reducing clothing recommended"
+     ],
+     "other": []
+    },
+    "profit": 129600,
+    "xp": [
+     {
+      "skill": "Crafting",
+      "xp_hr": 114000
+     }
+    ],
+    "assumption": "Assumes 1200 bracelets per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
   }
  }
 }
