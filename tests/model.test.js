@@ -131,3 +131,19 @@ test("search matches the wiki subcategory", () => {
   assert.equal(matchesQuery(entry, "combat mid"), true);
   assert.equal(matchesQuery(entry, "herblore"), false);
 });
+
+test("hoursToLevel uses the account's XP and the method rate", async () => {
+  const { hoursToLevel, formatHours } = await import("../js/model.js");
+  const { xpForLevel } = await import("../js/levels.js");
+  const account = { skills: { Fishing: { level: 70, xp: xpForLevel(70) } } };
+  const entry = { type: "xp", skill: "Fishing" };
+  const toNext = xpForLevel(71) - xpForLevel(70);
+  assert.equal(hoursToLevel(entry, account, toNext), 1);
+  assert.equal(hoursToLevel(entry, account, toNext * 2, 71), 0.5);
+  assert.equal(hoursToLevel(entry, account, 50000, 60), 0);
+  assert.ok(Math.abs(hoursToLevel(entry, account, 100000, 99) - (13034431 - xpForLevel(70)) / 100000) < 1e-9);
+  assert.equal(hoursToLevel(entry, null, 1000), null);
+  assert.equal(hoursToLevel({ type: "gp" }, account, 1000), null);
+  assert.equal(hoursToLevel(entry, account, 0), null);
+  assert.deepEqual([0.25, 3.21, 41.4, 0, null].map(formatHours), ["15 min", "3.2 h", "41 h", "done", "—"]);
+});

@@ -30,10 +30,19 @@ LEVELS = {
 }
 
 
+def xp_for_level(level: int) -> int:
+    points = 0
+    for lv in range(1, level):
+        points += int(lv + 300 * 2 ** (lv / 7))
+    return points // 4
+
+
 def hiscores_payload() -> dict:
     skills = [{"id": 0, "name": "Overall", "rank": 123456, "level": sum(LEVELS.values()), "xp": 40000000}]
     for i, (name, level) in enumerate(LEVELS.items(), start=1):
-        skills.append({"id": i, "name": name, "rank": 5000 * i, "level": level, "xp": 1000 * level * level})
+        # Halfway through the level, so time-to-next-level figures are realistic.
+        xp = (xp_for_level(level) + xp_for_level(level + 1)) // 2
+        skills.append({"id": i, "name": name, "rank": 5000 * i, "level": level, "xp": xp})
     return {"skills": skills, "activities": []}
 
 
@@ -120,6 +129,12 @@ def main() -> int:
         check(page.locator("#banner:not([hidden])").count() == 1, "sample-data banner is shown for non-wiki catalogs", failures)
         page.screenshot(path=str(OUT / "01-xp-desktop.png"))
 
+        first_time = page.locator("table.methods tbody tr").first.locator("td").nth(3).inner_text()
+        check("to " in first_time and "done" not in first_time, f"XP rows show the time to the next level ({' '.join(first_time.split())})", failures)
+        page.fill("input[data-bind='f.targetLevel']", "80")
+        check("to 80" in page.locator("table.methods tbody tr").first.inner_text(), "a target level changes the time column", failures)
+        page.fill("input[data-bind='f.targetLevel']", "")
+
         page.locator("table.methods tbody tr").nth(1).hover()
         check(page.locator(".sk[data-hl]").count() >= 1, "hovering a row highlights its required skills", failures)
 
@@ -148,6 +163,10 @@ def main() -> int:
         page.get_by_role("tab", name="Gear").click()
         page.wait_for_selector(".slot")
         check(page.locator(".item.best").count() >= 5, "gear tab marks the best usable item per slot", failures)
+        check(page.locator(".bis-table tbody tr").count() >= 8, "best-in-slot table has one row per slot", failures)
+        neck = page.locator(".bis-table tbody tr", has_text="neck").inner_text()
+        check("Amulet of torture" in neck and "Amulet of rancour" in neck and "Hitpoints 90 (you 88)" in neck,
+              "BiS table names the best usable neck and the next upgrade with its shortfall", failures)
         check(page.locator(".item.dim").count() > 0, "locked gear is greyed out", failures)
         page.screenshot(path=str(OUT / "04-gear.png"), full_page=True)
         page.get_by_role("button", name="Ranged").click()
@@ -178,6 +197,37 @@ def main() -> int:
         m.screenshot(path=str(OUT / "07-xp-mobile.png"))
         overflow = m.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
         check(not overflow, "no horizontal page overflow on a 390px screen", failures)
+
+        # Proxy saved in the browser: lookups go through it first.
+        px_ctx = browser.new_context(viewport={"width": 1440, "height": 900})  # own storage: the saved proxy must not leak
+        px = px_ctx.new_page()
+        px.route("**/data/catalog.json", lambda r: r.fulfill(status=200, content_type="application/json", body=catalog))
+        proxied = []
+        px.route("https://proxy.example.test/**", lambda r: (proxied.append(r.request.url), r.fulfill(
+            status=200, content_type="application/json", body=hs, headers={"access-control-allow-origin": "*"}))[1])
+        px.goto(base)
+        px.wait_for_selector("details.conn")
+        px.fill("#proxy-url", "https://proxy.example.test/")
+        px.fill("#rsn", "DemoAccount")
+        px.click("details.conn button[type=submit]")
+        px.wait_for_selector("#account .meta:has-text('via proxy')")
+        check(bool(proxied) and "player=DemoAccount" in proxied[0], "a proxy saved under Connection is used for lookups", failures)
+        px.screenshot(path=str(OUT / "09-connection.png"))
+        px_ctx.close()
+
+        # Real wiki catalog from data/ (not mocked): GP requirements render whole lines.
+        real = ctx.new_page()
+        real.on("pageerror", lambda e: errors.append(f"real pageerror: {e}"))
+        real.route("https://secure.runescape.com/**", lambda r: r.fulfill(
+            status=200, content_type="application/json", body=hs, headers={"access-control-allow-origin": "*"}))
+        real.goto(base + "?rsn=DemoAccount&tab=gp")
+        real.wait_for_selector("table.methods tbody tr")
+        check(real.locator("#banner:not([hidden])").count() == 0, "no sample banner with the real wiki catalog", failures)
+        real.screenshot(path=str(OUT / "10-gp-real.png"))
+        real.get_by_role("tab", name="XP methods").click()
+        real.wait_for_selector("table.methods tbody tr")
+        real.screenshot(path=str(OUT / "11-xp-real.png"))
+        real.close()
 
         # Error path: hiscores not found
         err = ctx.new_page()

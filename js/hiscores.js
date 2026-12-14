@@ -111,7 +111,9 @@ async function timedFetch(fetchImpl, url, timeoutMs) {
 }
 
 /**
- * Looks a player up. Tries the direct hiscores URL first, then the configured proxy.
+ * Looks a player up. With a proxy configured it is asked first (the official hiscores send no CORS header,
+ * so a direct browser request normally fails and only adds a console error and a delay); the direct URL is
+ * the fallback, so the app keeps working if the hiscores ever allow cross-origin reads or the proxy is down.
  * Throws LookupError with code: invalid-name | not-found | rate-limited | blocked | parse | upstream.
  */
 export async function fetchHiscores(input, options = {}) {
@@ -126,8 +128,8 @@ export async function fetchHiscores(input, options = {}) {
   const v = normalizeRsn(input);
   if (!v.ok) throw new LookupError("invalid-name", v.error);
 
-  const attempts = [{ via: "direct", url: directUrl(directBase, v.rsn) }];
-  if (proxyUrl) attempts.push({ via: "proxy", url: proxyRequestUrl(proxyUrl, v.rsn) });
+  const direct = { via: "direct", url: directUrl(directBase, v.rsn) };
+  const attempts = proxyUrl ? [{ via: "proxy", url: proxyRequestUrl(proxyUrl, v.rsn) }, direct] : [direct];
 
   let last = null;
   for (const attempt of attempts) {
@@ -156,6 +158,6 @@ export async function fetchHiscores(input, options = {}) {
     "blocked",
     proxyUrl
       ? "Could not reach the hiscores directly or through the configured proxy."
-      : "The browser could not reach the hiscores directly. A small proxy is needed; see the README section on hiscores access.",
+      : "The hiscores cannot be read from a browser without a proxy, and none is configured. Set one under Connection below, or see the README section on hiscores access.",
   );
 }

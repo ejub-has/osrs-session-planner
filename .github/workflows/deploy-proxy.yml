@@ -1,0 +1,40 @@
+name: Deploy hiscores proxy
+
+# Publishes proxy/cloudflare-worker.js as a Cloudflare Worker. Run manually after adding two repository secrets:
+#   CLOUDFLARE_API_TOKEN   an API token with the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  the account id shown on the Workers & Pages overview
+# The job prints the worker URL; put it in js/config.js as hiscoresProxyUrl and push.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check secrets
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets first."
+            exit 1
+          fi
+      - name: Proxy tests
+        run: node --test tests/worker.test.js
+      - name: Deploy
+        working-directory: proxy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          echo "Worker URL: ${url:-see log above}"
+          echo "### Hiscores proxy deployed" >> "$GITHUB_STEP_SUMMARY"
+          echo "Set \`hiscoresProxyUrl: \"${url}\"\` in js/config.js." >> "$GITHUB_STEP_SUMMARY"

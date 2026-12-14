@@ -2,9 +2,9 @@
 import { CONFIG } from "./config.js";
 import { SKILL_PANEL_ORDER } from "./levels.js";
 import { fetchHiscores, normalizeRsn, LookupError } from "./hiscores.js";
-import { buildRows, classifyEntry, DEFAULT_FILTERS } from "./model.js";
+import { buildRows, classifyEntry, DEFAULT_FILTERS, hoursToLevel, formatHours } from "./model.js";
 import { deficitLabel } from "./requirements.js";
-import { GEAR_STYLES, evaluateStyle, filterStyle, itemUrl, reqLabel } from "./gear.js";
+import { GEAR_STYLES, evaluateStyle, filterStyle, itemUrl, loadout, reqLabel } from "./gear.js";
 import { TimerStore, cropOptions, formatDuration, formatMinutes, isReady, readyAt, remainingMs } from "./timers.js";
 import { compact, full, clock, dateOnly } from "./format.js";
 import { toCsv, downloadText } from "./exporter.js";
@@ -60,6 +60,8 @@ const ctxFor = (tab) => ({
   mode: state.mode,
 });
 const persistFilters = () => save(storage, KEYS.filters, state.filters);
+// A proxy URL saved in this browser wins over js/config.js, so a deployment can be tested before it is committed.
+const proxyUrl = () => (/^https:\/\//i.test(prefs.proxyUrl ?? "") ? prefs.proxyUrl : CONFIG.hiscoresProxyUrl);
 const persistPrefs = () => save(storage, KEYS.prefs, prefs);
 
 function syncUrl() {
@@ -96,7 +98,7 @@ async function lookup(name) {
   try {
     const account = await fetchHiscores(v.rsn, {
       directBase: CONFIG.hiscoresDirectUrl,
-      proxyUrl: CONFIG.hiscoresProxyUrl,
+      proxyUrl: proxyUrl(),
     });
     if (state.pendingRsn !== v.rsn) return;
     state.account = account;
@@ -148,9 +150,26 @@ function renderAccount() {
         <button class="btn small" data-action="refresh" type="button">Refresh</button>
       </div>
       ${a.missingSkills.length ? `<p class="hint" style="margin-top:8px">The hiscores response had no entry for ${esc(a.missingSkills.join(", "))}; those show as level 1.</p>` : ""}` : "";
-  el.innerHTML = body + errorHtml + skills + meta;
+  el.innerHTML = body + errorHtml + skills + meta + connectionBox();
   renderQuests();
   renderFreshness();
+}
+
+function connectionBox() {
+  const current = proxyUrl();
+  const open = !current || (state.accountState === "error" && /proxy|browser/i.test(state.accountError));
+  const source = prefs.proxyUrl ? "saved in this browser" : current ? "from js/config.js" : "not set";
+  return `
+    <details class="conn" ${open ? "open" : ""}>
+      <summary>Connection</summary>
+      <p class="hint">The hiscores send no CORS header, so lookups go through your proxy (proxy/cloudflare-worker.js). Proxy: ${esc(source)}.</p>
+      <form class="conn-form" data-form="proxy">
+        <label class="sr" for="proxy-url">Proxy URL</label>
+        <input id="proxy-url" type="url" placeholder="https://your-worker.workers.dev" value="${esc(prefs.proxyUrl ?? "")}" spellcheck="false">
+        <button class="btn small" type="submit">Save</button>
+        ${prefs.proxyUrl ? `<button class="btn small" type="button" data-action="clear-proxy">Reset</button>` : ""}
+      </form>
+    </details>`;
 }
 
 function questNames() {
@@ -270,6 +289,7 @@ function renderToolbar() {
     <label class="check"><input type="checkbox" data-bind="f.windowOn" ${f.windowOn ? "checked" : ""}> Within last</label>
     <label class="field narrow"><input type="number" min="1" max="98" data-bind="f.windowLevels" value="${f.windowLevels}" aria-label="Number of levels"><span>levels</span></label>
     <label class="field">${rateLabel} <input type="number" min="0" step="${tab === "xp" ? 1000 : 100000}" data-bind="f.minRate" value="${f.minRate || ""}" placeholder="0"></label>
+    ${tab === "xp" ? `<label class="field">Target level <input type="number" min="2" max="99" data-bind="f.targetLevel" value="${f.targetLevel || ""}" placeholder="next" aria-describedby="target-hint"></label><span id="target-hint" class="sr">Leave empty to show the time to each skill's next level.</span>` : ""}
     ${select}
     ${modeSeg()}
     <span class="spacer"></span>
@@ -313,9 +333,10 @@ function categoryLabel(e) {
 
 function methodRow(row, tab) {
   const e = row.entry;
-  const rateSub = tab === "xp" && Array.isArray(e.xp_hr_by_level) && state.account
-    ? `<span class="rate-sub">at level ${state.account.skills[e.skill].level}</span>`
-    : tab === "xp" && Array.isArray(e.xp_hr_by_level) ? `<span class="rate-sub">best listed</span>` : "";
+  const rateSub = tab !== "xp" ? ""
+    : Array.isArray(e.xp_hr_by_level) && state.account ? `<span class="rate-sub">at level ${state.account.skills[e.skill].level}</span>`
+      : Array.isArray(e.xp_hr_by_level) ? `<span class="rate-sub">best listed</span>`
+        : e.rate_basis ? `<span class="rate-sub">${esc(e.rate_basis)}</span>` : "";
   const first = tab === "xp"
     ? `<td class="num">${esc(levelsLabel(e))}</td>`
     : `<td>${esc(categoryLabel(e))}</td>`;
@@ -328,10 +349,26 @@ function methodRow(row, tab) {
       <td class="c-name"><button type="button" class="name" data-action="open" data-id="${esc(e.id)}">${esc(e.name)}</button><span class="sub">${sub}</span></td>
       ${first}
       <td class="r"><span class="rate" title="${esc(full(row.rate))}">${compact(row.rate)}</span>${rateSub}</td>
+      ${tab === "xp" ? hoursCell(row) : ""}
       ${secondRate}
       <td>${reqChips(row.evaluation)}</td>
       ${statusCell(row)}
     </tr>`;
+}
+
+function targetFor(e) {
+  const t = state.filters.xp.targetLevel;
+  if (!state.account) return null;
+  const have = state.account.skills[e.skill]?.level ?? 1;
+  return t && t > have ? t : have >= 99 ? null : have + 1;
+}
+
+function hoursCell(row) {
+  const e = row.entry;
+  const target = targetFor(e);
+  if (!state.account || target == null) return `<td class="r"><span class="hint">—</span></td>`;
+  const h = hoursToLevel(e, state.account, row.rate, target);
+  return `<td class="r"><span class="hours num" title="At a constant ${esc(full(row.rate))} XP/hr">${esc(formatHours(h))}</span><span class="rate-sub">to ${target}</span></td>`;
 }
 
 function renderMethods(tab) {
@@ -348,7 +385,7 @@ function renderMethods(tab) {
     return `${count}<div class="empty-state"><h3>Nothing matches</h3><p>Clear the search, switch filters from Hide to Grey out, or turn off Qualified only.</p></div>`;
   }
   const head = tab === "xp"
-    ? `<tr><th>Method</th><th>Levels</th><th class="r">XP/hr</th><th class="r">GP/hr</th><th>Requirements</th><th>Status</th></tr>`
+    ? `<tr><th>Method</th><th>Levels</th><th class="r">XP/hr</th><th class="r" title="Hours at this rate from your current XP">Time</th><th class="r">GP/hr</th><th>Requirements</th><th>Status</th></tr>`
     : `<tr><th>Method</th><th>Category</th><th class="r">GP/hr</th><th>Intensity</th><th>Requirements</th><th>Status</th></tr>`;
   return `${count}<div class="tablewrap"><table class="methods"><thead>${head}</thead><tbody>${rows.map((r) => methodRow(r, tab)).join("")}</tbody></table></div>`;
 }
@@ -374,6 +411,30 @@ function gearItem(item, best) {
     </div>`;
 }
 
+function bisTable() {
+  const rows = loadout(evaluateStyle(state.data.gear, state.gearStyle, state.account));
+  const label = state.data.gear?.styles?.[state.gearStyle]?.label ?? state.gearStyle;
+  const link = (i) => `<a href="${esc(itemUrl(CONFIG.wikiBase, i.name))}" target="_blank" rel="noopener">${esc(i.name)}</a>`;
+  const body = rows.map((r) => {
+    const best = state.account
+      ? (r.best ? `${link(r.best)}${r.isBis ? ` <span class="tag ok">Best in slot</span>` : ""}` : `<span class="hint">Nothing listed is usable yet</span>`)
+      : link(r.top);
+    const next = !state.account ? `<span class="hint">Look up a player</span>`
+      : r.next ? `${link(r.next)}<span class="sub">${esc(r.next.missing.map((m) => `${m.skill} ${m.level} (you ${m.have})`).join(", "))}</span>`
+        : r.isBis ? `<span class="hint">None, already best</span>` : `<span class="hint">—</span>`;
+    const gap = state.account && r.next ? `<span class="num">${r.nextGap}</span>` : `<span class="hint">—</span>`;
+    return `<tr><th scope="row">${esc(r.slot)}</th><td>${best}</td><td>${next}</td><td class="r">${gap}</td></tr>`;
+  }).join("");
+  return `
+    <section class="bis" aria-label="Best in slot">
+      <div class="tablewrap"><table class="methods bis-table">
+        <caption>${esc(label)} loadout${state.account ? ` for ${esc(state.account.rsn)}` : ", overall best"}</caption>
+        <thead><tr><th>Slot</th><th>${state.account ? "Best you can use" : "Best in slot"}</th><th>Next upgrade</th><th class="r" title="Total skill levels still needed for the next upgrade">Levels short</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table></div>
+    </section>`;
+}
+
 function renderGear() {
   if (!state.data.gear) return `<div class="empty-state"><h3>Loading gear</h3></div>`;
   const f = state.filters.gear;
@@ -382,7 +443,7 @@ function renderGear() {
   });
   const note = state.data.gear.meta?.note ? `<p class="gear-note">${esc(state.data.gear.meta.note)} Quests and diaries are shown as notes and never block an item.${state.account ? "" : " Look up a player to see which items they can wear."}</p>` : "";
   if (!slots.length) return `${note}<div class="empty-state"><h3>No gear matches</h3><p>Clear the search or turn off Usable only.</p></div>`;
-  return `${note}<div class="gear">${slots.map((g) => `
+  return `${note}${bisTable()}<h3 class="ladder-head">Ladders, best first</h3><div class="gear">${slots.map((g) => `
     <section class="slot"><h3>${esc(g.slot)}</h3><div class="items">${g.items.map((i, idx) => gearItem(i, idx === g.bestIndex)).join("")}</div></section>`).join("")}</div>`;
 }
 
@@ -496,8 +557,9 @@ function renderDrawer() {
   const ev = cls.evaluation;
   const marks = questMarks();
   const rates = entry.type === "xp"
-    ? `<div><b>${compact(cls.rate)}</b><span>XP per hour${Array.isArray(entry.xp_hr_by_level) && state.account ? ` at level ${state.account.skills[entry.skill].level}` : ""}</span></div>
-       ${entry.gp_hr != null ? `<div><b>${compact(entry.gp_hr)}</b><span>GP per hour</span></div>` : ""}`
+    ? `<div><b>${compact(cls.rate)}</b><span>XP per hour${Array.isArray(entry.xp_hr_by_level) && state.account ? ` at level ${state.account.skills[entry.skill].level}` : entry.rate_basis ? ` ${esc(entry.rate_basis)}` : ""}</span></div>
+       ${entry.gp_hr != null ? `<div><b>${compact(entry.gp_hr)}</b><span>GP per hour</span></div>` : ""}
+       ${drawerHours(entry, cls.rate)}`
     : `<div><b>${compact(entry.gp_hr)}</b><span>GP per hour</span></div>`;
   const li = (s) => {
     const cls2 = s.ok == null ? "" : s.ok ? "ok" : "bad";
@@ -539,6 +601,14 @@ function renderDrawer() {
   document.body.appendChild(scrim);
   state.drawerNeed = needAttr(ev.skills);
   highlightNeeds(state.drawerNeed);
+}
+
+function drawerHours(entry, rate) {
+  if (!state.account) return "";
+  const have = state.account.skills[entry.skill]?.level ?? 1;
+  if (have >= 99) return "";
+  const targets = [...new Set([have + 1, state.filters.xp.targetLevel > have ? state.filters.xp.targetLevel : null, 99].filter(Boolean))];
+  return targets.map((t) => `<div><b>${esc(formatHours(hoursToLevel(entry, state.account, rate, t)))}</b><span>to level ${t}</span></div>`).join("");
 }
 
 function openDrawer(id) {
@@ -593,7 +663,10 @@ function exportCsv() {
       ? [
         { label: "Method", value: (r) => r.entry.name }, { label: "Skill", value: (r) => r.entry.skill },
         { label: "Min level", value: (r) => r.entry.min_level }, { label: "Max level", value: (r) => r.entry.max_level },
-        { label: "XP per hour", value: (r) => r.rate }, { label: "GP per hour", value: (r) => r.entry.gp_hr },
+        { label: "XP per hour", value: (r) => r.rate },
+        { label: "Hours to target", value: (r) => { const t = targetFor(r.entry); const h = t == null ? null : hoursToLevel(r.entry, state.account, r.rate, t); return h == null ? "" : h.toFixed(2); } },
+        { label: "Target level", value: (r) => targetFor(r.entry) ?? "" },
+        { label: "GP per hour", value: (r) => r.entry.gp_hr },
       ]
       : [
         { label: "Method", value: (r) => r.entry.name }, { label: "Category", value: (r) => r.entry.category }, { label: "Subcategory", value: (r) => r.entry.subcategory },
@@ -668,6 +741,10 @@ document.addEventListener("click", (ev) => {
     case "recent": $("#rsn").value = t.dataset.name; lookup(t.dataset.name); break;
     case "refresh": if (state.account) lookup(state.account.rsn); break;
     case "export": exportCsv(); break;
+    case "clear-proxy":
+      delete prefs.proxyUrl; persistPrefs();
+      if (state.account || state.pendingRsn) lookup(state.account?.rsn || state.pendingRsn); else renderAccount();
+      break;
     case "quest": {
       const key = questKey();
       if (!key) break;
@@ -744,6 +821,22 @@ document.addEventListener("keydown", (ev) => {
     const q = $("#q");
     if (q) { ev.preventDefault(); q.focus(); }
   }
+});
+
+document.addEventListener("submit", (ev) => {
+  if (ev.target.dataset?.form !== "proxy") return;
+  ev.preventDefault();
+  const value = $("#proxy-url").value.trim();
+  if (value && !/^https:\/\/[^\s]+$/i.test(value)) {
+    state.accountState = "error";
+    state.accountError = "The proxy URL must start with https://.";
+    renderAccount();
+    return;
+  }
+  if (value) prefs.proxyUrl = value; else delete prefs.proxyUrl;
+  persistPrefs();
+  const again = state.account?.rsn || state.pendingRsn || $("#rsn").value.trim();
+  if (again) lookup(again); else renderAccount();
 });
 
 $("#lookup").addEventListener("submit", (ev) => {

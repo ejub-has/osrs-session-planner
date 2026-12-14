@@ -49,3 +49,24 @@ export function filterStyle(slots, { query = "", usableOnly = false, mode = "dim
   }
   return out;
 }
+
+/**
+ * One row per slot for the best-in-slot table: the overall best item, the best one the account can use,
+ * and the closest upgrade above it (the locked item needing the fewest extra levels, ties to the better one).
+ */
+export function loadout(slots) {
+  return slots.map((g) => {
+    const best = g.bestIndex >= 0 ? g.items[g.bestIndex] : null;
+    const above = g.items.slice(0, g.bestIndex >= 0 ? g.bestIndex : g.items.length).filter((i) => i.state === "locked");
+    const gap = (i) => i.missing.reduce((sum, m) => sum + (m.level - m.have), 0);
+    const next = above.reduce((pick, i) => (pick == null || gap(i) < gap(pick) ? i : pick), null);
+    return {
+      slot: g.slot,
+      top: g.items[0] ?? null,
+      best,
+      next,
+      nextGap: next ? gap(next) : 0,
+      isBis: Boolean(best && best === g.items[0]),
+    };
+  });
+}
