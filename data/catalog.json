@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "wiki",
-  "generated_at": "2026-12-14T23:19:02Z",
+  "generated_at": "2026-12-14T23:30:39Z",
   "mode": "full",
   "license": "Content from the Old School RuneScape Wiki, CC BY-NC-SA 3.0",
   "skills": [
@@ -15,7 +15,7 @@
   ],
   "counts": {
    "gp": 505,
-   "xp": 157
+   "xp": 155
   },
   "warnings": [
    "Farming: no methods with an XP/hr column were found on https://oldschool.runescape.wiki/w/Pay-to-play_Farming_training."
@@ -1459,10 +1459,10 @@
    "notes": "Enchanting gem-tipped bolts via the Enchant Crossbow Bolt spell is one of the fastest ways to train magic; players can gain 200k experience per hour at level 27 Magic and 325k per hour at level 49. Each cast enchants a set of 10 bolts, and is automatically done every 3 ticks for 10 sets. With accura"
   },
   {
-   "id": "magic-using-lvl-1-enchant-to-enchant-sapphire-jewellery-assuming-you-have-all-the-materials-you-can-enchant-approximately-1-600-items-an-hour-although-selling-finished-products-on-the-grand-exchange-to-buy-more-runes-and-rings-will-bring-this-number-down-training-from-7-27-will-take-519-casts-and-bring-a-net-profit-of-192-549-and-should-take-about-20-minutes-not-including-buying-and-selling-materials-method-and-infos-7",
+   "id": "magic-using-lvl-1-enchant-to-enchant-sapphire-jewellery-7",
    "type": "xp",
    "skill": "Magic",
-   "name": "Using Lvl-1 Enchant to enchant Sapphire jewellery. Assuming you have all the materials, you can enchant approximately 1,600 items an hour, although selling finished products on the Grand Exchange to buy more runes and rings will bring this number down. Training from 7–27 will take 519 casts and bring a net profit of 192,549, and should take about 20 minutes, not including buying and selling materials. method and infos",
+   "name": "Using Lvl-1 Enchant to enchant Sapphire jewellery",
    "min_level": 7,
    "max_level": null,
    "xp_hr": 28000,
@@ -1480,7 +1480,8 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Using Lvl-1 Enchant to enchant Sapphire jewellery. Assuming you have all the materials, you can enchant approximately 1,600 items an hour, although selling finished products on the Grand Exchange to buy more runes and rings will bring this number down. Training from 7–27 will take 519 casts and brin"
   },
   {
    "id": "magic-afk-with-combat-spells-frost-crabs-13",
@@ -1642,10 +1643,10 @@
    "notes": "Low Level Alchemy (also known as \"low alching\") converts items into coins, and the net process (buy items and nature runes, low alch the items, buy more) can be fairly cheap with certain items. The spell gives 31 experience and can be cast every 3 ticks, which gives around 60,000 experience per hour"
   },
   {
-   "id": "magic-using-lvl-2-enchant-to-turn-emerald-rings-into-rings-of-dueling-assuming-you-have-all-the-materials-you-can-enchant-approximately-1-600-rings-an-hour-although-selling-finished-products-on-the-grand-exchange-to-buy-more-runes-and-rings-will-bring-this-number-down-training-from-27-49-will-take-2-216-casts-and-bring-a-net-profit-of-252-994-and-should-take-about-80-minutes-not-including-buying-and-selling-materials-lvl-2-enchant-has-a-list-of-profitable-items-that-varies-method-and-infos-27",
+   "id": "magic-using-lvl-2-enchant-to-turn-emerald-rings-into-rings-of-27",
    "type": "xp",
    "skill": "Magic",
-   "name": "Using Lvl-2 Enchant to turn Emerald rings into Rings of Dueling. Assuming you have all the materials, you can enchant approximately 1,600 rings an hour, although selling finished products on the Grand Exchange to buy more runes and rings will bring this number down. Training from 27–49 will take 2,216 casts and bring a net profit of 252,994, and should take about 80 minutes, not including buying and selling materials. Lvl-2 Enchant has a list of profitable items that varies. method and infos",
+   "name": "Using Lvl-2 Enchant to turn Emerald rings into Rings of...",
    "min_level": 27,
    "max_level": null,
    "xp_hr": 59200,
@@ -1663,7 +1664,8 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Using Lvl-2 Enchant to turn Emerald rings into Rings of Dueling. Assuming you have all the materials, you can enchant approximately 1,600 rings an hour, although selling finished products on the Grand Exchange to buy more runes and rings will bring this number down. Training from 27–49 will take 2,2"
   },
   {
    "id": "magic-camelot-teleport-45",
@@ -1691,10 +1693,10 @@
    "notes": "Repeatedly casting Camelot Teleport (with a Staff of air) offers 55.5 experience each cast and around 80,000 experience per hour (about −2.13 gold per experience). Training from level 45 to 55 requires a total of 1,895 law runes, which costs −223,610."
   },
   {
-   "id": "magic-using-lvl-3-enchant-to-enchant-ruby-or-topaz-jewellery-this-level-is-more-volatile-and-can-require-significantly-more-investment-keeping-with-emerald-rings-may-be-preferred-as-lvl-3-enchant-can-sometimes-result-in-a-loss-assuming-you-have-all-the-materials-you-can-enchant-approximately-1-600-rings-an-hour-although-selling-finished-products-on-the-grand-exchange-to-buy-more-runes-and-rings-will-bring-this-number-down-training-from-49-55-will-take-1-270-casts-and-bring-a-net-profit-of-411-480-and-should-take-about-48-minutes-not-including-buying-and-selling-materials-method-and-infos-49",
+   "id": "magic-using-lvl-3-enchant-to-enchant-ruby-or-topaz-jewellery-49",
    "type": "xp",
    "skill": "Magic",
-   "name": "Using Lvl-3 Enchant to enchant Ruby or Topaz jewellery. This level is more volatile and can require significantly more investment; keeping with Emerald rings may be preferred, as Lvl-3 Enchant can sometimes result in a loss. Assuming you have all the materials, you can enchant approximately 1,600 rings an hour, although selling finished products on the Grand Exchange to buy more runes and rings will bring this number down. Training from 49–55 will take 1,270 casts and bring a net profit of 411,480 and should take about 48 minutes, not including buying and selling materials. method and infos",
+   "name": "Using Lvl-3 Enchant to enchant Ruby or Topaz jewellery",
    "min_level": 49,
    "max_level": null,
    "xp_hr": 94400,
@@ -1712,31 +1714,8 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
-  },
-  {
-   "id": "magic-casting-high-level-alchemy-you-can-cast-high-level-alchemy-up-to-1-200-times-an-hour-and-there-are-many-tools-and-calculator-available-that-you-can-use-to-ensure-the-items-you-alchemise-bring-you-profit-check-the-calculator-provided-and-always-test-a-single-item-before-buying-in-bulk-from-level-55-forward-theres-no-single-most-effective-way-to-train-so-pick-from-below-which-one-works-best-for-you-method-and-infos-55",
-   "type": "xp",
-   "skill": "Magic",
-   "name": "Casting High Level Alchemy. You can cast High level alchemy up to 1,200 times an hour, and there are many tools and calculator available that you can use to ensure the items you alchemise bring you profit. Check the calculator provided, and always test a single item before buying in bulk. From level 55 forward, there's no single most effective way to train, so pick from below which one works best for you. method and infos",
-   "min_level": 55,
-   "max_level": null,
-   "xp_hr": 78000,
-   "members": true,
-   "requirements": {
-    "skills": [
-     {
-      "skill": "Magic",
-      "level": 55
-     }
-    ],
-    "quests": [],
-    "diaries": [],
-    "items": [],
-    "other": []
-   },
-   "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Using Lvl-3 Enchant to enchant Ruby or Topaz jewellery. This level is more volatile and can require significantly more investment; keeping with Emerald rings may be preferred, as Lvl-3 Enchant can sometimes result in a loss. Assuming you have all the materials, you can enchant approximately 1,600 ri"
   },
   {
    "id": "magic-high-level-alchemy-55",
@@ -1762,30 +1741,6 @@
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_55%2B:_High_Level_Alchemy",
    "rate_source": "prose",
    "notes": "At level 55, cast High Level Alchemy (commonly known as \"alching\") to convert various items into coins. The spell can be cast every 5 ticks, and each cast gives 65 experience. This is one of the best training methods for gaining passive Magic experience as it can be done while doing other activities"
-  },
-  {
-   "id": "magic-some-players-decide-to-keep-doing-high-level-alchemy-all-the-way-to-level-99-doing-so-will-take-165-hours-but-can-bring-millions-of-profit-depending-on-the-items-chosen-it-will-take-197-966-casts-to-reach-level-99-method-and-infos-55",
-   "type": "xp",
-   "skill": "Magic",
-   "name": "Some players decide to keep doing high level alchemy all the way to level 99. Doing so will take 165 hours, but can bring millions of profit depending on the items chosen. It will take 197,966 casts to reach level 99. method and infos",
-   "min_level": 55,
-   "max_level": null,
-   "xp_hr": 78000,
-   "members": true,
-   "requirements": {
-    "skills": [
-     {
-      "skill": "Magic",
-      "level": 55
-     }
-    ],
-    "quests": [],
-    "diaries": [],
-    "items": [],
-    "other": []
-   },
-   "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
   },
   {
    "id": "magic-tele-alching-55",
@@ -1815,10 +1770,10 @@
    "notes": "\"Tele-alching\" is a method which combines the two elements of casting High Level Alchemy and teleporting. To do this, cast High Level Alchemy followed by any teleport then wait 3 game ticks (1.8 seconds). Therefore, it is possible to perform a high alchemy and a teleport spell within 5 game ticks. U"
   },
   {
-   "id": "magic-casting-charge-water-orb-can-bring-good-profit-per-hour-but-requires-running-through-the-taverley-dungeon-use-a-staff-of-water-to-save-on-rune-costs-with-80-agility-about-505-water-orbs-can-be-made-per-hour-down-to-450-orbs-an-hour-at-70-agility-or-280-with-no-agility-shortcuts-method-and-infos-56",
+   "id": "magic-casting-charge-water-orb-can-bring-good-profit-per-hour-56",
    "type": "xp",
    "skill": "Magic",
-   "name": "Casting Charge Water Orb can bring good profit per hour, but requires running through the Taverley Dungeon. Use a staff of water to save on rune costs. With 80 Agility, about 505 water orbs can be made per hour, down to 450 orbs an hour at 70 Agility, or 280 with no Agility shortcuts. method and infos",
+   "name": "Casting Charge Water Orb can bring good profit per hour",
    "min_level": 56,
    "max_level": null,
    "xp_hr": 33300,
@@ -1836,13 +1791,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Casting Charge Water Orb can bring good profit per hour, but requires running through the Taverley Dungeon. Use a staff of water to save on rune costs. With 80 Agility, about 505 water orbs can be made per hour, down to 450 orbs an hour at 70 Agility, or 280 with no Agility shortcuts."
   },
   {
-   "id": "magic-using-lvl-4-enchant-to-enchant-diamond-jewellery-a-significant-investment-tends-to-be-required-for-diamond-jewellery-making-orbs-more-efficient-nonetheless-its-still-possible-to-turn-a-profit-and-with-enough-cash-to-invest-one-can-expect-rates-of-over-100-000-magic-experience-an-hour-method-and-infos-57",
+   "id": "magic-using-lvl-4-enchant-to-enchant-diamond-jewellery-57",
    "type": "xp",
    "skill": "Magic",
-   "name": "Using Lvl-4 Enchant to enchant Diamond jewellery. A significant investment tends to be required for Diamond jewellery, making orbs more efficient. Nonetheless, it's still possible to turn a profit, and with enough cash to invest, one can expect rates of over 100,000 magic experience an hour. method and infos",
+   "name": "Using Lvl-4 Enchant to enchant Diamond jewellery",
    "min_level": 57,
    "max_level": null,
    "xp_hr": 111300,
@@ -1860,13 +1816,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Using Lvl-4 Enchant to enchant Diamond jewellery. A significant investment tends to be required for Diamond jewellery, making orbs more efficient. Nonetheless, it's still possible to turn a profit, and with enough cash to invest, one can expect rates of over 100,000 magic experience an hour."
   },
   {
-   "id": "magic-casting-charge-earth-orb-can-bring-good-profit-per-hour-but-being-in-the-wilderness-brings-the-risk-of-being-pked-use-a-staff-of-earth-to-save-on-rune-costs-about-525-earth-orbs-can-be-made-per-hour-method-and-infos-60",
+   "id": "magic-casting-charge-earth-orb-can-bring-good-profit-per-hour-60",
    "type": "xp",
    "skill": "Magic",
-   "name": "Casting Charge Earth Orb can bring good profit per hour, but being in the Wilderness brings the risk of being PKed. Use a staff of earth to save on rune costs. About 525 earth orbs can be made per hour. method and infos",
+   "name": "Casting Charge Earth Orb can bring good profit per hour",
    "min_level": 60,
    "max_level": null,
    "xp_hr": 36500,
@@ -1884,7 +1841,8 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Casting Charge Earth Orb can bring good profit per hour, but being in the Wilderness brings the risk of being PKed. Use a staff of earth to save on rune costs. About 525 earth orbs can be made per hour."
   },
   {
    "id": "magic-bursting-barraging-on-ancient-magicks-62",
@@ -1914,10 +1872,10 @@
    "notes": "After completing the Desert Treasure I quest, the player unlocks Ancient Magicks. The burst and barrage spells on this spellbook can be used to kill multiple monsters at once in multi-combat areas. This offers very fast experience, but can be somewhat expensive depending on the spell used and the mo"
   },
   {
-   "id": "magic-casting-charge-fire-orb-can-bring-good-profit-per-hour-but-requires-running-through-the-taverley-dungeon-use-a-staff-of-fire-to-save-on-rune-costs-with-80-agility-about-525-fire-orbs-can-be-made-per-hour-down-to-450-at-70-agility-and-280-with-no-agility-shortcuts-method-and-infos-63",
+   "id": "magic-casting-charge-fire-orb-can-bring-good-profit-per-hour-63",
    "type": "xp",
    "skill": "Magic",
-   "name": "Casting Charge Fire Orb can bring good profit per hour, but requires running through the Taverley Dungeon. Use a staff of fire to save on rune costs. With 80 Agility, about 525 fire orbs can be made per hour, down to 450 at 70 Agility, and 280 with no Agility shortcuts. method and infos",
+   "name": "Casting Charge Fire Orb can bring good profit per hour",
    "min_level": 63,
    "max_level": null,
    "xp_hr": 38000,
@@ -1935,13 +1893,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Casting Charge Fire Orb can bring good profit per hour, but requires running through the Taverley Dungeon. Use a staff of fire to save on rune costs. With 80 Agility, about 525 fire orbs can be made per hour, down to 450 at 70 Agility, and 280 with no Agility shortcuts."
   },
   {
-   "id": "magic-casting-charge-air-orb-can-bring-good-profit-per-hour-but-requires-running-through-the-edgeville-dungeon-through-the-wilderness-use-a-staff-of-air-to-save-on-rune-costs-its-highly-advised-to-only-bring-81-cosmic-runes-per-trip-in-the-event-you-get-killed-by-another-player-method-and-infos-66",
+   "id": "magic-casting-charge-air-orb-can-bring-good-profit-per-hour-66",
    "type": "xp",
    "skill": "Magic",
-   "name": "Casting Charge Air Orb can bring good profit per hour, but requires running through the Edgeville Dungeon, through the Wilderness. Use a staff of air to save on rune costs. It's highly advised to only bring 81 cosmic runes per trip, in the event you get killed by another player. method and infos",
+   "name": "Casting Charge Air Orb can bring good profit per hour",
    "min_level": 66,
    "max_level": null,
    "xp_hr": 40000,
@@ -1959,13 +1918,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Casting Charge Air Orb can bring good profit per hour, but requires running through the Edgeville Dungeon, through the Wilderness. Use a staff of air to save on rune costs. It's highly advised to only bring 81 cosmic runes per trip, in the event you get killed by another player."
   },
   {
-   "id": "magic-using-lvl-5-enchant-to-enchant-dragonstone-jewellery-at-this-level-players-without-the-gold-to-invest-tens-of-millions-of-coins-will-find-enchanting-jewellery-to-be-impractical-method-and-infos-68",
+   "id": "magic-using-lvl-5-enchant-to-enchant-dragonstone-jewellery-68",
    "type": "xp",
    "skill": "Magic",
-   "name": "Using Lvl-5 Enchant to enchant dragonstone jewellery. At this level, players without the gold to invest tens of millions of coins will find enchanting jewellery to be impractical. method and infos",
+   "name": "Using Lvl-5 Enchant to enchant dragonstone jewellery",
    "min_level": 68,
    "max_level": null,
    "xp_hr": 124800,
@@ -1983,7 +1943,8 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Using Lvl-5 Enchant to enchant dragonstone jewellery. At this level, players without the gold to invest tens of millions of coins will find enchanting jewellery to be impractical."
   },
   {
    "id": "magic-cure-me-at-araxtyes-71",
@@ -2011,10 +1972,10 @@
    "notes": "Continuously casting Cure Me from the Lunar spellbook can gain up to 414,000 experience per hour with good focus, but costs −3,684,000 per hour (or −8.90 GP/XP). Cure Me can be cast once every game tick (0.6 seconds), and the Araxytes in the Morytania Spider Cave can continuously inflict the player "
   },
   {
-   "id": "magic-hunter-kit-can-bring-a-decent-profit-as-long-as-a-staff-of-earth-is-used-note-requires-dream-mentor-to-be-completed-in-order-to-cast-hunter-kit-method-and-infos-71",
+   "id": "magic-hunter-kit-can-bring-a-decent-profit-71",
    "type": "xp",
    "skill": "Magic",
-   "name": "Hunter Kit can bring a decent profit as long as a staff of earth is used. (Note: Requires Dream Mentor to be completed in order to cast Hunter Kit). method and infos",
+   "name": "Hunter Kit can bring a decent profit",
    "min_level": 71,
    "max_level": null,
    "xp_hr": 52000,
@@ -2032,13 +1993,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Hunter Kit can bring a decent profit as long as a staff of earth is used. (Note: Requires Dream Mentor to be completed in order to cast Hunter Kit)."
   },
   {
-   "id": "magic-spin-flax-can-be-used-to-gain-magic-and-crafting-experience-use-a-staff-of-air-for-the-lowest-rune-cost-method-and-infos-76",
+   "id": "magic-spin-flax-can-be-used-to-gain-magic-and-crafting-experience-76",
    "type": "xp",
    "skill": "Magic",
-   "name": "Spin Flax can be used to gain Magic and Crafting experience. Use a staff of air for the lowest rune cost. method and infos",
+   "name": "Spin Flax can be used to gain Magic and Crafting experience",
    "min_level": 76,
    "max_level": null,
    "xp_hr": 77600,
@@ -2056,13 +2018,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Spin Flax can be used to gain Magic and Crafting experience. Use a staff of air for the lowest rune cost."
   },
   {
-   "id": "magic-cast-superglass-make-use-a-smoke-battlestaff-and-giant-seaweed-for-the-most-efficient-inventory-converts-a-full-inventory-use-3-giant-seaweed-and-18-bucket-of-sand-for-each-cast-both-greater-profit-and-experience-per-hour-are-achieved-without-picking-up-dropped-molten-glass-method-and-infos-77",
+   "id": "magic-cast-superglass-make-77",
    "type": "xp",
    "skill": "Magic",
-   "name": "Cast Superglass Make. Use a smoke battlestaff and giant seaweed for the most efficient inventory. Converts a full inventory; use 3 giant seaweed and 18 bucket of sand for each cast. Both greater profit and experience per hour are achieved without picking up dropped molten glass. method and infos",
+   "name": "Cast Superglass Make",
    "min_level": 77,
    "max_level": null,
    "xp_hr": 46800,
@@ -2080,13 +2043,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Cast Superglass Make. Use a smoke battlestaff and giant seaweed for the most efficient inventory. Converts a full inventory; use 3 giant seaweed and 18 bucket of sand for each cast. Both greater profit and experience per hour are achieved without picking up dropped molten glass."
   },
   {
-   "id": "magic-cast-tan-leather-use-a-staff-of-fire-for-the-lowest-rune-cost-tans-up-to-5-hides-per-cast-requires-completion-of-the-hard-fremennik-diary-method-and-infos-78",
+   "id": "magic-cast-tan-leather-78",
    "type": "xp",
    "skill": "Magic",
-   "name": "Cast Tan Leather. Use a staff of fire for the lowest rune cost. Tans up to 5 hides per cast. Requires completion of the hard Fremennik Diary. method and infos",
+   "name": "Cast Tan Leather",
    "min_level": 78,
    "max_level": null,
    "xp_hr": 132000,
@@ -2104,13 +2068,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Cast Tan Leather. Use a staff of fire for the lowest rune cost. Tans up to 5 hides per cast. Requires completion of the hard Fremennik Diary."
   },
   {
-   "id": "magic-cast-string-jewellery-use-a-mud-battlestaff-for-the-lowest-rune-cost-method-and-infos-80",
+   "id": "magic-cast-string-jewellery-80",
    "type": "xp",
    "skill": "Magic",
-   "name": "Cast String Jewellery. Use a mud battlestaff for the lowest rune cost. method and infos",
+   "name": "Cast String Jewellery",
    "min_level": 80,
    "max_level": null,
    "xp_hr": 150000,
@@ -2128,13 +2093,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Cast String Jewellery. Use a mud battlestaff for the lowest rune cost."
   },
   {
-   "id": "magic-cast-plank-make-use-a-staff-of-earth-for-the-lowest-rune-cost-requires-completion-of-dream-mentor-method-and-infos-86",
+   "id": "magic-cast-plank-make-86",
    "type": "xp",
    "skill": "Magic",
-   "name": "Cast Plank Make. Use a staff of earth for the lowest rune cost. Requires completion of Dream Mentor. method and infos",
+   "name": "Cast Plank Make",
    "min_level": 86,
    "max_level": null,
    "xp_hr": 166000,
@@ -2152,13 +2118,14 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Cast Plank Make. Use a staff of earth for the lowest rune cost. Requires completion of Dream Mentor."
   },
   {
-   "id": "magic-cast-recharge-dragonstone-use-a-staff-of-water-for-the-lowest-rune-cost-method-and-infos-89",
+   "id": "magic-cast-recharge-dragonstone-89",
    "type": "xp",
    "skill": "Magic",
-   "name": "Cast Recharge Dragonstone. Use a staff of water for the lowest rune cost. method and infos",
+   "name": "Cast Recharge Dragonstone",
    "min_level": 89,
    "max_level": null,
    "xp_hr": 35100,
@@ -2176,7 +2143,8 @@
     "other": []
    },
    "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Table_of_Profitable_methods",
-   "rate_source": "summary"
+   "rate_source": "summary",
+   "notes": "Cast Recharge Dragonstone. Use a staff of water for the lowest rune cost."
   },
   {
    "id": "mining-iron-ore-15",
