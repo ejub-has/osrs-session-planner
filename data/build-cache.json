@@ -2245,7 +2245,7 @@
   }
  },
  "Money making guide/Collecting black scimitars from Ardougne Castle": {
-  "revid": 14724495,
+  "revid": 15430765,
   "v": 2,
   "result": {
    "detail": {
@@ -2263,7 +2263,7 @@
      "items": [],
      "other": []
     },
-    "profit": 243070,
+    "profit": 286010,
     "xp": [],
     "assumption": "Assumes 135 scimitars per hour",
     "strategy_url": null,
@@ -7813,7 +7813,7 @@
   }
  },
  "Money making guide/Crafting ruby jewellery": {
-  "revid": 15414740,
+  "revid": 15432783,
   "v": 2,
   "result": {
    "detail": {
@@ -7821,24 +7821,24 @@
      "skills": [
       {
        "skill": "Crafting",
-       "level": 40
+       "level": 50
       }
      ],
      "quests": [],
      "diaries": [],
      "items": [
-      "Necklace mould"
+      "Amulet mould"
      ],
      "other": []
     },
-    "profit": 117600,
+    "profit": 126000,
     "xp": [
      {
       "skill": "Crafting",
-      "xp_hr": 90000
+      "xp_hr": 102000
      }
     ],
-    "assumption": "Assumes 1200 necklaces per hour",
+    "assumption": "Assumes 1200 unstrung amulets per hour",
     "strategy_url": null,
     "style": null
    },
@@ -9386,6 +9386,7 @@
  },
  "Money making guide/Making tarromin potions": {
   "revid": 15250778,
+  "v": 2,
   "result": {
    "detail": {
     "requirements": {
@@ -9405,7 +9406,7 @@
      ],
      "other": []
     },
-    "profit": 96000,
+    "profit": 124000,
     "xp": [],
     "assumption": "Assumes 4000 unfinished potions per hour",
     "strategy_url": null,
@@ -10120,7 +10121,7 @@
   }
  },
  "Money making guide/Casting Superglass Make": {
-  "revid": 15317774,
+  "revid": 15433806,
   "v": 2,
   "result": {
    "detail": {
@@ -10152,7 +10153,7 @@
       "Lunar Spellbook"
      ]
     },
-    "profit": 1092720,
+    "profit": 1214940,
     "xp": [
      {
       "skill": "Magic",
@@ -10171,7 +10172,7 @@
   }
  },
  "Money making guide/Casting Tan Leather": {
-  "revid": 15317778,
+  "revid": 15433794,
   "v": 2,
   "result": {
    "detail": {
@@ -10200,7 +10201,7 @@
       "hard Fremennik Diary"
      ]
     },
-    "profit": 1792000,
+    "profit": 1865600,
     "xp": [
      {
       "skill": "Magic",
@@ -10320,7 +10321,7 @@
   }
  },
  "Money making guide/Enchanting sapphire rings": {
-  "revid": 14722200,
+  "revid": 15431525,
   "v": 2,
   "result": {
    "detail": {
@@ -10338,7 +10339,7 @@
      ],
      "other": []
     },
-    "profit": 555200,
+    "profit": 512000,
     "xp": [
      {
       "skill": "Magic",
@@ -11587,7 +11588,7 @@
   }
  },
  "Money making guide/Crafting cosmic runes through the Abyss": {
-  "revid": 15312576,
+  "revid": 15432784,
   "v": 2,
   "result": {
    "detail": {
@@ -11637,7 +11638,7 @@
       "(optional)"
      ]
     },
-    "profit": 1274455,
+    "profit": 1185977,
     "xp": [
      {
       "skill": "Runecraft",
@@ -14313,7 +14314,7 @@
   }
  },
  "Money making guide/Crafting blood runes": {
-  "revid": 15417621,
+  "revid": 15429590,
   "v": 2,
   "result": {
    "detail": {
@@ -14371,7 +14372,7 @@
       ")"
      ]
     },
-    "profit": 3036742,
+    "profit": 2938510,
     "xp": [
      {
       "skill": "Runecraft",
@@ -17544,7 +17545,7 @@
   }
  },
  "Money making guide/Aerial fishing": {
-  "revid": 15374251,
+  "revid": 15427986,
   "v": 2,
   "result": {
    "detail": {
@@ -17569,8 +17570,17 @@
      ],
      "other": []
     },
-    "profit": 1049904,
-    "xp": [],
+    "profit": 1497271,
+    "xp": [
+     {
+      "skill": "Fishing",
+      "xp_hr": 90000
+     },
+     {
+      "skill": "Hunter",
+      "xp_hr": 118300
+     }
+    ],
     "assumption": "Assumes 2300 creatures caught per hour",
     "strategy_url": null,
     "style": null
@@ -17579,7 +17589,7 @@
   }
  },
  "Money making guide/Crafting chaos runes through the Abyss": {
-  "revid": 15312588,
+  "revid": 15432826,
   "v": 2,
   "result": {
    "detail": {
@@ -17624,7 +17634,7 @@
       "(optional)"
      ]
     },
-    "profit": 1012485,
+    "profit": 1140417,
     "xp": [
      {
       "skill": "Runecraft",
@@ -17927,7 +17937,7 @@
   }
  },
  "Money making guide/Killing green dragons (Myths Guild)": {
-  "revid": 15123214,
+  "revid": 15429645,
   "v": 2,
   "result": {
    "detail": {
@@ -17948,7 +17958,8 @@
       "Reasonably strong Melee or Ranged gear",
       "An anti-dragon shield or a dragonfire shield",
       "A quick bank teleport (optional) (e.g. Karamja Gloves 3)",
-      "Mythical cape (teleport)"
+      "Mythical cape (teleport)",
+      "Heavy bonesack to extend trips"
      ],
      "other": [
       "Combat level 80+ (recommended)",
@@ -17957,7 +17968,7 @@
       "Rest food (lobsters or better) if using Melee"
      ]
     },
-    "profit": 987550,
+    "profit": 999571,
     "xp": [
      {
       "skill": "Combat level",
@@ -18118,7 +18129,7 @@
   }
  },
  "Money making guide/Catching snowy knights": {
-  "revid": 15427730,
+  "revid": 15428356,
   "v": 2,
   "result": {
    "detail": {
@@ -18134,22 +18145,22 @@
      ],
      "diaries": [],
      "items": [
-      "Quest point cape or other Fairy ring teleport (e.g Necklace of Passage)",
-      "Dramen staff (if Elite Lumbridge & Draynor Diary has not been completed)",
-      "Insect net, if below 45"
+      "A Fairy rings teleport, such as necklace of passages to Wizard's tower",
+      "Dramen staff (without Elite Lumbridge & Draynor Diary)",
+      "Insect net (if below 45)"
      ],
      "other": [
       "Weight-reducing clothing (recommended)"
      ]
     },
-    "profit": 920745,
+    "profit": 942938,
     "xp": [
      {
       "skill": "Hunter",
-      "xp_hr": 22176
+      "xp_hr": 22000
      }
     ],
-    "assumption": "Assumes 504 moths caught per hour",
+    "assumption": "Assumes 500 moths caught per hour",
     "strategy_url": null,
     "style": null
    },
@@ -19212,7 +19223,7 @@
   }
  },
  "Money making guide/Crafting ascension bolts": {
-  "revid": 15404578,
+  "revid": 15431758,
   "v": 2,
   "result": {
    "detail": {
@@ -19226,12 +19237,12 @@
      "quests": [],
      "diaries": [],
      "items": [
-      "1,962,900 starting capital (recommended)",
+      "1,973,700 starting capital (recommended)",
       "Chisel"
      ],
      "other": []
     },
-    "profit": 602100,
+    "profit": 186300,
     "xp": [
      {
       "skill": "Fletching",
@@ -20128,7 +20139,7 @@
   }
  },
  "Money making guide/High alching profitable free-to-play items": {
-  "revid": 15113001,
+  "revid": 15429055,
   "v": 2,
   "result": {
    "detail": {
@@ -20147,14 +20158,14 @@
      ],
      "other": []
     },
-    "profit": 465110,
+    "profit": 694930,
     "xp": [
      {
       "skill": "Magic",
-      "xp_hr": 78000
+      "xp_hr": 77025
      }
     ],
-    "assumption": "Assumes 1200 casts per hour",
+    "assumption": "Assumes 1185 casts per hour",
     "strategy_url": null,
     "style": "magic"
    },
@@ -20818,7 +20829,7 @@
   }
  },
  "Money making guide/Making dyes": {
-  "revid": 14390648,
+  "revid": 15428980,
   "v": 2,
   "result": {
    "detail": {
@@ -20832,7 +20843,7 @@
      ],
      "other": []
     },
-    "profit": 323760,
+    "profit": 461616,
     "xp": [],
     "assumption": "Assumes 1248 dyes per hour",
     "strategy_url": null,
@@ -25020,7 +25031,7 @@
   }
  },
  "Slayer training": {
-  "revid": 15418095,
+  "revid": 15430959,
   "v": 2,
   "result": {
    "methods": [],
@@ -25030,7 +25041,7 @@
   }
  },
  "Pay-to-play Fishing training": {
-  "revid": 15422125,
+  "revid": 15433144,
   "v": 2,
   "result": {
    "methods": [
@@ -25647,7 +25658,7 @@
        42000
       ]
      ],
-     "gp_hr": 34300,
+     "gp_hr": 31850,
      "notes": "Catching monkfish at the Piscatoris Fishing Colony is a profitable low-effort alternative to the faster methods. This method requires completion of Swan Song. Monkfish are caught with a small fishing net. With 75 Sailing and use of the port in the north-west corner of Piscatoris, monkfish can also b"
     },
     {
@@ -25708,7 +25719,7 @@
        42000
       ]
      ],
-     "gp_hr": 164640,
+     "gp_hr": 170520,
      "notes": "Catching karambwan is a profitable low-effort alternative to the faster methods. This method requires completion of Tai Bwo Wannai Trio. Karambwan fishing spots do not move, which allows the player to catch an entire inventory of fish without interaction. When using the fish barrel, catching a full "
     },
     {
@@ -25747,7 +25758,7 @@
        34000
       ]
      ],
-     "gp_hr": 179814,
+     "gp_hr": 183741,
      "notes": "Catching infernal eels in the inner part of Mor Ul Rek is a profitable low-effort alternative to the faster methods. To gain access to the area, the player must show a fire cape to a TzHaar-Ket guard (this does not consume the cape). Infernal eels are caught with an oily fishing rod and fishing bait"
     },
     {
@@ -25794,7 +25805,7 @@
        56000
       ]
      ],
-     "gp_hr": 301250,
+     "gp_hr": 300000,
      "notes": "Catching minnows offers relatively slow experience, but it can provide decent profit depending on the Grand Exchange price of raw sharks. This can be done at Kylie Minnow 's fishing platform in the Fishing Guild, which requires level 82 Fishing, a small fishing net, completion of the quest Fishing C"
     },
     {
@@ -25899,7 +25910,7 @@
        23000
       ]
      ],
-     "gp_hr": 103173,
+     "gp_hr": 104049,
      "notes": "At level 87 and after partially completing Regicide, catching sacred eels at Zul-Andra becomes a profitable low-effort alternative to the faster methods. Sacred eels are caught with a fishing rod and fishing bait. Dissect the eels with a knife to extract Zulrah's scales. Doing so requires at least l"
     }
    ],
@@ -26285,7 +26296,7 @@
   }
  },
  "Pay-to-play Mining training": {
-  "revid": 15427404,
+  "revid": 15429297,
   "v": 2,
   "result": {
    "methods": [
@@ -26760,7 +26771,7 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Mining_training#Levels_60-99:_Lead_rocks",
      "rate_source": "prose",
-     "notes": "Lead rocks can be found within Deepfin Mine, accessible with level 67 Sailing. This method is functionally the same as power-mining iron, but does not require tick manipulation, and offers up to 90,000–100,000 experience per hour when using certain mining enhancers. As this method revolves around th"
+     "notes": "Lead rocks can be found on The Onyx Crest (requires 47 Sailing), within Deepfin Mine (requires 67 Sailing), and within Wyrmscraig Cavern (requires 62 Sailing, as well as partial completion of Fallen From Grace.) This method is functionally the same as power-mining iron, but does not require tick man"
     },
     {
      "id": "mining-volcanic-mine-70",
@@ -26931,7 +26942,7 @@
   }
  },
  "Pay-to-play Agility training": {
-  "revid": 15427641,
+  "revid": 15429916,
   "v": 2,
   "result": {
    "methods": [
@@ -27695,7 +27706,7 @@
   }
  },
  "Pay-to-play Magic training": {
-  "revid": 15427833,
+  "revid": 15433805,
   "v": 2,
   "result": {
    "methods": [
@@ -27722,27 +27733,7 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_21%E2%80%9355:_Low_Level_Alchemy",
      "rate_source": "prose",
-     "notes": "At level 21, cast Low Level Alchemy (also known as \"low alching\") to convert items into coins. The spell gives 31 experience and can be cast every 3 ticks, which gives around 60,000 experience per hour when standing still. This can be done while doing other activities, such as questing, training Agi"
-    },
-    {
-     "id": "magic-splashing-combat-spells-1",
-     "type": "xp",
-     "skill": "Magic",
-     "name": "Splashing combat spells",
-     "min_level": 1,
-     "max_level": 55,
-     "xp_hr": 75750,
-     "members": true,
-     "requirements": {
-      "skills": [],
-      "quests": [],
-      "diaries": [],
-      "items": [],
-      "other": []
-     },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_1%E2%80%9355:_Splashing_combat_spells",
-     "rate_source": "prose",
-     "notes": "For more information, see Splashing/Guide. Splashing combat spells on weak monsters offers very slow experience, but only requires player input once every 20 minutes (as opposed to every 10 minutes at Gemstone Crab). To splash, attack an NPC while wearing equipment that gives at least -64 Magic atta"
+     "notes": "Low Level Alchemy (also known as \"low alching\") converts items into coins, and the net process (buy items and nature runes, low alch the items, buy more) can be fairly cheap with certain items. The spell gives 31 experience and can be cast every 3 ticks, which gives around 60,000 experience per hour"
     },
     {
      "id": "magic-grand-library-of-great-kourend-20",
@@ -27751,7 +27742,7 @@
      "name": "Grand Library of Great Kourend",
      "min_level": 20,
      "max_level": 55,
-     "xp_hr": 222750,
+     "xp_hr": 148500,
      "members": true,
      "requirements": {
       "skills": [
@@ -27768,51 +27759,115 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_20-55%2B:_Grand_Library_of_Great_Kourend",
      "xp_hr_by_level": [
       [
-       1,
-       2250
-      ],
-      [
-       10,
-       22500
-      ],
-      [
        20,
-       45000
+       30000
       ],
       [
        30,
-       67500
+       45000
       ],
       [
        40,
-       90000
+       60000
       ],
       [
        50,
-       112500
+       75000
       ],
       [
        60,
-       135000
+       90000
       ],
       [
        70,
-       157500
+       105000
       ],
       [
        80,
-       180000
+       120000
       ],
       [
        90,
-       202500
+       135000
       ],
       [
        99,
-       222750
+       148500
       ]
      ],
-     "notes": "This activity, which involves finding and delivering an NPC's requested book in the Arceuus Library, offers competitive experience rates without spending any runes. Each book delivered provides XP equal to 15 times the player's magic level. However, this method de facto requires the use of the Koure"
+     "notes": "In the Arceuus Library, finding and delivering requested books for NPCs offers competitive experience rates without spending any runes. Each book delivered provides XP equal to 15 times the player's magic level. However, this method de facto requires the use of the Kourend Library RuneLite plugin to"
+    },
+    {
+     "id": "magic-afk-with-combat-spells-splashing-13",
+     "type": "xp",
+     "skill": "Magic",
+     "name": "AFK with Combat Spells (Splashing)",
+     "min_level": 13,
+     "max_level": 55,
+     "xp_hr": 27000,
+     "members": true,
+     "requirements": {
+      "skills": [
+       {
+        "skill": "Magic",
+        "level": 13
+       }
+      ],
+      "quests": [],
+      "diaries": [],
+      "items": [],
+      "other": []
+     },
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_13%E2%80%9355:_AFK_with_Combat_Spells",
+     "notes": "Using combat spells is a much less click intensive way of training Magic; with proper setup, players will only need to interact once every 10 minutes. It is, however, significantly slower and more expensive than the previous methods. There are three viable methods: splashing, fighting the Gemstone C"
+    },
+    {
+     "id": "magic-afk-with-combat-spells-gemstone-crab-13",
+     "type": "xp",
+     "skill": "Magic",
+     "name": "AFK with Combat Spells (Gemstone Crab)",
+     "min_level": 13,
+     "max_level": 55,
+     "xp_hr": 35000,
+     "members": true,
+     "requirements": {
+      "skills": [
+       {
+        "skill": "Magic",
+        "level": 13
+       }
+      ],
+      "quests": [],
+      "diaries": [],
+      "items": [],
+      "other": []
+     },
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_13%E2%80%9355:_AFK_with_Combat_Spells",
+     "notes": "Using combat spells is a much less click intensive way of training Magic; with proper setup, players will only need to interact once every 10 minutes. It is, however, significantly slower and more expensive than the previous methods. There are three viable methods: splashing, fighting the Gemstone C"
+    },
+    {
+     "id": "magic-afk-with-combat-spells-frost-crabs-13",
+     "type": "xp",
+     "skill": "Magic",
+     "name": "AFK with Combat Spells (Frost Crabs)",
+     "min_level": 13,
+     "max_level": 55,
+     "xp_hr": 40000,
+     "members": true,
+     "requirements": {
+      "skills": [
+       {
+        "skill": "Magic",
+        "level": 13
+       }
+      ],
+      "quests": [],
+      "diaries": [],
+      "items": [],
+      "other": []
+     },
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_13%E2%80%9355:_AFK_with_Combat_Spells",
+     "notes": "Using combat spells is a much less click intensive way of training Magic; with proper setup, players will only need to interact once every 10 minutes. It is, however, significantly slower and more expensive than the previous methods. There are three viable methods: splashing, fighting the Gemstone C"
     },
     {
      "id": "magic-camelot-teleport-45",
@@ -27837,7 +27892,7 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_45%E2%80%9355:_Camelot_Teleport",
      "rate_source": "prose",
-     "notes": "Repeatedly casting Camelot Teleport offers around 80,000 experience per hour, with 55.5 experience per cast. Training from level 45 to 55 requires a total of 1,895 law runes, which costs −221,715 assuming a staff of air is equipped."
+     "notes": "Repeatedly casting Camelot Teleport (with a Staff of air) offers 55.5 experience each cast and around 80,000 experience per hour (about −2.13 gold per experience). Training from level 45 to 55 requires a total of 1,895 law runes, which costs −223,610."
     },
     {
      "id": "magic-enchanting-bolts-4",
@@ -28036,7 +28091,7 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_71%2B_Cure_Me_at_Araxtyes",
      "rate_source": "prose",
-     "notes": "Starting at level 71 Magic (or level 65 with expensive boosts) casting Cure Me from the Lunar spellbook can achieve up to 414,000 experience per hour with good focus, but costs −3,762,000 per hour. Cure Me can be cast once every game tick (0.6 seconds), and the Araxytes in the Morytania Spider Cave "
+     "notes": "Continuously casting Cure Me from the Lunar spellbook can gain up to 414,000 experience per hour with good focus, but costs −3,684,000 per hour (or −8.90 GP/XP). Cure Me can be cast once every game tick (0.6 seconds), and the Araxytes in the Morytania Spider Cave can continuously inflict the player "
     },
     {
      "id": "magic-profitable-methods-7",
@@ -28539,7 +28594,7 @@
   }
  },
  "Infinity hat#0": {
-  "revid": 15326928,
+  "revid": 15429499,
   "v": 2,
   "result": {
    "reqs": {
@@ -28746,7 +28801,7 @@
   }
  },
  "Sanguinesti staff#0": {
-  "revid": 15394295,
+  "revid": 15432832,
   "v": 2,
   "result": {
    "reqs": {
@@ -29047,6 +29102,235 @@
      }
     ],
     "assumption": "Assumes 1200 bracelets per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Catching snowy knights (Brittle Isle)": {
+  "revid": 15432706,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Sailing",
+       "level": 81
+      },
+      {
+       "skill": "Construction",
+       "level": 69
+      },
+      {
+       "skill": "Hunter",
+       "level": 35
+      }
+     ],
+     "quests": [
+      "Making Friends with My Arm"
+     ],
+     "diaries": [],
+     "items": [
+      "Boat with a greater teleportation focus and an eternal brazier.",
+      "Teleport to Boat tablets, a rune pouch with Teleport to Boat runes, or a Sailing cape.",
+      "Sailors' amulet or other bank teleport.",
+      "Insect net (if below 45)"
+     ],
+     "other": [
+      "Weight-reducing clothing (recommended)"
+     ]
+    },
+    "profit": 1972406,
+    "xp": [
+     {
+      "skill": "Hunter",
+      "xp_hr": 46200
+     }
+    ],
+    "assumption": "Assumes 1050 moths caught per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Crafting bolts of canvas": {
+  "revid": 15291911,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Crafting",
+       "level": 39
+      },
+      {
+       "skill": "Construction",
+       "level": 29,
+       "kind": "recommended",
+       "note": "for building the loom and bank on Fossil Island (highly recommended)"
+      }
+     ],
+     "quests": [
+      "Bone Voyage"
+     ],
+     "diaries": [],
+     "items": [
+      "Jute fibre at Loom (39 Crafting required)"
+     ],
+     "other": [
+      "High",
+      "Agility",
+      "levels and",
+      "weight-reducing clothing",
+      "are recommended"
+     ]
+    },
+    "profit": 203500,
+    "xp": [
+     {
+      "skill": "Crafting",
+      "xp_hr": 82500
+     }
+    ],
+    "assumption": "Assumes 1100 canvases per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Casting Hunter kit": {
+  "revid": 15402990,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Magic",
+       "level": 71
+      }
+     ],
+     "quests": [
+      "Dream Mentor"
+     ],
+     "diaries": [],
+     "items": [
+      "Earth staff",
+      "Astral runes",
+      "Huntsman's kit"
+     ],
+     "other": [
+      "Lunar Spellbook"
+     ]
+    },
+    "profit": 114000,
+    "xp": [
+     {
+      "skill": "Magic",
+      "xp_hr": 105000
+     }
+    ],
+    "assumption": "Assumes 1500 opened hunter kits per hour",
+    "strategy_url": null,
+    "style": "magic"
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Killing Zamorak monks": {
+  "revid": 15314791,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Defence",
+       "level": 20,
+       "note": "if Dragon Slayer I is not completed"
+      },
+      {
+       "skill": "Magic",
+       "level": 37,
+       "note": "to cast Falador Teleport (optional)"
+      }
+     ],
+     "quests": [
+      "Dragon Slayer I"
+     ],
+     "diaries": [],
+     "items": [
+      "Green dragonhide armour",
+      ",",
+      "Studded body",
+      "if",
+      "Dragon Slayer I",
+      "is not completed,",
+      "Food",
+      "(Optional),",
+      "Law rune",
+      ",",
+      "Air runes",
+      ", and",
+      "Water runes",
+      ", for",
+      "Falador Teleport",
+      "(optional)"
+     ],
+     "other": []
+    },
+    "profit": 23865,
+    "xp": [
+     {
+      "skill": "Ranged",
+      "xp_hr": 6000
+     },
+     {
+      "skill": "Hitpoints",
+      "xp_hr": 2000
+     }
+    ],
+    "assumption": "Assumes 150 kills per hour",
+    "strategy_url": null,
+    "style": "magic"
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Mining gold ore (free-to-play)": {
+  "revid": 14389088,
+  "v": 2,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Mining",
+       "level": 40
+      }
+     ],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "Rune pickaxe"
+     ],
+     "other": [
+      "Combat level 65+ (recommended)"
+     ]
+    },
+    "profit": 15120,
+    "xp": [
+     {
+      "skill": "Mining",
+      "xp_hr": 7800
+     }
+    ],
+    "assumption": "Assumes 120 ores per hour",
     "strategy_url": null,
     "style": null
    },
