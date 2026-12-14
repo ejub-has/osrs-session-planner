@@ -1,19 +1,20 @@
 {
- "confirmed": 72,
+ "confirmed": 73,
  "disagreements": [],
  "unparsed": [
-  "Dragon scimitar",
+  "Barrows gloves",
+  "Ava's accumulator",
+  "Ava's attractor",
+  "Imbued saradomin cape"
+ ],
+ "no_requirement_stated": [
   "Infernal cape",
   "Fire cape",
   "Amulet of fury",
-  "Barrows gloves",
   "Berserker ring (i)",
   "Ring of suffering (i)",
   "Warrior ring",
-  "Ava's accumulator",
-  "Ava's attractor",
   "Archers ring (i)",
-  "Imbued saradomin cape",
   "Seers ring (i)"
  ],
  "missing_pages": []
