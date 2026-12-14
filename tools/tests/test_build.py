@@ -15,6 +15,7 @@ PAGES = {
     "Pay-to-play Fishing training": page("training_fishing_excerpt.html"),
     "Dragon boots": page("item_dragon_boots_lead.html"),
     "Masori body (f)": page("item_masori_body_f_lead.html"),
+    "Amulet of fury": "<div class='mw-parser-output'><p>The amulet of fury is one of the most powerful amulets.</p></div>",
 }
 
 
@@ -153,6 +154,21 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Twisted bow", report["missing_pages"])
         boots = next(i for st in doc["styles"].values() for items in st["slots"].values() for i in items if i["name"] == "Dragon boots")
         self.assertEqual(boots["reqs_source"], "wiki-confirmed")
+        # A lead with no level agrees with a curated item that has none; it is not flagged for review.
+        self.assertIn("Amulet of fury", report["no_requirement_stated"])
+        self.assertNotIn("Amulet of fury", report["unparsed"])
+
+    def test_slayer_task_summary_is_built(self):
+        pages = dict(PAGES)
+        pages["Slayer training"] = page("slayer_task_summary_excerpt.html")
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            self.assertEqual(self.run_build(out, FakeWiki(pages), "--mode", "full"), 0)
+            cat = json.loads((out / "catalog.json").read_text())
+            slayer = {x["name"]: x for x in cat["xp"] if x["skill"] == "Slayer"}
+            self.assertEqual(slayer["Abyssal demons (Magic)"]["xp_hr"], 80000)
+            self.assertIn("Slayer", cat["meta"]["skills"])
+            self.assertFalse(any("Slayer" in w for w in cat["meta"]["warnings"]))
 
 
 class ClientTests(unittest.TestCase):

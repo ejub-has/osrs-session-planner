@@ -181,7 +181,7 @@ class MmgMethodTests(unittest.TestCase):
         self.assertIn("Food and potions", reqs["items"])
         self.assertIn("Hitpoints recommended", reqs["other"])
         self.assertIn("Various others required for quests", reqs["other"])
-        self.assertTrue(any(o.startswith("82+ for an Ornate rejuvenation pool") for o in reqs["other"]))
+        self.assertIn("Construction 82+ for an Ornate rejuvenation pool", reqs["other"])
 
     def test_assumption_strategy_style_and_xp(self):
         self.assertEqual(self.detail["assumption"], "Assumes 30 kills per hour")
@@ -305,6 +305,97 @@ class ItemTests(unittest.TestCase):
         html = "<div class='mw-parser-output'><p>The <b>Thing</b> requires level 90 Crafting to make.</p></div>"
         self.assertIsNone(parse_item_requirements(html))
 
+    def test_wielded_by_players_who_have(self):
+        html = ("<div class='mw-parser-output'><p>It can only be wielded by players who have 60 Attack and have "
+                "completed the Monkey Madness I quest.</p></div>")  # Dragon scimitar lead, 2026-12-04
+        self.assertEqual(parse_item_requirements(html), {"Attack": 60})
 
+    def test_quest_reward_condition_is_not_an_equip_requirement(self):
+        html = ("<div class='mw-parser-output'><p>Ava's accumulator is awarded by completing the quest Animal Magnetism "
+                "if the player is level 50 Ranged or above.</p></div>")
+        self.assertIsNone(parse_item_requirements(html))
+
+
+
+class MmgRequirementTextTests(unittest.TestCase):
+    """Cells written as prose with inline links (no list) must stay one requirement per line (real pages)."""
+
+    def reqs(self, name):
+        detail, _ = parse_mmg_method(page(name), name)
+        return detail["requirements"]
+
+    def test_inline_links_do_not_split_a_requirement(self):
+        other = self.reqs("mmg_method_thermy_reqs.html")["other"]
+        self.assertIn("King's Ransom to use Piety", other)
+        self.assertNotIn("to use", other)
+
+    def test_skill_icons_keep_their_skill_name(self):
+        other = self.reqs("mmg_method_sinister_chests_reqs.html")["other"]
+        self.assertEqual(len(other), 1)
+        self.assertIn("Construction 50 and Magic 40 for Teleport to House", other[0])
+        self.assertTrue(other[0].startswith("Hard Ardougne Diary recommended"))
+
+    def test_quest_cell_ignores_links_inside_qualifiers(self):
+        reqs = self.reqs("mmg_method_steam_runes_reqs.html")
+        self.assertEqual(reqs["quests"], ["Lunar diplomacy", "Enter the Abyss"])
+        self.assertIn("Graceful outfit (for better run restoration), Raiments of the Eye (for more runes per trip)", reqs["other"])
+
+    def test_quest_list_on_one_line(self):
+        from tools.parsers.mmg import quest_names
+        cell = BeautifulSoup('<td><a href="/w/A">Dragon Slayer II</a>, <a href="/w/B">Monkey Madness I</a> and '
+                             '<a href="/w/C">Sins of the Father</a></td>', "html.parser").td
+        self.assertEqual(quest_names(cell), ["Dragon Slayer II", "Monkey Madness I", "Sins of the Father"])
+
+    def test_no_fragments_anywhere(self):
+        for name in ("mmg_method_thermy_reqs.html", "mmg_method_sinister_chests_reqs.html",
+                     "mmg_method_steam_runes_reqs.html", "mmg_method_vorkath_dhcb.html"):
+            reqs = self.reqs(name)
+            for line in reqs["items"] + reqs["other"]:
+                self.assertFalse(line[0].islower() and len(line.split()) < 3, f"{name}: fragment {line!r}")
+
+
+class SummaryTableTests(unittest.TestCase):
+    def test_slayer_task_summary_rows_become_methods(self):
+        methods, warnings = parse_training_page(page("slayer_task_summary_excerpt.html"), "Slayer", "https://w/Slayer_training")
+        self.assertEqual(warnings, [])
+        by = by_name(methods)
+        self.assertEqual(by["Aberrant spectres"]["min_level"], 60)
+        self.assertEqual(by["Aberrant spectres"]["xp_hr"], 35000)
+        self.assertEqual(by["Aberrant spectres"]["requirements"]["skills"], [{"skill": "Slayer", "level": 60}])
+        self.assertEqual(by["Abyssal demons (Magic)"]["xp_hr"], 80000)
+        self.assertEqual(by["Abyssal demons (Venator Bow)"]["xp_hr"], 53000)
+        self.assertEqual(by["Abyssal demons (Melee)"]["xp_hr"], 40000)
+        self.assertEqual(by["Ankou"]["requirements"]["skills"], [])
+        self.assertTrue(by["Abyssal demons (Magic)"]["url"].endswith("#Task_summary"))
+        self.assertIn("block for XP", by["Abyssal demons (Magic)"]["notes"])
+        self.assertTrue(all(m["rate_source"] == "summary" for m in methods))
+
+    def test_woodcutting_level_99_table_and_table_captions(self):
+        methods, _ = parse_training_page(page("training_woodcutting_excerpt.html"), "Woodcutting", "https://w/WC")
+        by = by_name(methods)
+        self.assertEqual(by["Teak trees (1.5-tick woodcutting)"]["xp_hr"], 235000)
+        self.assertEqual(by["Teak trees (2-tick woodcutting)"]["xp_hr"], 215000)
+        self.assertNotIn("Teak logs", by)  # covered by the Teak trees section
+        oak = by["Oak logs"]
+        self.assertEqual((oak["min_level"], oak["xp_hr"], oak["rate_basis"], oak["members"]), (15, 40000, "at level 99", False))
+        self.assertEqual(by["Normal logs"]["xp_hr"], 18750)  # upper end of '12,500–18,750'
+        self.assertTrue(by["Achey logs"]["members"])
+
+    def test_rate_variants(self):
+        from tools.parsers.training import rate_variants
+        self.assertEqual(rate_variants("80,000 (Magic) 53,000 (Venator Bow) 40,000 (Melee)"),
+                         [(80000, "Magic"), (53000, "Venator Bow"), (40000, "Melee")])
+        self.assertEqual(rate_variants("12,500–18,750"), [(18750, "")])
+        self.assertEqual(rate_variants("35k"), [(35000, "")])
+        self.assertEqual(rate_variants("Varies"), [])
+
+
+class ProseRateTests(unittest.TestCase):
+    def test_worked_examples_are_not_rates(self):
+        from tools.parsers.training import prose_rates
+        text = ("For example, if it took the player 5 minutes to do a tree run and the player gained 100,000 Farming "
+                "experience from the run, the experience rate would effectively be 1,200,000 experience per hour. "
+                "Players can get around 90,000 experience per hour at level 74.")
+        self.assertEqual(prose_rates([text]), [(90000, 74)])
 if __name__ == "__main__":
     unittest.main()
