@@ -381,6 +381,27 @@ class SummaryTableTests(unittest.TestCase):
         self.assertEqual(by["Normal logs"]["xp_hr"], 18750)  # upper end of '12,500–18,750'
         self.assertTrue(by["Achey logs"]["members"])
 
+    def test_described_rows_get_short_names_and_skip_known_methods(self):
+        # Layout of the Magic training page's level table as fetched on 2026-12-14 (the 2026-12-04 capture predates it).
+        html = """<div class="mw-parser-output">
+<h3 id="Levels_55-99:_High_Level_Alchemy">Levels 55-99: High Level Alchemy</h3>
+<p>Players gain around 78,000 experience per hour casting High Level Alchemy.</p>
+<h2 id="Levels">Experience by level</h2>
+<table class="wikitable"><tr><th>Level</th><th>Method and infos</th><th>XP/h</th></tr>
+<tr><td>7</td><td>Using Lvl-1 Enchant to enchant Sapphire jewellery. Assuming you have all the materials, you can
+enchant approximately 1,600 items an hour.</td><td>28,000</td></tr>
+<tr><td>55</td><td>Casting High Level Alchemy. You can cast High level alchemy up to 1,200 times an hour.</td><td>78,000</td></tr>
+<tr><td>71</td><td>Hunter Kit can bring a decent profit as long as a staff of earth is used. (Note: Requires Dream Mentor.)</td><td>52,000</td></tr>
+<tr><td>86</td><td>Cast Plank Make. Use a staff of earth for the lowest rune cost.</td><td>166,000</td></tr>
+</table></div>"""
+        methods, _ = parse_training_page(html, "Magic", "https://w/Magic")
+        names = [m["name"] for m in methods]
+        self.assertEqual(names, ["High Level Alchemy", "Using Lvl-1 Enchant to enchant Sapphire jewellery",
+                                 "Hunter Kit can bring a decent profit", "Cast Plank Make"])
+        plank = by_name(methods)["Cast Plank Make"]
+        self.assertEqual((plank["min_level"], plank["xp_hr"]), (86, 166000))
+        self.assertIn("staff of earth", plank["notes"])
+
     def test_rate_variants(self):
         from tools.parsers.training import rate_variants
         self.assertEqual(rate_variants("80,000 (Magic) 53,000 (Venator Bow) 40,000 (Melee)"),

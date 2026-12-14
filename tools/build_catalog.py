@@ -36,7 +36,7 @@ def training_titles(skill: str) -> list[str]:
 
 # Bump when a parser changes what it extracts. Cached results carry the version they were parsed with, and a
 # result from another version is parsed again, so a fixed parser is never masked by an unchanged wiki revision.
-PARSER_VERSION = 3
+PARSER_VERSION = 4
 
 
 class CachedWiki:

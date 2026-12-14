@@ -220,16 +220,34 @@ def _name_column(cols: list[dict[str, Any]], body: list[list[dict[str, Any]]], t
 
 
 def _plural_label(name: str, label: str) -> str:
+    """'Oak' in a 'Log' column -> 'Oak logs'. Multi-word headers ('Method and infos') are never appended."""
     low = label.strip().lower()
-    if not low or low in NAME_LABELS or low in name.lower():
+    if not low or " " in low or low in NAME_LABELS or low in name.lower():
         return name
     return f"{name} {low}s"
+
+
+MAX_NAME = 60
+
+
+def short_name(text: str) -> str:
+    """A cell that describes the method in sentences is named by its first sentence, cut at a word boundary
+    ('Using Lvl-1 Enchant to enchant Sapphire jewellery. Assuming ...' -> 'Using Lvl-1 Enchant to enchant Sapphire
+    jewellery'). Short cells are returned unchanged."""
+    if len(text) <= MAX_NAME:
+        return text
+    first = re.split(r"(?<=[.!?])\s+", text, maxsplit=1)[0].rstrip(".!? ")
+    first = re.split(r",?\s+(?:but|although|as long as|which)\b|\s+\((?:note|requires)", first, maxsplit=1, flags=re.I)[0]
+    if len(first) <= MAX_NAME:
+        return first
+    return first[:MAX_NAME].rsplit(" ", 1)[0].rstrip(",;:") + "..."
 
 
 def summary_table_methods(sections: list[dict[str, Any]], skill: str, page_url: str,
                           existing: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """One XP method per row of a summary table, skipping rows a 'Levels' section already covers."""
-    known = " | ".join(m["name"].lower() for m in existing)
+    known_names = [m["name"].lower() for m in existing]
+    known = " | ".join(known_names)
     out: list[dict[str, Any]] = []
     for sec in sections:
         if LEVELS_RE.match(sec["title"]):
@@ -254,12 +272,16 @@ def summary_table_methods(sections: list[dict[str, Any]], skill: str, page_url: 
             if j_name is None:
                 continue
             for row in body:
-                base = clean_text(_cell(row, j_name))
+                full_text = clean_text(_cell(row, j_name))
+                base = short_name(full_text)
                 level = first_int(_cell(row, j_level))
                 if not base or level is None or not 1 <= level <= 126:
                     continue
                 name = _plural_label(base, cols[j_name]["label"])
                 if base.lower() in known or name.lower() in known:
+                    continue
+                # A described row ("Casting High Level Alchemy. You can cast ...") that names a section method.
+                if any(len(k) >= 6 and k in full_text.lower() for k in known_names):
                     continue
                 variants = rate_variants(_cell(row, j_xp))
                 for xp, variant in variants[:MAX_GROUPS_PER_TABLE]:
@@ -288,6 +310,8 @@ def summary_table_methods(sections: list[dict[str, Any]], skill: str, page_url: 
                     if gp is not None:
                         method["gp_hr"] = int(gp)
                     note = clean_text(_cell(row, j_note)) if j_note is not None else ""
+                    if not note and full_text != base:
+                        note = full_text
                     if note:
                         method["notes"] = note[:300]
                     if label.lower() not in " | ".join(m["name"].lower() for m in out):
