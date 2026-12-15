@@ -17,7 +17,13 @@
   --accent: var(--xp);
   --on-accent: #07141a;
   --radius: 8px;
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* SF Pro on Apple devices; Inter (closest open equivalent, loaded in index.html) everywhere else. */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);   /* iOS-like: quick start, soft landing */
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --fast: 140ms;
+  --med: 240ms;
 }
 
 :root[data-theme="light"] {
@@ -302,6 +308,145 @@ table.bis-table { min-width: 620px; }
 /* Footer ---------------------------------------------------------------- */
 .foot { max-width: 1480px; margin: 0 auto; padding: 8px 24px 40px; color: var(--muted); font-size: 12.5px; display: grid; gap: 6px; }
 
+
+/* Type and motion -------------------------------------------------------- */
+body { font-feature-settings: "cv11", "ss01", "ss03"; letter-spacing: -0.006em; text-rendering: optimizeLegibility; }
+h1, h2, h3, .brand, .rate, .drawer .ratebox b, .account .vitals b, .timer .left { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+.card, .tablewrap, .slot, .timer { border-radius: 14px; }
+.card, .tablewrap { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px -12px rgba(0, 0, 0, 0.18); }
+.topbar { background: color-mix(in srgb, var(--panel) 78%, transparent); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
+
+/* Controls: hover brightens, press sinks, release springs back. */
+.btn, .seg button, .styles button, .recent button, .check, .sorter, .tabs button, .c-name .name, .item, .sk {
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease),
+              box-shadow var(--fast) var(--ease), transform var(--med) var(--spring), opacity var(--fast) var(--ease);
+}
+.btn, input[type="text"], input[type="number"], input[type="url"], select { border-radius: 10px; }
+.btn { font-weight: 560; }
+.btn:hover { background: color-mix(in srgb, var(--text) 6%, var(--raised)); }
+.btn.primary:hover { filter: none; background: color-mix(in srgb, #fff 12%, var(--accent)); }
+.btn:active, .seg button:active, .styles button:active, .recent button:active, .check:active, .tabs button:active, .sorter:active {
+  transform: scale(0.96); transition-duration: 60ms;
+}
+.btn.primary { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 4px 14px -6px var(--accent); }
+.recent button:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+
+input[type="text"], input[type="number"], input[type="url"], select {
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+input[type="text"]:focus, input[type="number"]:focus, input[type="url"]:focus, select:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Segmented controls: an iOS-style track with a raised thumb on the selected option. */
+.seg, .styles { background: color-mix(in srgb, var(--text) 7%, var(--bg)); border: 0; border-radius: 10px; padding: 2px; gap: 2px; display: inline-flex; }
+.seg button, .styles button { border: 0; border-radius: 8px; background: transparent; padding: 6px 13px; color: var(--muted); }
+.seg button + button { border-left: 0; }
+.seg button:hover, .styles button:hover { color: var(--text); }
+.seg button[aria-pressed="true"], .styles button[aria-pressed="true"] {
+  background: var(--panel); color: var(--text); font-weight: 620;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px -2px rgba(0, 0, 0, 0.18);
+}
+.seg button[aria-pressed="true"]::before, .styles button[aria-pressed="true"]::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  margin-right: 7px; vertical-align: 1px; animation: pop var(--med) var(--spring);
+}
+.check { transition-property: background-color, border-color, transform; }
+.check input { transition: transform var(--med) var(--spring); }
+.check input:checked { animation: pop var(--med) var(--spring); }
+
+/* Tabs: the underline grows in from the centre and the label lifts slightly. */
+.tabs button { position: relative; border-bottom: 0; padding: 10px 16px 12px; }
+.tabs button::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--tab-color, var(--accent)); transform: scaleX(0); opacity: 0;
+  transition: transform var(--med) var(--spring), opacity var(--fast) var(--ease);
+}
+.tabs button:hover::after { transform: scaleX(0.35); opacity: 0.45; }
+.tabs button[aria-selected="true"]::after { transform: scaleX(1); opacity: 1; }
+
+/* Content enters with a short fade-up when a tab or style changes. */
+.view.enter > * { animation: rise var(--med) var(--ease) both; }
+.view.enter > *:nth-child(2) { animation-delay: 30ms; }
+.view.enter > *:nth-child(3) { animation-delay: 60ms; }
+
+/* Rows and cards respond to the pointer. */
+.methods tbody tr { transition: background-color var(--fast) var(--ease); }
+.c-name .name { display: inline-block; }
+.c-name .name:hover { transform: translateX(2px); }
+.item:hover { transform: translateY(-2px); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35); }
+.item.best { animation: glow 1.6s var(--ease) 1; }
+.sk[data-hl] { animation: pop var(--med) var(--spring); }
+.chip { transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+
+/* Sortable headers. */
+.methods th:has(.sorter) { padding: 0; }
+.sorter {
+  all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 5px; width: 100%; padding: 10px 14px;
+  cursor: pointer; color: inherit; font: inherit; border-radius: 6px;
+}
+th.r .sorter { justify-content: flex-end; }
+.sorter:hover { color: var(--text); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.sorter:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sorter .arrow { opacity: 0.35; font-size: 11px; transition: opacity var(--fast) var(--ease), transform var(--med) var(--spring); }
+.sorter:hover .arrow { opacity: 0.7; }
+.sorter.on { color: var(--text); }
+.sorter.on .arrow { opacity: 1; color: var(--accent); }
+
+.drawer { border-radius: 18px 0 0 18px; }
+.drawer.open { animation: slide-in var(--med) var(--ease); }
+.scrim { animation: fade var(--med) var(--ease); backdrop-filter: blur(2px); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent); } 100% { box-shadow: 0 0 0 1px var(--ok) inset; } }
+
+
+/* Callouts: GitHub alert vocabulary from the markdown-design skill. */
+.alert {
+  --tone: var(--muted);
+  display: grid; gap: 2px; padding: 9px 12px 10px 14px; border-radius: 10px; font-size: 13px; line-height: 1.45;
+  border-left: 3px solid var(--tone); background: color-mix(in srgb, var(--tone) 9%, var(--panel)); color: var(--text);
+  animation: rise var(--med) var(--ease) both;
+}
+.alert-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tone); }
+.alert.note { --tone: #4493f8; }
+.alert.tip { --tone: var(--ok); }
+.alert.important { --tone: #ab7df8; }
+.alert.warning { --tone: var(--warn); }
+.alert.caution { --tone: var(--bad); }
+:root[data-theme="light"] .alert.note { --tone: #0969da; }
+:root[data-theme="light"] .alert.important { --tone: #8250df; }
+.banner { padding: 10px 24px; background: transparent; border-bottom: 0; }
+.banner .alert { max-width: 1432px; margin: 0 auto; }
+.conn .alert { margin: 8px 0; font-size: 12.5px; }
+
+/* Key numbers above a table. */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.kpi {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px;
+  animation: rise var(--med) var(--ease) both;
+}
+.kpi:nth-child(2) { animation-delay: 40ms; }
+.kpi:nth-child(3) { animation-delay: 80ms; }
+.kpi b { font-family: var(--font-display); font-size: 22px; font-weight: 680; letter-spacing: -0.02em; color: var(--accent); }
+.kpi b small { font-size: 13px; color: var(--muted); font-weight: 560; }
+.kpi span { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Progress to the next level on each skill tile. */
+.sk-bar { position: absolute; left: 8px; right: 8px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.sk-bar i { display: block; height: 100%; background: var(--xp); border-radius: 2px; transform-origin: left; animation: grow 0.6s var(--ease) both; }
+
+/* Status markers: a coloured dot carries the meaning, the text names it. */
+.status { display: inline-flex; align-items: center; gap: 7px; }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.status.qualified .dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+.status.unknown .dot { background: transparent; border: 1.5px solid currentColor; }
+
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 /* Responsive ------------------------------------------------------------ */
 @media (max-width: 960px) {
   .shell { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; }
@@ -314,6 +459,5 @@ table.bis-table { min-width: 620px; }
   .slot h3 { padding-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .drawer.open { animation: none; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

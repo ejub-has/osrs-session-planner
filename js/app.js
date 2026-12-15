@@ -1,6 +1,6 @@
 // OSRS session planner: browser entry point. Reads public data only; nothing here touches the game client.
 import { CONFIG } from "./config.js";
-import { SKILL_PANEL_ORDER } from "./levels.js";
+import { SKILL_PANEL_ORDER, xpForLevel } from "./levels.js";
 import { fetchHiscores, normalizeRsn, LookupError } from "./hiscores.js";
 import { buildRows, classifyEntry, DEFAULT_FILTERS, DEFAULT_SORT, SORT_KEYS, hoursToLevel, formatHours } from "./model.js";
 import { deficitLabel } from "./requirements.js";
@@ -18,6 +18,8 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 const safeUrl = (u) => (/^https:\/\//i.test(u ?? "") ? u : "#");
 
 const prefs = load(storage, KEYS.prefs, {});
+const SORTABLE = new Set([...Object.keys(SORT_KEYS), "hours"]);
+const validSort = (v) => (v && SORTABLE.has(v.key) && (v.dir === "asc" || v.dir === "desc") ? v : null);
 const savedFilters = load(storage, KEYS.filters, {});
 const params = new URLSearchParams(location.search);
 
@@ -62,8 +64,7 @@ const ctxFor = (tab) => ({
   sort: state.sort[tab] ?? DEFAULT_SORT,
   sortExtra: { hours: (r) => { const t = targetFor(r.entry); return t == null ? null : hoursToLevel(r.entry, state.account, r.rate, t); } },
 });
-const SORTABLE = new Set([...Object.keys(SORT_KEYS), "hours"]);
-const validSort = (v) => (v && SORTABLE.has(v.key) && (v.dir === "asc" || v.dir === "desc") ? v : null);
+
 const persistFilters = () => save(storage, KEYS.filters, state.filters);
 // A proxy URL saved in this browser wins over js/config.js, so a deployment can be tested before it is committed.
 const proxyUrl = () => (/^https:\/\//i.test(prefs.proxyUrl ?? "") ? prefs.proxyUrl : CONFIG.hiscoresProxyUrl);
@@ -80,6 +81,20 @@ function syncUrl() {
 
 function needAttr(skills) {
   return skills.map((s) => `${s.skill}:${s.level}:${s.kind === "recommended" ? "rec" : "req"}`).join(",");
+}
+
+/* Callouts in the GitHub alert style (NOTE, TIP, IMPORTANT, WARNING, CAUTION) of the markdown-design skill. */
+const ALERT_LABEL = { note: "Note", tip: "Tip", important: "Important", warning: "Warning", caution: "Caution" };
+function alertBox(kind, html, extra = "") {
+  return `<div class="alert ${kind}" ${extra}><span class="alert-label">${ALERT_LABEL[kind]}</span><div>${html}</div></div>`;
+}
+
+/** Fraction of the way from the current level to the next, for the skill tile progress bar. */
+function levelProgress(skill) {
+  if (!skill || skill.level >= 99) return 1;
+  const lo = xpForLevel(skill.level);
+  const hi = xpForLevel(skill.level + 1);
+  return Math.max(0, Math.min(1, ((skill.xp ?? lo) - lo) / (hi - lo)));
 }
 
 /* Account ------------------------------------------------------------------ */
@@ -148,6 +163,7 @@ function renderAccount() {
         <span class="sk-name">${esc(s)}</span>
         <span class="sk-lv">${a ? a.skills[s].level : "–"}</span>
         <span class="sk-need"></span>
+        ${a ? `<span class="sk-bar" aria-hidden="true"><i style="width:${(levelProgress(a.skills[s]) * 100).toFixed(1)}%"></i></span>` : ""}
       </li>`).join("")}</ul></details>`;
   const meta = a ? `
       <div class="meta">
@@ -167,7 +183,7 @@ function connectionBox() {
   return `
     <details class="conn" ${open ? "open" : ""}>
       <summary>Connection</summary>
-      <p class="hint">The hiscores send no CORS header, so lookups go through your proxy (proxy/cloudflare-worker.js). Proxy: ${esc(source)}.</p>
+      ${alertBox(current ? "note" : "important", `The hiscores send no CORS header, so lookups go through your proxy (proxy/cloudflare-worker.js). Proxy: ${esc(source)}.`)}
       <form class="conn-form" data-form="proxy">
         <label class="sr" for="proxy-url">Proxy URL</label>
         <input id="proxy-url" type="url" placeholder="https://your-worker.workers.dev" value="${esc(prefs.proxyUrl ?? "")}" spellcheck="false">
@@ -225,11 +241,11 @@ function renderBanner() {
   const meta = state.data.catalog?.meta;
   if (state.dataError) {
     el.className = "banner error";
-    el.textContent = state.dataError;
+    el.innerHTML = alertBox("caution", esc(state.dataError));
     el.hidden = false;
   } else if (meta && meta.source !== "wiki") {
     el.className = "banner";
-    el.textContent = meta.banner || "Sample data is loaded. Run the Refresh data workflow to load the full wiki catalog.";
+    el.innerHTML = alertBox("warning", esc(meta.banner || "Sample data is loaded. Run the Refresh data workflow to load the full wiki catalog."));
     el.hidden = false;
   } else {
     el.hidden = true;
@@ -324,7 +340,7 @@ function statusCell(row) {
   let text = labels[row.status];
   if (row.status === "locked") text = deficitLabel(row.evaluation.unmet);
   const notes = row.reasons.filter((r) => r.code !== "locked").map((r) => r.label);
-  return `<td class="c-status"><span class="status ${row.status}">${esc(text)}</span>${notes.map((n) => `<span class="dimnote">${esc(n)}</span>`).join("")}</td>`;
+  return `<td class="c-status"><span class="status ${row.status}"><i class="dot" aria-hidden="true"></i>${esc(text)}</span>${notes.map((n) => `<span class="dimnote">${esc(n)}</span>`).join("")}</td>`;
 }
 
 function levelsLabel(e) {
@@ -383,6 +399,28 @@ function sortHeader(tab, label, key, cls, title) {
   return `<th class="${cls}" aria-sort="${aria}"${title ? ` title="${esc(title)}"` : ""}><button type="button" class="sorter${on ? " on" : ""}" data-action="sort" data-key="${key}">${esc(label)}<span class="arrow" aria-hidden="true">${on ? (sort.dir === "asc" ? "\u2191" : "\u2193") : "\u2195"}</span></button></th>`;
 }
 
+/** Key numbers above a method table, taken only from the rows shown (show, then tell). */
+function kpiStrip(tab, rows) {
+  if (!state.account || !rows.length) return "";
+  const open = rows.filter((r) => r.status === "qualified" && !r.dim);
+  const best = open.reduce((b, r) => ((r.rate ?? -1) > (b?.rate ?? -1) ? r : b), null);
+  const tiles = [
+    { value: `${full(open.length)}<small> / ${full(rows.length)}</small>`, label: "Qualified and inside your filters" },
+    best ? { value: compact(best.rate), label: `Best ${tab === "xp" ? "XP" : "GP"}/hr: ${esc(best.entry.name)}` } : null,
+  ];
+  if (tab === "xp") {
+    const quick = open
+      .map((r) => ({ r, h: hoursToLevel(r.entry, state.account, r.rate, targetFor(r.entry)) }))
+      .filter((x) => x.h > 0)
+      .reduce((b, x) => (!b || x.h < b.h ? x : b), null);
+    if (quick) tiles.push({ value: esc(formatHours(quick.h)), label: `Quickest level: ${esc(quick.r.entry.skill)} ${targetFor(quick.r.entry)} via ${esc(quick.r.entry.name)}` });
+  } else {
+    const low = open.filter((r) => /low/i.test(r.entry.intensity ?? "")).reduce((b, r) => ((r.rate ?? -1) > (b?.rate ?? -1) ? r : b), null);
+    if (low) tiles.push({ value: compact(low.rate), label: `Best low-intensity: ${esc(low.entry.name)}` });
+  }
+  return `<div class="kpis">${tiles.filter(Boolean).map((t) => `<div class="kpi"><b class="num">${t.value}</b><span>${t.label}</span></div>`).join("")}</div>`;
+}
+
 function renderMethods(tab) {
   const entries = state.data.catalog?.[tab] ?? [];
   if (!state.data.catalog) return `<div class="empty-state"><h3>Loading methods</h3><p>Fetching the method catalog.</p></div>`;
@@ -392,7 +430,8 @@ function renderMethods(tab) {
   const rows = buildRows(entries, ctxFor(tab));
   const dimmed = rows.filter((r) => r.dim).length;
   const hint = state.account ? "" : " Look up a player to check requirements.";
-  const count = `<p class="count">${rows.length} method${rows.length === 1 ? "" : "s"} shown${state.mode === "dim" && dimmed ? `, ${dimmed} outside your filters` : ""}.${hint}</p>`;
+  const kpis = kpiStrip(tab, rows);
+  const count = `${kpis}<p class="count">${rows.length} method${rows.length === 1 ? "" : "s"} shown${state.mode === "dim" && dimmed ? `, ${dimmed} outside your filters` : ""}.${hint}</p>`;
   if (!rows.length) {
     return `${count}<div class="empty-state"><h3>Nothing matches</h3><p>Clear the search, switch filters from Hide to Grey out, or turn off Qualified only.</p></div>`;
   }
@@ -454,7 +493,7 @@ function renderGear() {
   const slots = filterStyle(evaluateStyle(state.data.gear, state.gearStyle, state.account), {
     query: state.query.gear, usableOnly: f.usableOnly && Boolean(state.account), mode: state.mode,
   });
-  const note = state.data.gear.meta?.note ? `<p class="gear-note">${esc(state.data.gear.meta.note)} Quests and diaries are shown as notes and never block an item.${state.account ? "" : " Look up a player to see which items they can wear."}</p>` : "";
+  const note = state.data.gear.meta?.note ? alertBox("note", `${esc(state.data.gear.meta.note)} Quests and diaries are shown as notes and never block an item.${state.account ? "" : " Look up a player to see which items they can wear."}`, 'style="margin-bottom:14px"') : "";
   if (!slots.length) return `${note}<div class="empty-state"><h3>No gear matches</h3><p>Clear the search or turn off Usable only.</p></div>`;
   return `${note}${bisTable()}<h3 class="ladder-head">Ladders, best first</h3><div class="gear">${slots.map((g) => `
     <section class="slot"><h3>${esc(g.slot)}</h3><div class="items">${g.items.map((i, idx) => gearItem(i, idx === g.bestIndex)).join("")}</div></section>`).join("")}</div>`;
@@ -516,7 +555,7 @@ function renderRuns() {
             <button class="btn primary" type="button" data-action="start-farm" data-when="now">Planted just now</button>
             <button class="btn" type="button" data-action="start-farm" data-when="at">Use the time above</button>
           </div>
-          <p class="hint" style="margin-top:10px">${esc(patches.note)}</p>
+          <div style="margin-top:12px">${alertBox("tip", esc(patches.note))}</div>
         </section>
       </div>
       <section>
@@ -588,7 +627,7 @@ function renderDrawer() {
     <h2>${esc(entry.name)}</h2>
     <p class="hint">${esc(entry.type === "xp" ? entry.skill : categoryLabel(entry) || "Money making")}${entry.members === false ? ", free-to-play" : entry.members ? ", members" : ""}</p>
     <div class="ratebox">${rates}</div>
-    ${entry.assumption ? `<p class="hint" style="margin-top:8px">${esc(entry.assumption)}</p>` : ""}
+    ${entry.assumption ? `<div style="margin-top:12px">${alertBox("note", esc(entry.assumption))}</div>` : ""}
     <section>
       <h3>Skills</h3>
       ${ev.skills.length ? `<ul class="reqlist">${ev.skills.map(li).join("")}</ul>` : `<p class="hint">No skill requirements listed.</p>`}
@@ -714,6 +753,14 @@ function renderView() {
   if (state.tab === "runs") tickTimers();
 }
 
+/** Replays the short fade-up of the content; used when the user navigates, not on every filter keystroke. */
+function enterView() {
+  const v = $("#view");
+  v.classList.remove("enter");
+  void v.offsetWidth;
+  v.classList.add("enter");
+}
+
 function renderAll() {
   renderBanner();
   renderAccount();
@@ -735,15 +782,15 @@ document.addEventListener("click", (ev) => {
       state.tab = t.dataset.tab;
       state.drawerId = null;
       syncUrl();
-      renderTabs(); renderToolbar(); renderView(); renderDrawer();
+      renderTabs(); renderToolbar(); renderView(); renderDrawer(); enterView();
       break;
     case "style":
       state.gearStyle = t.dataset.style;
-      syncUrl(); renderToolbar(); renderView();
+      syncUrl(); renderToolbar(); renderView(); enterView();
       break;
     case "see-gear":
       state.tab = "gear"; state.gearStyle = t.dataset.style; state.drawerId = null;
-      syncUrl(); renderTabs(); renderToolbar(); renderView(); renderDrawer();
+      syncUrl(); renderTabs(); renderToolbar(); renderView(); renderDrawer(); enterView();
       break;
     case "mode":
       state.mode = t.dataset.mode; prefs.mode = state.mode; persistPrefs();

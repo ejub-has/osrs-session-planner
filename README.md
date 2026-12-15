@@ -1,11 +1,24 @@
-# OSRS Session Planner 
+# OSRS Session Planner
+
+**Look up a regular OSRS account and see the XP methods, money makers and gear it can use right now, with farm and birdhouse timers.**
+
+Live: <https://ejub-has.github.io/osrs-session-planner/>
+
+## Contents
+- [What it does](#what-it-does)
+- [Architecture](#architecture)
+- [Deploy](#deploy)
+- [Develop](#develop)
+- [Known limits](#known-limits)
+- [Licence](#licence)
 
 A web app for planning an Old School RuneScape session. Look up a regular (non-ironman) account and it shows
 XP and GP methods you can do right now, with XP/hr and GP/hr, full requirements, a best-in-slot gear table that
 shows what the account can equip, and birdhouse and farm run timers.
 
-It is advisory only. It reads public data (hiscores, wiki, Grand Exchange prices), never touches the game client,
-and automates nothing. It does not use the WikiSync/RuneLite plugin API. Not affiliated with Jagex.
+> [!IMPORTANT]
+> Advisory only. It reads public data (hiscores, wiki, Grand Exchange prices), never touches the game client,
+> and automates nothing. It does not use the WikiSync/RuneLite plugin API. Not affiliated with Jagex.
 
 ## What it does
 
@@ -15,6 +28,10 @@ and automates nothing. It does not use the WikiSync/RuneLite plugin API. Not aff
 | GP | Money making guides with GP/hr, category, intensity, the kills/hr or trips/hr the figure assumes, and the boss strategy page. |
 | Gear | A best-in-slot table per style (best item the account can use, the closest upgrade and how many levels it is short), then the full melee, ranged and magic ladders per slot. Usability is decided by skill levels only; quests and diaries appear as small notes. |
 | Runs | Birdhouse and farm run timers with a "Ready at" time, optional browser notifications while a tab is open. |
+
+Every method column can be sorted (click a header; click again to reverse), and the XP and GP tabs open with the key
+numbers for the account: how many methods it qualifies for, the best rate, and the quickest next level or best
+low-intensity money maker.
 
 Behaviour that matters:
 
@@ -27,14 +44,22 @@ Behaviour that matters:
 
 ## Architecture
 
+```mermaid
+flowchart LR
+  subgraph CI["GitHub Actions (weekly + daily + manual)"]
+    build["tools/build_catalog.py"] -->|wiki API| catalog["data/catalog.json"]
+    audit["gear audit"] -->|wiki API| gear["data/gear.json"]
+    curated["patches (curated)"] --> patches["data/patches.json"]
+  end
+  catalog --> pages["GitHub Pages"]
+  gear --> pages
+  patches --> pages
+  pages --> app["Browser app (on every open)"]
+  app -->|"?player=NAME"| proxy["Cloudflare Worker proxy"]
+  proxy --> hiscores["OSRS hiscores (live levels)"]
 ```
-GitHub Actions (weekly + daily + manual)             Browser (on every open)
-  tools/build_catalog.py  -- wiki API -->  data/catalog.json  ─┐
-  tools/audit gear        -- wiki API -->  data/gear.json     ─┼─ GitHub Pages ──►  app
-  tools/patches (curated)                  data/patches.json  ─┘                       │
-                                                                                       ├─► hiscores  (account levels, live)
-                                                                                       └─► never the wiki directly
-```
+
+The browser never calls the wiki directly; only CI does.
 
 **CI snapshot.** A scheduled job fetches and parses the wiki into JSON, commits it, and redeploys the site. The app
 loads that file with `cache: no-cache`, so opening it always shows the latest published snapshot, and it fetches the
@@ -62,6 +87,9 @@ A build that finds fewer than 20 GP or 10 XP methods refuses to write, so a wiki
 Until step 4 completes, the app shows a banner because `data/catalog.json` is a four-row sample.
 
 ### Hiscores access (a proxy is required)
+
+> [!WARNING]
+> Without a deployed proxy and `hiscoresProxyUrl` set in `js/config.js`, every lookup on the live site fails.
 
 The probe run on 2026-12-04 showed that `https://secure.runescape.com/m=hiscore_oldschool/index_lite.json` answers
 without an `Access-Control-Allow-Origin` header, so a browser on GitHub Pages cannot read it directly. (The Grand Exchange
