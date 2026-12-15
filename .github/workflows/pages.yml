@@ -48,7 +48,7 @@ jobs:
           # Versioned asset URLs: a browser never mixes cached modules from an older deploy with new ones.
           python3 -m tools.stamp_assets _site "${GITHUB_SHA::12}"
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
