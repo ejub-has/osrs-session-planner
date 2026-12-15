@@ -1,11 +1,14 @@
-// Optional hiscores proxy for the OSRS Session Planner.
+// Hiscores proxy for the OSRS Session Planner (required: the official hiscores send no CORS header).
 //
-// Use this only if the probe workflow shows the official hiscores do not send CORS headers for your Pages origin,
-// which would stop the browser reading them directly. It forwards one request type and nothing else:
+// It forwards one request type and nothing else:
 //   GET <worker-url>?player=NAME  ->  Jagex index_lite.json for NAME (regular accounts only)
+// Only the origin in ALLOWED_ORIGIN (https://ejub-has.github.io) may call it; responses are cached for 60 seconds.
 //
-// Deploy: Cloudflare dashboard > Workers & Pages > Create > Worker > paste this file > set the ALLOWED_ORIGIN variable
-// to your site origin (for example https://ejub-has.github.io). Then put the worker URL in js/config.js as hiscoresProxyUrl.
+// Deploy, either way:
+//   - Actions > "Deploy hiscores proxy" (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets; settings
+//     come from proxy/wrangler.toml), or
+//   - Cloudflare dashboard > Workers & Pages > Create > Worker > paste this file > set the ALLOWED_ORIGIN variable.
+// Then put the worker URL in js/config.js as hiscoresProxyUrl, or paste it under Connection in the app to test first.
 
 const UPSTREAM = "https://secure.runescape.com/m=hiscore_oldschool/index_lite.json";
 const NAME_RE = /^[A-Za-z0-9 _-]{1,12}$/;

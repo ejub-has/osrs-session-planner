@@ -3,11 +3,12 @@
   "curated": true,
   "reviewed": "2026-12-14",
   "note": "Ladders are a general best-first ranking, not a per-boss calculation. Skill requirements are checked against the wiki by the Refresh data workflow.",
-  "audited_at": "2026-12-14T20:47:26Z",
+  "audited_at": "2026-12-14T23:40:59Z",
   "audit": {
-   "confirmed": 72,
+   "confirmed": 73,
    "disagreements": 0,
-   "unparsed": 13,
+   "unparsed": 4,
+   "no_requirement_stated": 8,
    "missing_pages": 0
   }
  },
@@ -82,7 +83,7 @@
       "notes": [
        "Quest: Monkey Madness I"
       ],
-      "reqs_source": "curated"
+      "reqs_source": "wiki-confirmed"
      }
     ],
     "shield": [

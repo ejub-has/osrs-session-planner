@@ -49,11 +49,25 @@ def prose_rates(paragraphs: list[str]) -> list[tuple[int, int | None]]:
     """(xp per hour, level or None) pairs from sentences like 'around 40,000 experience per hour at level 82'."""
     out: list[tuple[int, int | None]] = []
     for paragraph in paragraphs:
-        for m in RATE_RE.finditer(paragraph):
-            amount = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
-            if 1_000 <= amount <= MAX_PLAUSIBLE_XP:
-                out.append((int(amount), int(m.group(3)) if m.group(3) else None))
+        for sentence in re.split(r"(?<=[.!?])\s+", paragraph):
+            if HYPOTHETICAL_RE.search(sentence):
+                continue  # "For example, if a run took 5 minutes ... 1,200,000 experience per hour" is arithmetic, not a rate
+            out.extend(_sentence_rates(sentence))
     return out
+
+
+HYPOTHETICAL_RE = re.compile(r"\b(for example|for instance|e\.g\.|if it took|hypothetically|would effectively)\b", re.I)
+
+
+def _sentence_rates(sentence: str) -> list[tuple[int, int | None]]:
+    out: list[tuple[int, int | None]] = []
+    for m in RATE_RE.finditer(sentence):
+        amount = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
+        if 1_000 <= amount <= MAX_PLAUSIBLE_XP:
+            out.append((int(amount), int(m.group(3)) if m.group(3) else None))
+    return out
+
+
 SKIP_TABLE_CLASSES = {"equipment", "inventorytable", "navbox", "infobox"}
 MAX_GROUPS_PER_TABLE = 4
 MAX_PLAUSIBLE_XP = 3_000_000
@@ -146,6 +160,165 @@ def _cell(row: list[dict[str, Any]], j: int | None) -> str:
     return row[j]["text"] if j is not None and j < len(row) else ""
 
 
+CAPTION_RE = re.compile(r"(?:experience\s+)?rates\s+(?:for|of)\s+(.{3,60}?)\s+(?:are|is)\s+(?:shown|listed|given)", re.I)
+
+
+def table_caption(table: Tag) -> str:
+    """Short name of a rate table from its <caption> or the sentence before it ('Experience rates for 1.5-tick
+    woodcutting are shown in the table below' -> '1.5-tick woodcutting'). Empty when neither names it."""
+    cap = table.find("caption")
+    if cap is not None and text_of(cap):
+        return text_of(cap)[:60]
+    prev = table.find_previous("p")
+    if prev is not None:
+        m = CAPTION_RE.search(text_of(prev))
+        if m:
+            return clean_text(m.group(1))
+    return ""
+
+
+# Tables outside "Levels N-M" sections that list one method per row with a level and an XP/hr column, such as the
+# Slayer training page's Duradel "Task summary" and Woodcutting's "Experience rates/profit at level 99".
+NAME_LABELS = {"assignment", "method", "name", "activity", "task", "monster"}
+NOTE_RE = re.compile(r"\b(notes?|recommendation)\b", re.I)
+MEMBERS_RE = re.compile(r"\bmembers\b", re.I)
+AT_LEVEL_RE = re.compile(r"\bat\s+(?:level\s+)?(\d{1,2})\b", re.I)
+VARIANT_RE = re.compile(
+    r"(\d[\d,]*(?:\.\d+)?)\s*([kK])?(?:\s*[\u2013\u2014-]\s*(\d[\d,]*(?:\.\d+)?)\s*([kK])?)?\s*(?:\(([^)]{1,40})\))?"
+)
+
+
+def _amount(num: str | None, k: str | None) -> float | None:
+    if not num:
+        return None
+    return float(num.replace(",", "")) * (1000 if k else 1)
+
+
+def rate_variants(text: str) -> list[tuple[int, str]]:
+    """'80,000 (Magic) 53,000 (Venator Bow)' -> [(80000, 'Magic'), (53000, 'Venator Bow')];
+    '12,500–18,750' -> [(18750, '')] (the upper end of a range, which the wiki lists as the attentive rate)."""
+    out: list[tuple[int, str]] = []
+    for m in VARIANT_RE.finditer(text or ""):
+        low = _amount(m.group(1), m.group(2))
+        high = _amount(m.group(3), m.group(4))
+        amount = high if high is not None else low
+        if amount is None or not 1_000 <= amount <= MAX_PLAUSIBLE_XP:
+            continue
+        out.append((int(amount), clean_text(m.group(5) or "")))
+    return out
+
+
+def _name_column(cols: list[dict[str, Any]], body: list[list[dict[str, Any]]], taken: set[int]) -> int | None:
+    for j, col in enumerate(cols):
+        if j in taken:
+            continue
+        texts = [_cell(r, j) for r in body]
+        wordy = [t for t in texts if t and not re.fullmatch(r"[\d,.\s%+\-\u2013]+", t)]
+        if body and len(wordy) >= 0.6 * len(body):
+            return j
+    return None
+
+
+def _plural_label(name: str, label: str) -> str:
+    """'Oak' in a 'Log' column -> 'Oak logs'. Multi-word headers ('Method and infos') are never appended."""
+    low = label.strip().lower()
+    if not low or " " in low or low in NAME_LABELS or low in name.lower():
+        return name
+    return f"{name} {low}s"
+
+
+MAX_NAME = 60
+
+
+def short_name(text: str) -> str:
+    """A cell that describes the method in sentences is named by its first sentence, cut at a word boundary
+    ('Using Lvl-1 Enchant to enchant Sapphire jewellery. Assuming ...' -> 'Using Lvl-1 Enchant to enchant Sapphire
+    jewellery'). Short cells are returned unchanged."""
+    if len(text) <= MAX_NAME:
+        return text
+    first = re.split(r"(?<=[.!?])\s+", text, maxsplit=1)[0].rstrip(".!? ")
+    first = re.split(r",?\s+(?:but|although|as long as|which)\b|\s+\((?:note|requires)", first, maxsplit=1, flags=re.I)[0]
+    if len(first) <= MAX_NAME:
+        return first
+    return first[:MAX_NAME].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+
+
+def summary_table_methods(sections: list[dict[str, Any]], skill: str, page_url: str,
+                          existing: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One XP method per row of a summary table, skipping rows a 'Levels' section already covers."""
+    known_names = [m["name"].lower() for m in existing]
+    known = " | ".join(known_names)
+    out: list[dict[str, Any]] = []
+    for sec in sections:
+        if LEVELS_RE.match(sec["title"]):
+            continue
+        at = AT_LEVEL_RE.search(sec["title"])
+        anchor = sec.get("id")
+        url = page_url + (f"#{urllib.parse.quote(anchor, safe='_-:.,()')}" if anchor else "")
+        for table in _tables_in(sec["elements"]):
+            head, body = _split_header(expand_table(table))
+            if not head or not body:
+                continue
+            cols = _columns(head)
+            j_xp = next(iter(_pick(cols, XP_RE, skill, SKIP_RE)), None)
+            j_level = next(iter(_pick(cols, LEVEL_RE, skill, XP_RE)), None)
+            if j_xp is None or j_level is None:
+                continue
+            j_gp = next(iter(_pick(cols, GP_RE, skill, SKIP_RE)), None)
+            j_note = next((j for j, c in enumerate(cols) if NOTE_RE.search(c["label"])), None)
+            j_mem = next((j for j, c in enumerate(cols) if MEMBERS_RE.search(c["label"])), None)
+            taken = {j for j in (j_xp, j_level, j_gp, j_note, j_mem) if j is not None}
+            j_name = _name_column(cols, body, taken)
+            if j_name is None:
+                continue
+            for row in body:
+                full_text = clean_text(_cell(row, j_name))
+                base = short_name(full_text)
+                level = first_int(_cell(row, j_level))
+                if not base or level is None or not 1 <= level <= 126:
+                    continue
+                name = _plural_label(base, cols[j_name]["label"])
+                if base.lower() in known or name.lower() in known:
+                    continue
+                # A described row ("Casting High Level Alchemy. You can cast ...") that names a section method.
+                if any(len(k) >= 6 and k in full_text.lower() for k in known_names):
+                    continue
+                variants = rate_variants(_cell(row, j_xp))
+                for xp, variant in variants[:MAX_GROUPS_PER_TABLE]:
+                    label = f"{name} ({variant})" if variant and len(variants) > 1 else name
+                    method: dict[str, Any] = {
+                        "id": slugify(skill, label, level),
+                        "type": "xp",
+                        "skill": skill,
+                        "name": label,
+                        "min_level": level,
+                        "max_level": None,
+                        "xp_hr": xp,
+                        "members": True,
+                        "requirements": {
+                            "skills": [{"skill": skill, "level": level}] if level > 1 else [],
+                            "quests": [], "diaries": [], "items": [], "other": [],
+                        },
+                        "url": url,
+                        "rate_source": "summary",
+                    }
+                    if at:
+                        method["rate_basis"] = f"at level {at.group(1)}"
+                    if j_mem is not None and _cell(row, j_mem).strip() in ("0", "1"):
+                        method["members"] = _cell(row, j_mem).strip() == "1"
+                    gp = parse_number(_cell(row, j_gp)) if j_gp is not None else None
+                    if gp is not None:
+                        method["gp_hr"] = int(gp)
+                    note = clean_text(_cell(row, j_note)) if j_note is not None else ""
+                    if not note and full_text != base:
+                        note = full_text
+                    if note:
+                        method["notes"] = note[:300]
+                    if label.lower() not in " | ".join(m["name"].lower() for m in out):
+                        out.append(method)
+    return out
+
+
 def parse_training_page(html: str, skill: str, page_url: str) -> tuple[list[dict[str, Any]], list[str]]:
     soup = soup_of(html)
     sections = split_sections(soup)
@@ -174,6 +347,7 @@ def parse_training_page(html: str, skill: str, page_url: str) -> tuple[list[dict
 
         table_no = 0
         before = len(methods)
+        rate_tables = []
         for table in _tables_in(elements):
             head, body = _split_header(expand_table(table))
             if not head or not body:
@@ -183,8 +357,11 @@ def parse_training_page(html: str, skill: str, page_url: str) -> tuple[list[dict
                 j for j in _pick(cols, XP_RE, skill, SKIP_RE)
                 if not cols[j]["skills"] or skill in cols[j]["skills"]  # drop other skills' XP columns (Smithing XP/h in a Mining table)
             ]
-            if not xp_cols:
-                continue
+            if xp_cols:
+                rate_tables.append((table, head, body, cols, xp_cols))
+        captions = [table_caption(t) for t, *_ in rate_tables] if len(rate_tables) > 1 else []
+        use_captions = len(captions) > 1 and all(captions) and len(set(captions)) == len(captions)
+        for table, head, body, cols, xp_cols in rate_tables:
             table_no += 1
             j_level = next(iter(_pick(cols, LEVEL_RE, skill, XP_RE)), None)
             j_gp = next(iter(_pick(cols, GP_RE, skill, SKIP_RE)), None)
@@ -208,7 +385,9 @@ def parse_training_page(html: str, skill: str, page_url: str) -> tuple[list[dict
                     continue
                 min_level = max(lo, req_levels.get(skill, 0))
                 label = name if not variant else f"{name} ({variant})"
-                if table_no > 1:
+                if use_captions:
+                    label = f"{label} ({captions[table_no - 1]})"
+                elif table_no > 1:
                     label = f"{label} (table {table_no})"
                 skills = [{"skill": skill, "level": min_level}] if min_level > 1 else []
                 skills += [{"skill": s, "level": lv} for s, lv in req_levels.items() if s != skill]
@@ -251,6 +430,8 @@ def parse_training_page(html: str, skill: str, page_url: str) -> tuple[list[dict
                 if notes:
                     method["notes"] = notes
                 methods.append(method)
+
+    methods.extend(summary_table_methods(sections, skill, page_url, methods))
 
     if not methods:
         warnings.append(f"{skill}: no methods with an XP/hr column were found on {page_url}.")

@@ -20,7 +20,7 @@ from urllib.parse import urljoin
 from bs4 import Tag
 
 from .common import (
-    clean_text, parse_number, skills_from_cell, slugify, soup_of, text_of, title_from_href,
+    _skill_groups, cell_lines, clean_text, parse_number, skills_from_cell, slugify, soup_of, text_of, title_from_href,
 )
 
 MMG_PREFIX = "Money making guide/"
@@ -151,11 +151,36 @@ def disambiguation_targets(html: str) -> list[tuple[str, str]]:
 
 
 def _lines(cell: Tag) -> list[str]:
-    """One string per <li>, or per non-empty line when the cell has no list."""
-    items = [text_of(li) for li in cell.find_all("li")]
-    if not items:
-        items = [clean_text(t) for t in cell.get_text("\n").split("\n")]
-    return [t for t in items if t and not re.fullmatch(r"(none|n/a|-)", t, re.I)]
+    """One string per <li> or <br>-separated line. Inline links never split a requirement."""
+    return cell_lines(cell)
+
+
+_LIST_GAP = re.compile(r"^[\s,;&]*(?:\band\b|\bor\b)?[\s,;&]*$", re.I)
+
+
+def quest_names(cell: Tag) -> list[str]:
+    """Quest and diary names of a 'Quest' cell: per line, the first link plus any links that directly follow it
+    in a list ('A, B and C'). Links inside a qualifier ('Lunar Diplomacy for access to Magic Imbue') are not
+    quests and are skipped. A line without links is taken as written."""
+    out: list[str] = []
+    for group in _skill_groups(cell):
+        links = group.find_all("a", href=True)
+        if not links:
+            text = text_of(group)
+            if text:
+                out.append(text)
+            continue
+        out.append(clean_text(links[0].get_text(" ", strip=True)))
+        for prev, link in zip(links, links[1:]):
+            between = ""
+            node = prev.next_sibling
+            while node is not None and node is not link:
+                between += node.get_text(" ") if isinstance(node, Tag) else str(node)
+                node = node.next_sibling
+            if node is None or not _LIST_GAP.match(between):
+                break
+            out.append(clean_text(link.get_text(" ", strip=True)))
+    return [n for n in out if n]
 
 
 def _guess_style(skills: list[dict[str, Any]]) -> str | None:
@@ -225,8 +250,7 @@ def parse_mmg_method(html: str, title: str) -> tuple[dict[str, Any], list[str]]:
     quests: list[str] = []
     diaries: list[str] = []
     for cell in sections.get("quest", []) + sections.get("quests", []):
-        names = [clean_text(a.get_text(" ", strip=True)) for a in cell.find_all("a", href=True)] or _lines(cell)
-        for name in names:
+        for name in quest_names(cell):
             if not name or name.lower() in ("none", "n/a"):
                 continue
             bucket = diaries if "diary" in name.lower() else quests

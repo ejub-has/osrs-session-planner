@@ -298,3 +298,34 @@ def expand_table(table: Tag) -> list[list[dict[str, Any]]]:
                 col += 1
         rows.append(row)
     return rows
+
+
+def _label_skill_spans(group: Tag) -> Tag:
+    """A copy of the group in which each skill icon span reads 'Construction 82+' instead of only '82+'.
+
+    The skill name of a <span data-skill> exists only as an image alt, so plain text loses it. Superscript
+    markers such as [boostable] become '(boostable)'.
+    """
+    copy = soup_of(f"<div>{group.decode_contents()}</div>").div
+    for span in copy.select("[data-skill]"):
+        name = span.get("data-skill", "").strip()
+        level = (span.get("data-level") or "").strip()
+        span.replace_with(f" {name} {level} ".replace("  ", " ") if name else f" {level} ")
+    for sup in copy.find_all("sup"):
+        word = clean_text(re.sub(r"[\[\]]", " ", sup.get_text(" ", strip=True)))
+        sup.replace_with(f" ({word}) " if word and not re.fullmatch(r"(?:\w\s*)?\d+|[a-z]", word) else " ")
+    return copy
+
+
+def cell_lines(cell: Tag) -> list[str]:
+    """One requirement per <li>, or per <br>-separated line when the cell has no list.
+
+    Inline links and spans never split a line, so 'King's Ransom to use Piety' stays one requirement.
+    Skill icon spans are written out with their skill name. 'None', 'N/A' and '-' are dropped.
+    """
+    out: list[str] = []
+    for group in _skill_groups(cell):
+        text = text_of(_label_skill_spans(group))
+        if text and not re.fullmatch(r"(none|n/a|-)", text, re.I) and text not in out:
+            out.append(text)
+    return out

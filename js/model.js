@@ -1,5 +1,6 @@
 // View-model logic for the XP and GP tabs: rates, classification, filtering, sorting.
 import { evaluateRequirements, deficitLabel } from "./requirements.js";
+import { xpForLevel } from "./levels.js";
 
 export const DEFAULT_FILTERS = {
   qualifiedOnly: true,
@@ -8,6 +9,7 @@ export const DEFAULT_FILTERS = {
   minRate: 0,
   skill: "",
   category: "",
+  targetLevel: 0,
 };
 
 /** The skill and level that best describe where a method sits on the level curve. */
@@ -109,4 +111,26 @@ export function buildRows(entries, ctx) {
     if (ra !== rb) return rb - ra;
     return a.entry.name.localeCompare(b.entry.name);
   });
+}
+
+/**
+ * Hours of a method needed to reach `target` (default: the next level) from the account's current XP.
+ * Returns null without an account or rate, and 0 when the target is already reached. The rate is held
+ * constant, so for methods whose rate rises with level the estimate is conservative.
+ */
+export function hoursToLevel(entry, account, rate, target) {
+  if (!account || entry.type !== "xp" || !entry.skill || !(rate > 0)) return null;
+  const skill = account.skills?.[entry.skill];
+  if (!skill) return null;
+  const goal = Math.min(99, Math.max(2, Math.floor(target || skill.level + 1)));
+  const need = xpForLevel(goal) - (skill.xp ?? xpForLevel(skill.level));
+  return need <= 0 ? 0 : need / rate;
+}
+
+/** "45 min", "3.2 h", "41 h", "—" */
+export function formatHours(h) {
+  if (h == null || !Number.isFinite(h)) return "—";
+  if (h === 0) return "done";
+  if (h < 1) return `${Math.max(1, Math.round(h * 60))} min`;
+  return h < 10 ? `${h.toFixed(1)} h` : `${Math.round(h).toLocaleString("en-US")} h`;
 }

@@ -73,16 +73,27 @@ test("fetchHiscores maps 404 to not-found without trying the proxy", async () =>
   assert.equal(calls, 1);
 });
 
-test("fetchHiscores falls back to the proxy when the direct call is blocked", async () => {
+test("fetchHiscores asks the proxy first when one is configured", async () => {
   const seen = [];
   const fetchImpl = async (url) => {
     seen.push(url);
-    if (url.startsWith("https://direct.test")) throw new TypeError("Failed to fetch");
     return { status: 200, ok: true, text: async () => JSON.stringify(jsonPayload) };
   };
   const a = await fetchHiscores("Test", { fetchImpl, directBase: "https://direct.test/hs", proxyUrl: "https://proxy.test/api" });
   assert.equal(a.via, "proxy");
-  assert.equal(seen[1], "https://proxy.test/api?player=Test");
+  assert.deepEqual(seen, ["https://proxy.test/api?player=Test"]);
+});
+
+test("fetchHiscores falls back to the direct URL when the proxy is unreachable", async () => {
+  const seen = [];
+  const fetchImpl = async (url) => {
+    seen.push(url);
+    if (url.startsWith("https://proxy.test")) throw new TypeError("Failed to fetch");
+    return { status: 200, ok: true, text: async () => JSON.stringify(jsonPayload) };
+  };
+  const a = await fetchHiscores("Test", { fetchImpl, directBase: "https://direct.test/hs", proxyUrl: "https://proxy.test/api" });
+  assert.equal(a.via, "direct");
+  assert.equal(seen[1], "https://direct.test/hs?player=Test");
 });
 
 test("fetchHiscores reports blocked when nothing is reachable", async () => {

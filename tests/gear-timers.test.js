@@ -100,3 +100,27 @@ test("CSV export escapes quotes and neutralises formulas", () => {
   const csv = toCsv([{ label: "Name", value: (r) => r.n }, { label: "Rate", value: (r) => r.r }], [{ n: "A", r: 1 }]);
   assert.equal(csv, "Name,Rate\r\nA,1\r\n");
 });
+
+test("loadout picks the best usable item and the cheapest upgrade above it", async () => {
+  const { loadout, evaluateStyle } = await import("../js/gear.js");
+  const gear = { styles: { melee: { slots: { weapon: [
+    { name: "Top", reqs: [{ skill: "Attack", level: 90 }] },
+    { name: "Close", reqs: [{ skill: "Attack", level: 82 }] },
+    { name: "Far", reqs: [{ skill: "Attack", level: 85 }] },
+    { name: "Have", reqs: [{ skill: "Attack", level: 75 }] },
+    { name: "Old", reqs: [] },
+  ], body: [{ name: "Free", reqs: [] }] } } } };
+  const account = { skills: { Attack: { level: 80 } } };
+  const [weapon, body] = loadout(evaluateStyle(gear, "melee", account));
+  assert.equal(weapon.top.name, "Top");
+  assert.equal(weapon.best.name, "Have");
+  assert.equal(weapon.next.name, "Close");
+  assert.equal(weapon.nextGap, 2);
+  assert.equal(weapon.isBis, false);
+  assert.equal(body.best.name, "Free");
+  assert.equal(body.next, null);
+  assert.equal(body.isBis, true);
+  const [anon] = loadout(evaluateStyle(gear, "melee", null));
+  assert.equal(anon.best, null);
+  assert.equal(anon.top.name, "Top");
+});

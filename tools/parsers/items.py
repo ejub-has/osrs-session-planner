@@ -7,7 +7,7 @@ from .common import extract_skill_levels, soup_of, text_of
 
 _WEAR = re.compile(r"\b(equip|equipped|wield|wielded|wear|worn)\b", re.I)
 # "requirements" (as in "higher level requirements to wear") does not state a level, so it is not matched.
-_NEED = re.compile(r"\b(requires?|requiring|required|must have|needs?)\b", re.I)
+_NEED = re.compile(r"\b(requires?|requiring|required|must have|needs?|who have|with at least)\b", re.I)
 
 
 def parse_item_requirements(html: str) -> dict[str, int] | None:

@@ -36,7 +36,7 @@ def training_titles(skill: str) -> list[str]:
 
 # Bump when a parser changes what it extracts. Cached results carry the version they were parsed with, and a
 # result from another version is parsed again, so a fixed parser is never masked by an unchanged wiki revision.
-PARSER_VERSION = 2
+PARSER_VERSION = 4
 
 
 class CachedWiki:
@@ -173,7 +173,8 @@ def audit_gear(wiki: CachedWiki, doc: dict[str, Any]) -> dict[str, Any]:
     """
     names = sorted({i["name"] for style in doc["styles"].values() for items in style["slots"].values() for i in items})
     wiki.prime(names)
-    report: dict[str, Any] = {"confirmed": 0, "disagreements": [], "unparsed": [], "missing_pages": []}
+    report: dict[str, Any] = {"confirmed": 0, "disagreements": [], "unparsed": [], "no_requirement_stated": [],
+                              "missing_pages": []}
     parsed: dict[str, dict[str, int] | None] = {}
     for name in names:
         got = wiki.get(name, lambda html: {"reqs": parse_item_requirements(html)}, section=0)
@@ -190,8 +191,11 @@ def audit_gear(wiki: CachedWiki, doc: dict[str, Any]) -> dict[str, Any]:
                 if item["name"] in report["missing_pages"]:
                     continue
                 if not wiki_reqs:
-                    if item["name"] not in report["unparsed"]:
-                        report["unparsed"].append(item["name"])
+                    # No level in the lead agrees with a curated item that has none (Amulet of fury, Fire cape);
+                    # it is only worth a person's attention when the curated entry does list levels.
+                    bucket = report["unparsed"] if curated else report["no_requirement_stated"]
+                    if item["name"] not in bucket:
+                        bucket.append(item["name"])
                 elif curated == wiki_reqs:
                     if item.get("reqs_source") != "wiki-confirmed":
                         report["confirmed"] += 1
@@ -261,7 +265,8 @@ def main(argv: list[str] | None = None, client: WikiClient | None = None) -> int
         write_json(out / "gear.json", doc)
         write_json(out / "gear-audit.json", report)
         print(f"Gear: {report['confirmed']} confirmed, {len(report['disagreements'])} disagree, "
-              f"{len(report['unparsed'])} unparsed, {len(report['missing_pages'])} missing pages.")
+              f"{len(report['unparsed'])} unparsed, {len(report['no_requirement_stated'])} with no stated requirement, "
+              f"{len(report['missing_pages'])} missing pages.")
 
     write_json(cache_path, cache)
     write_json(out / "build-report.json", {
