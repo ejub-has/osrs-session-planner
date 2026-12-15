@@ -74,6 +74,11 @@ price API and the wiki API do send `*`.) Account lookups therefore go through a 
    Deploying by hand from the Cloudflare dashboard works too; set the `ALLOWED_ORIGIN` variable yourself.
 3. Put the worker URL in `js/config.js` as `hiscoresProxyUrl` and push.
 
+The deployed worker is `https://osrs-hiscores-proxy.ejub983.workers.dev` (first deployed 2026-12-15). The deploy
+workflow ends with a smoke test: a lookup from the Pages origin must return 200 with the CORS header, and any other
+origin must get 403. The Cloudflare API token is short-lived; renew the `CLOUDFLARE_API_TOKEN` secret before running
+the workflow again. The deployed worker keeps running when the token expires.
+
 To try a worker before committing it, open the app and paste the URL under **Connection** in the account panel;
 it is saved in that browser only and wins over `js/config.js` until you press Reset.
 

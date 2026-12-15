@@ -7,10 +7,6 @@ name: Deploy hiscores proxy
 
 on:
   workflow_dispatch:
-  # Temporary: lets the first deploy run from the PR branch before this file exists on main.
-  push:
-    branches: [rebuild-enhance]
-    paths: [".github/workflows/deploy-proxy.yml"]
 
 permissions:
   contents: read
