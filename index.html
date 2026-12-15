@@ -6,7 +6,8 @@
   <title>OSRS session planner</title>
   <meta name="description" content="Look up an Old School RuneScape account and see which XP methods, money makers and gear it can use, with farm run and birdhouse timers.">
   <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121a1e'/%3E%3Cpath d='M7 22l5-12 4 8 3-5 6 9z' fill='%234fb8d0'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23e0b043'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a0b0f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0f'/%3E%3Cpath d='M7 22l5-12 4 8 3-5 6 9z' fill='%2322d3ee'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%237c5cff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;display=swap">
@@ -15,7 +16,6 @@
     try {
       var p = JSON.parse(localStorage.getItem("osrs.prefs.v1") || "{}");
       if (p.theme === "light" || p.theme === "dark") document.documentElement.setAttribute("data-theme", p.theme);
-      else if (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.setAttribute("data-theme", "light");
     } catch (e) {}
   </script>
 </head>
@@ -24,7 +24,7 @@
 
   <header class="topbar">
     <div class="brand">
-      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M5 24l7-15 5 10 4-7 6 12z" fill="var(--xp)"/><circle cx="24" cy="8" r="3.2" fill="var(--gp)"/></svg>
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M5 24l7-15 5 10 4-7 6 12z" fill="url(#brand-grad)"/><circle cx="24" cy="8" r="3.2" fill="#22d3ee"/></svg>
       <span>Session planner</span>
     </div>
     <form id="lookup" class="lookup" autocomplete="off" role="search">
