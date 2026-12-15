@@ -42,3 +42,15 @@ jobs:
           echo "Worker URL: ${url:-see log above}"
           echo "### Hiscores proxy deployed" >> "$GITHUB_STEP_SUMMARY"
           echo "Set \`hiscoresProxyUrl: \"${url}\"\` in js/config.js." >> "$GITHUB_STEP_SUMMARY"
+      - name: Smoke test
+        run: |
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' proxy/deploy.log | head -1)
+          [ -n "$url" ] || { echo "::warning::No worker URL in the deploy log; skipping the smoke test."; exit 0; }
+          sleep 5
+          code=$(curl -s -o body.json -D headers.txt -w '%{http_code}' -H "Origin: https://ejub-has.github.io" "$url/?player=Lynx%20Titan")
+          acao=$(grep -i '^access-control-allow-origin:' headers.txt | tr -d '\r' | cut -d' ' -f2)
+          echo "HTTP $code, Access-Control-Allow-Origin: $acao"
+          head -c 200 body.json; echo
+          other=$(curl -s -o /dev/null -w '%{http_code}' -H "Origin: https://example.com" "$url/?player=Lynx%20Titan")
+          echo "Foreign origin: HTTP $other (expected 403)"
+          [ "$code" = "200" ] && [ "$acao" = "https://ejub-has.github.io" ] && [ "$other" = "403" ]
