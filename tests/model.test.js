@@ -147,3 +147,22 @@ test("hoursToLevel uses the account's XP and the method rate", async () => {
   assert.equal(hoursToLevel(entry, account, 0), null);
   assert.deepEqual([0.25, 3.21, 41.4, 0, null].map(formatHours), ["15 min", "3.2 h", "41 h", "done", "—"]);
 });
+
+test("buildRows sorts by the chosen column, keeps dimmed rows last and nulls last", async () => {
+  const { buildRows } = await import("../js/model.js");
+  const gp = (id, gp_hr, cat, intensity) => ({ id, type: "gp", name: id, gp_hr, category: cat, intensity, requirements: { skills: [] } });
+  const entries = [gp("a", 1_000_000, "Skilling", "High"), gp("b", 3_000_000, "Combat", "Low"), gp("c", null, "Collecting", null), gp("d", 2_000_000, "Combat", "Moderate")];
+  const ctx = (sort) => ({ account: null, filters: { ...DEFAULT_FILTERS, qualifiedOnly: false }, query: "", mode: "dim", sort });
+  const ids = (sort) => buildRows(entries, ctx(sort)).map((r) => r.entry.id);
+  assert.deepEqual(ids(undefined), ["b", "d", "a", "c"]);
+  assert.deepEqual(ids({ key: "rate", dir: "asc" }), ["a", "d", "b", "c"]);
+  assert.deepEqual(ids({ key: "name", dir: "asc" }), ["a", "b", "c", "d"]);
+  assert.deepEqual(ids({ key: "intensity", dir: "asc" }), ["b", "d", "a", "c"]);
+  assert.deepEqual(ids({ key: "category", dir: "asc" }), ["c", "b", "d", "a"]);  // Combat ties by rate
+  const xpRows = buildRows([
+    { id: "x1", type: "xp", skill: "Fishing", name: "x1", min_level: 1, xp_hr: 50000, gp_hr: 10, requirements: {} },
+    { id: "x2", type: "xp", skill: "Fishing", name: "x2", min_level: 1, xp_hr: 40000, gp_hr: 900000, requirements: {} },
+    { id: "x3", type: "xp", skill: "Fishing", name: "x3", min_level: 1, xp_hr: 60000, requirements: {} },
+  ], ctx({ key: "gp", dir: "desc" }));
+  assert.deepEqual(xpRows.map((r) => r.entry.id), ["x2", "x1", "x3"]);
+});

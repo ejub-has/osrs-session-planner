@@ -2,7 +2,7 @@
 import { CONFIG } from "./config.js";
 import { SKILL_PANEL_ORDER } from "./levels.js";
 import { fetchHiscores, normalizeRsn, LookupError } from "./hiscores.js";
-import { buildRows, classifyEntry, DEFAULT_FILTERS, hoursToLevel, formatHours } from "./model.js";
+import { buildRows, classifyEntry, DEFAULT_FILTERS, DEFAULT_SORT, SORT_KEYS, hoursToLevel, formatHours } from "./model.js";
 import { deficitLabel } from "./requirements.js";
 import { GEAR_STYLES, evaluateStyle, filterStyle, itemUrl, loadout, reqLabel } from "./gear.js";
 import { TimerStore, cropOptions, formatDuration, formatMinutes, isReady, readyAt, remainingMs } from "./timers.js";
@@ -39,6 +39,7 @@ const state = {
   mode: prefs.mode === "hide" ? "hide" : "dim",
   quests: load(storage, KEYS.quests, {}),
   recent: load(storage, KEYS.recent, []).filter((n) => typeof n === "string").slice(0, 6),
+  sort: { xp: validSort(prefs.sort?.xp) ?? DEFAULT_SORT, gp: validSort(prefs.sort?.gp) ?? DEFAULT_SORT },
   drawerId: null,
   drawerNeed: "",
   lastFocus: null,
@@ -58,7 +59,11 @@ const ctxFor = (tab) => ({
   filters: state.filters[tab],
   query: state.query[tab],
   mode: state.mode,
+  sort: state.sort[tab] ?? DEFAULT_SORT,
+  sortExtra: { hours: (r) => { const t = targetFor(r.entry); return t == null ? null : hoursToLevel(r.entry, state.account, r.rate, t); } },
 });
+const SORTABLE = new Set([...Object.keys(SORT_KEYS), "hours"]);
+const validSort = (v) => (v && SORTABLE.has(v.key) && (v.dir === "asc" || v.dir === "desc") ? v : null);
 const persistFilters = () => save(storage, KEYS.filters, state.filters);
 // A proxy URL saved in this browser wins over js/config.js, so a deployment can be tested before it is committed.
 const proxyUrl = () => (/^https:\/\//i.test(prefs.proxyUrl ?? "") ? prefs.proxyUrl : CONFIG.hiscoresProxyUrl);
@@ -371,6 +376,13 @@ function hoursCell(row) {
   return `<td class="r"><span class="hours num" title="At a constant ${esc(full(row.rate))} XP/hr">${esc(formatHours(h))}</span><span class="rate-sub">to ${target}</span></td>`;
 }
 
+function sortHeader(tab, label, key, cls, title) {
+  const sort = state.sort[tab] ?? DEFAULT_SORT;
+  const on = sort.key === key;
+  const aria = on ? (sort.dir === "asc" ? "ascending" : "descending") : "none";
+  return `<th class="${cls}" aria-sort="${aria}"${title ? ` title="${esc(title)}"` : ""}><button type="button" class="sorter${on ? " on" : ""}" data-action="sort" data-key="${key}">${esc(label)}<span class="arrow" aria-hidden="true">${on ? (sort.dir === "asc" ? "\u2191" : "\u2193") : "\u2195"}</span></button></th>`;
+}
+
 function renderMethods(tab) {
   const entries = state.data.catalog?.[tab] ?? [];
   if (!state.data.catalog) return `<div class="empty-state"><h3>Loading methods</h3><p>Fetching the method catalog.</p></div>`;
@@ -384,9 +396,10 @@ function renderMethods(tab) {
   if (!rows.length) {
     return `${count}<div class="empty-state"><h3>Nothing matches</h3><p>Clear the search, switch filters from Hide to Grey out, or turn off Qualified only.</p></div>`;
   }
+  const th = (label, key, cls = "", title = "") => sortHeader(tab, label, key, cls, title);
   const head = tab === "xp"
-    ? `<tr><th>Method</th><th>Levels</th><th class="r">XP/hr</th><th class="r" title="Hours at this rate from your current XP">Time</th><th class="r">GP/hr</th><th>Requirements</th><th>Status</th></tr>`
-    : `<tr><th>Method</th><th>Category</th><th class="r">GP/hr</th><th>Intensity</th><th>Requirements</th><th>Status</th></tr>`;
+    ? `<tr>${th("Method", "name")}${th("Levels", "level")}${th("XP/hr", "rate", "r")}${th("Time", "hours", "r", "Hours at this rate from your current XP")}${th("GP/hr", "gp", "r")}<th>Requirements</th><th>Status</th></tr>`
+    : `<tr>${th("Method", "name")}${th("Category", "category")}${th("GP/hr", "rate", "r")}${th("Intensity", "intensity")}<th>Requirements</th><th>Status</th></tr>`;
   return `${count}<div class="tablewrap"><table class="methods"><thead>${head}</thead><tbody>${rows.map((r) => methodRow(r, tab)).join("")}</tbody></table></div>`;
 }
 
@@ -741,6 +754,17 @@ document.addEventListener("click", (ev) => {
     case "recent": $("#rsn").value = t.dataset.name; lookup(t.dataset.name); break;
     case "refresh": if (state.account) lookup(state.account.rsn); break;
     case "export": exportCsv(); break;
+    case "sort": {
+      const tab = state.tab;
+      const key = t.dataset.key;
+      const cur = state.sort[tab] ?? DEFAULT_SORT;
+      const firstDir = ["name", "category", "hours", "level"].includes(key) ? "asc" : "desc";
+      state.sort[tab] = cur.key === key ? { key, dir: cur.dir === "asc" ? "desc" : "asc" } : { key, dir: firstDir };
+      prefs.sort = state.sort; persistPrefs();
+      renderView();
+      $(`#view .sorter[data-key="${key}"]`)?.focus();
+      break;
+    }
     case "clear-proxy":
       delete prefs.proxyUrl; persistPrefs();
       if (state.account || state.pendingRsn) lookup(state.account?.rsn || state.pendingRsn); else renderAccount();
