@@ -129,7 +129,7 @@ def main() -> int:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or "/usr/bin/google-chrome",
                                     args=["--no-sandbox"])
-        ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+        ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: errors.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
@@ -203,7 +203,7 @@ def main() -> int:
         page.click("#theme")
         page.screenshot(path=str(OUT / "06-xp-light.png"))
 
-        mobile = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        mobile = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, reduced_motion="reduce")
         m = mobile.new_page()
         m.on("pageerror", lambda e: errors.append(f"mobile pageerror: {e}"))
         m.route("**/data/catalog.json", lambda r: r.fulfill(status=200, content_type="application/json", body=catalog))
@@ -215,7 +215,7 @@ def main() -> int:
         check(not overflow, "no horizontal page overflow on a 390px screen", failures)
 
         # Proxy saved in the browser: lookups go through it first.
-        px_ctx = browser.new_context(viewport={"width": 1440, "height": 900})  # own storage: the saved proxy must not leak
+        px_ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")  # own storage: the saved proxy must not leak
         px = px_ctx.new_page()
         px.route("**/data/catalog.json", lambda r: r.fulfill(status=200, content_type="application/json", body=catalog))
         proxied = []

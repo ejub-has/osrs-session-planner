@@ -95,9 +95,38 @@ export function classifyEntry(entry, ctx) {
   return { status, evaluation, rate, reasons, dim: reasons.length > 0 };
 }
 
+/** Sortable columns. Each returns a number or string; null always sorts last whatever the direction. */
+export const SORT_KEYS = {
+  rate: (r) => r.rate,
+  gp: (r) => r.entry.gp_hr,
+  level: (r) => r.entry.type === "xp" ? r.entry.min_level : (primarySkill(r.entry)?.level ?? null),
+  name: (r) => r.entry.name.toLowerCase(),
+  category: (r) => [r.entry.category, r.entry.subcategory].filter(Boolean).join(" / ").toLowerCase() || null,
+  intensity: (r) => ({ low: 1, moderate: 2, medium: 2, high: 3 })[String(r.entry.intensity ?? "").toLowerCase()] ?? null,
+};
+
+export const DEFAULT_SORT = { key: "rate", dir: "desc" };
+
+export function compareRows(a, b, sort = DEFAULT_SORT, extra = {}) {
+  const get = extra[sort.key] ?? SORT_KEYS[sort.key] ?? SORT_KEYS.rate;
+  const va = get(a);
+  const vb = get(b);
+  if (va == null || vb == null) {
+    if (va == null && vb != null) return 1;
+    if (vb == null && va != null) return -1;
+  } else if (va !== vb) {
+    const c = typeof va === "string" ? va.localeCompare(vb) : va - vb;
+    return sort.dir === "asc" ? c : -c;
+  }
+  if (sort.key !== "rate" && (a.rate ?? -1) !== (b.rate ?? -1)) return (b.rate ?? -1) - (a.rate ?? -1);
+  return a.entry.name.localeCompare(b.entry.name);
+}
+
 /**
  * Returns rows ready to render. Search always narrows the list; filters either dim
  * (mode "dim", default) or remove (mode "hide") the entries that fall outside them.
+ * Rows inside the filters come first; within each group rows follow ctx.sort (default: rate, high first).
+ * ctx.sortExtra can add sort keys that need view state (time to level).
  */
 export function buildRows(entries, ctx) {
   const rows = entries
@@ -106,10 +135,7 @@ export function buildRows(entries, ctx) {
   const visible = ctx.mode === "hide" ? rows.filter((r) => !r.dim) : rows;
   return visible.sort((a, b) => {
     if (a.dim !== b.dim) return a.dim ? 1 : -1;
-    const ra = a.rate ?? -1;
-    const rb = b.rate ?? -1;
-    if (ra !== rb) return rb - ra;
-    return a.entry.name.localeCompare(b.entry.name);
+    return compareRows(a, b, ctx.sort ?? DEFAULT_SORT, ctx.sortExtra);
   });
 }
 
