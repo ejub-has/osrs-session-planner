@@ -659,7 +659,7 @@
   }
  },
  "Money making guide/Tombs of Amascut (solo 545 raid level)": {
-  "revid": 15411792,
+  "revid": 15438480,
   "v": 4,
   "result": {
    "detail": {
@@ -713,7 +713,7 @@
       "Completion of Mage Arena II to use imbued God capes"
      ]
     },
-    "profit": 8631661,
+    "profit": 8583712,
     "xp": [],
     "assumption": "Assumes 1.7 kills per hour",
     "strategy_url": "https://oldschool.runescape.wiki/w/Tombs_of_Amascut/Strategies",
@@ -8741,6 +8741,7 @@
  },
  "Money making guide/Making marrentill potions": {
   "revid": 15250779,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -8755,12 +8756,11 @@
      ],
      "diaries": [],
      "items": [
-      "100,000",
-      "+ recommended"
+      "100,000 + recommended"
      ],
      "other": []
     },
-    "profit": -28000,
+    "profit": 120000,
     "xp": [],
     "assumption": "Assumes 4000 unfinished potions per hour",
     "strategy_url": null,
@@ -9677,6 +9677,7 @@
  },
  "Money making guide/Enchanting diamond necklaces": {
   "revid": 14355709,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -9695,7 +9696,7 @@
      ],
      "other": []
     },
-    "profit": -234000,
+    "profit": 135000,
     "xp": [],
     "assumption": "Assumes 1800 necklaces enchanted per hour",
     "strategy_url": null,
@@ -10635,7 +10636,7 @@
   }
  },
  "Money making guide/Crafting astral runes": {
-  "revid": 15416475,
+  "revid": 15438814,
   "v": 4,
   "result": {
    "detail": {
@@ -10643,18 +10644,19 @@
      "skills": [
       {
        "skill": "Runecraft",
-       "level": 85,
-       "note": "(82 will slightly reduce profit, 40 will significantly)"
+       "level": 82
+      },
+      {
+       "skill": "Runecraft",
+       "level": 85
       },
       {
        "skill": "Firemaking",
-       "level": 75,
-       "kind": "recommended"
+       "level": 75
       },
       {
-       "skill": "Magic",
-       "level": 69,
-       "kind": "recommended"
+       "skill": "Firemaking",
+       "level": 90
       }
      ],
      "quests": [
@@ -10662,35 +10664,25 @@
      ],
      "diaries": [],
      "items": [
-      "Colossal pouch (or best essence pouch (es) available - decreases profit significantly)",
-      "Runecraft cape (optional, requires Runecraft 99)",
-      "Weight-reducing gloves (and cape, if not wearing Runecraft cape)",
-      "Dust battlestaff (if not wearing Runecraft cape) OR Staff of Earth",
-      "Ring of endurance with over 500 charges to reduce energy drain and extend the effectiveness of Stamina potions",
-      "Rune pouch with astral, law and cosmic runes OR just the runes OR Moonclan Teleport (tablet)s and cosmic runes",
-      "Seal of Passage (if Dream Mentor or Fremennik elite diary not completed)",
-      "Raiments of the Eye set for additional runes",
-      "Abyssal lantern (magic logs) for additional runes OR Abyssal lantern (redwood logs) for slightly less runes but no pouch repairs"
+      "Colossal pouch",
+      "A full set of the Raiments of the Eye",
+      "Abyssal lantern with redwood logs (or magic logs at Runecraft 99)",
+      "Rune pouch",
+      "Ring of endurance (with 700+ charges) and Weight-reducing clothing (recommended)",
+      "Seal of passage (without Dream Mentor)"
      ],
-     "other": [
-      "Lunar Spellbook",
-      "Construction 70 (only if using Revitalisation pool to restore run energy)"
-     ]
+     "other": []
     },
-    "profit": 2195738,
+    "profit": 1994927,
     "xp": [
      {
       "skill": "Runecraft",
-      "xp_hr": 41917
-     },
-     {
-      "skill": "Magic",
-      "xp_hr": 5484
+      "xp_hr": 41342
      }
     ],
-    "assumption": "Assumes 73 trips per hour",
+    "assumption": "Assumes 72 trips per hour",
     "strategy_url": null,
-    "style": "magic"
+    "style": null
    },
    "warnings": []
   }
@@ -12604,7 +12596,7 @@
   }
  },
  "Money making guide/Creating forester's rations": {
-  "revid": 14887453,
+  "revid": 15437853,
   "v": 4,
   "result": {
    "detail": {
@@ -12622,12 +12614,12 @@
      "quests": [],
      "diaries": [],
      "items": [
-      "Haddock",
-      "Magic leaves"
+      "Tuna",
+      "Yew leaves"
      ],
      "other": []
     },
-    "profit": 711013,
+    "profit": 428895,
     "xp": [
      {
       "skill": "Cooking",
@@ -13429,7 +13421,7 @@
   }
  },
  "Money making guide/Crafting double astral runes (Teleport to Boat)": {
-  "revid": 15423966,
+  "revid": 15435390,
   "v": 4,
   "result": {
    "detail": {
@@ -13445,7 +13437,7 @@
       },
       {
        "skill": "Sailing",
-       "level": 75
+       "level": 76
       },
       {
        "skill": "Construction",
@@ -13471,7 +13463,7 @@
      ],
      "other": []
     },
-    "profit": 2884476,
+    "profit": 2713932,
     "xp": [
      {
       "skill": "Runecraft",
@@ -15400,7 +15392,7 @@
  },
  "Money making guide/Filling bullseye lantern (empty)": {
   "revid": 14691258,
-  "v": 2,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -15408,18 +15400,16 @@
      "quests": [],
      "diaries": [],
      "items": [
-      "612,000 + coins recommended",
+      "583,000 + coins recommended",
       "Graceful outfit",
       "Teleports to a bank - Crafting cape, Ring of dueling",
       "Teleports to player-owned house - Teleport to house (tablet), spirit tree, fairy ring"
      ],
      "other": [
-      "Player-owned house",
-      "in",
-      "Rimmington"
+      "Player-owned house in Rimmington"
      ]
     },
-    "profit": 1362000,
+    "profit": 1205000,
     "xp": [],
     "assumption": "Assumes 1000 lanterns filled per hour",
     "strategy_url": null,
@@ -16496,7 +16486,7 @@
   }
  },
  "Money making guide/Crafting mixed hide legs from scratch (self hunted fur)": {
-  "revid": 15413470,
+  "revid": 15435104,
   "v": 4,
   "result": {
    "detail": {
@@ -16524,7 +16514,7 @@
      ],
      "other": []
     },
-    "profit": 999378,
+    "profit": 786966,
     "xp": [
      {
       "skill": "Hunter",
@@ -20884,7 +20874,7 @@
   }
  },
  "Money making guide/Buying steel nails": {
-  "revid": 15321554,
+  "revid": 15436102,
   "v": 4,
   "result": {
    "detail": {
@@ -20897,7 +20887,7 @@
      ],
      "other": []
     },
-    "profit": 220000,
+    "profit": 150000,
     "xp": [],
     "assumption": "Assumes 10000 steel nails bought per hour",
     "strategy_url": null,
@@ -21839,7 +21829,7 @@
   }
  },
  "Money making guide/Collecting chaos runes": {
-  "revid": 15424373,
+  "revid": 15438416,
   "v": 4,
   "result": {
    "detail": {
@@ -21860,12 +21850,12 @@
      "diaries": [],
      "items": [
       "Food",
-      "1 law rune, 1 fire rune, and 3 air runes for a teleport to Varrock",
+      "1 law rune, 1 fire rune, and 3 air runes for a Teleport to Varrock",
       "Energy potions"
      ],
      "other": []
     },
-    "profit": 154500,
+    "profit": 132000,
     "xp": [],
     "assumption": "Assumes 1500 chaos runes per hour",
     "strategy_url": null,
@@ -21920,7 +21910,7 @@
  },
  "Money making guide/Making uncooked berry pies": {
   "revid": 14380786,
-  "v": 2,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -21933,12 +21923,11 @@
      "quests": [],
      "diaries": [],
      "items": [
-      "400,000",
-      "+"
+      "400,000 +"
      ],
      "other": []
     },
-    "profit": 137200,
+    "profit": 80850,
     "xp": [],
     "assumption": "Assumes 2450 uncooked berry pies per hour",
     "strategy_url": null,
@@ -22731,7 +22720,7 @@
  },
  "Money making guide/Making uncooked apple pies": {
   "revid": 14023227,
-  "v": 2,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -22744,12 +22733,11 @@
      "quests": [],
      "diaries": [],
      "items": [
-      "400,000",
-      "+"
+      "400,000 +"
      ],
      "other": []
     },
-    "profit": 58800,
+    "profit": 78400,
     "xp": [],
     "assumption": "Assumes 2450 uncooked apple pies per hour",
     "strategy_url": null,
@@ -23594,7 +23582,7 @@
  },
  "Money making guide/Smelting bronze bars": {
   "revid": 14640351,
-  "v": 2,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -23607,13 +23595,11 @@
      "quests": [],
      "diaries": [],
      "items": [
-      "Copper ore",
-      ",",
-      "Tin ore"
+      "Copper ore, Tin ore"
      ],
      "other": []
     },
-    "profit": 20800,
+    "profit": 24800,
     "xp": [
      {
       "skill": "Smithing",
@@ -25881,7 +25867,7 @@
   }
  },
  "Pay-to-play Woodcutting training": {
-  "revid": 15414085,
+  "revid": 15437454,
   "v": 4,
   "result": {
    "methods": [
@@ -26273,7 +26259,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 8500,
+     "gp_hr": 11500,
      "notes": "Includes dead, jungle, evergreen, and normal trees. The most common trees in Old School RuneScape. Each tree only provides one log."
     },
     {
@@ -26295,7 +26281,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 228480,
+     "gp_hr": 199920,
      "notes": "Achey trees are used primarily to fletch Ogre Ranged equipment. They are located around Feldip Hills and near Castle Wars. One log per tree."
     },
     {
@@ -26322,7 +26308,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 45838,
+     "gp_hr": 39442,
      "notes": "Oak trees are fairly common in Old School RuneScape. A single oak tree can provide multiple logs."
     },
     {
@@ -26349,7 +26335,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 26280,
+     "gp_hr": 25185,
      "notes": "Willow trees are found near water and provide the fastest experience for free players. Members locations include Port Sarim, Draynor Village, Lumbridge, Rimmington, Catherby, Barbarian Outpost, Seers' Village, and the Woodcutting Guild."
     },
     {
@@ -26376,7 +26362,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 332500,
+     "gp_hr": 336000,
      "notes": "Arctic pine trees are found in Neitiznot by the yaks."
     },
     {
@@ -26403,7 +26389,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 3840,
+     "gp_hr": 3360,
      "notes": "There are many maple trees between Rellekka and the Sinclair Mansion, several behind the Seers' Village bank, as well as 13 located in the Woodcutting Guild."
     },
     {
@@ -26430,7 +26416,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 30528,
+     "gp_hr": 32224,
      "notes": "Hollow trees are found in the Haunted Woods. The trees provide bark. Bark can be made into splitbark armour."
     },
     {
@@ -26457,7 +26443,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 21204,
+     "gp_hr": 22320,
      "notes": "Mahogany trees are found primarily in the Hardwood Grove (entry requires 100 Trading sticks), Ape Atoll, the Kharazi Jungle, Prifddinas, Isle of Souls, south-east of Ruins of Ullek, north of the Farming Guild, south of Tal Teklan, south-west of Crypt of Tonali, the Great Conch, and Mos Le'Harmless. "
     },
     {
@@ -26484,7 +26470,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 22790,
+     "gp_hr": 20405,
      "notes": "Yew trees can be found by members at locations such as the Seers' Village churchyard, west of Catherby, Tree Gnome Stronghold, Prifddinas (between the southern bank and Zalcano portal), Nemus Retreat, and the Woodcutting Guild. Free players can find yew trees at Edgeville, south of Falador, in the V"
     },
     {
@@ -26511,7 +26497,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 137460,
+     "gp_hr": 125280,
      "notes": "Camphor trees are found on The Great Conch, requiring 45 Sailing and partial completion of Troubled Tortugans to access. There are trees west of The Summer Shore that are relatively close to a bank. They can be chopped at the Sacred Grove after completion of The Red Reef, which has a deposit box and"
     },
     {
@@ -26538,7 +26524,7 @@
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training#Experience_rates%2Fprofit_at_level_99",
      "rate_source": "summary",
      "rate_basis": "at level 99",
-     "gp_hr": 66552,
+     "gp_hr": 61382,
      "notes": "Magic trees are found at the Mage Training Arena, Sorcerer's Tower, Lletya, Seers' Village, Prifddinas, Nemus Retreat, the Myths' Guild, Auburnvale, and the Woodcutting Guild. Players should use a dragon axe on these trees. The Nemus Retreat location is near a Vale Totem, potentially giving some ext"
     }
    ],
@@ -27192,7 +27178,7 @@
   }
  },
  "Pay-to-play Agility training": {
-  "revid": 15429916,
+  "revid": 15436405,
   "v": 4,
   "result": {
    "methods": [
@@ -27645,7 +27631,7 @@
   }
  },
  "Pay-to-play Farming training": {
-  "revid": 15418529,
+  "revid": 15435034,
   "v": 4,
   "result": {
    "methods": [],
@@ -27932,7 +27918,7 @@
   }
  },
  "Pay-to-play Magic training": {
-  "revid": 15433991,
+  "revid": 15437302,
   "v": 4,
   "result": {
    "methods": [
@@ -28118,7 +28104,7 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_45%E2%80%9355:_Camelot_Teleport",
      "rate_source": "prose",
-     "notes": "Repeatedly casting Camelot Teleport (with a Staff of air) offers 55.5 experience each cast and around 80,000 experience per hour (about −2.13 gold per experience). Training from level 45 to 55 requires a total of 1,895 law runes, which costs −223,610."
+     "notes": "Repeatedly casting Camelot Teleport (with a Staff of air) offers 55.5 experience each cast and around 80,000 experience per hour (about −2.11 gold per experience). Training from level 45 to 55 requires a total of 1,895 law runes, which costs −221,715."
     },
     {
      "id": "magic-enchanting-bolts-4",
@@ -28297,10 +28283,10 @@
      "notes": "After completing the Desert Treasure I quest, the player unlocks Ancient Magicks. The burst and barrage spells on this spellbook can be used to kill multiple monsters at once in multi-combat areas. This offers very fast experience, but can be somewhat expensive depending on the spell used and the mo"
     },
     {
-     "id": "magic-cure-me-at-araxtyes-71",
+     "id": "magic-cure-me-at-araxytes-71",
      "type": "xp",
      "skill": "Magic",
-     "name": "Cure Me at Araxtyes",
+     "name": "Cure Me at Araxytes",
      "min_level": 71,
      "max_level": null,
      "xp_hr": 414000,
@@ -28317,9 +28303,9 @@
       "items": [],
       "other": []
      },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_71%2B_Cure_Me_at_Araxtyes",
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_71%2B_Cure_Me_at_Araxytes",
      "rate_source": "prose",
-     "notes": "Continuously casting Cure Me from the Lunar spellbook can gain up to 414,000 experience per hour with good focus, but costs −3,684,000 per hour (or −8.90 GP/XP). Cure Me can be cast once every game tick (0.6 seconds), and the Araxytes in the Morytania Spider Cave can continuously inflict the player "
+     "notes": "Continuously casting Cure Me from the Lunar spellbook can gain up to 414,000 experience per hour with good focus, but costs −3,666,000 per hour (or −8.86 GP/XP). Cure Me can be cast once every game tick (0.6 seconds), and the Araxytes in the Morytania Spider Cave can continuously inflict the player "
     },
     {
      "id": "magic-tele-alching-55",
@@ -29015,7 +29001,7 @@
   }
  },
  "Dragon defender#0": {
-  "revid": 15414028,
+  "revid": 15437511,
   "v": 4,
   "result": {
    "reqs": {
@@ -29246,7 +29232,7 @@
   }
  },
  "Occult necklace#0": {
-  "revid": 15314514,
+  "revid": 15437207,
   "v": 4,
   "result": {
    "reqs": {
@@ -29337,7 +29323,7 @@
   }
  },
  "Sanguinesti staff#0": {
-  "revid": 15432832,
+  "revid": 15435562,
   "v": 4,
   "result": {
    "reqs": {
@@ -29428,7 +29414,7 @@
   }
  },
  "Trident of the swamp#0": {
-  "revid": 15421764,
+  "revid": 15438215,
   "v": 4,
   "result": {
    "reqs": {
@@ -29880,6 +29866,207 @@
      }
     ],
     "assumption": "Assumes 27000 bolts fletched per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Crafting Xerician robes": {
+  "revid": 14520870,
+  "v": 4,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Crafting",
+       "level": 22
+      }
+     ],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "A needle, thread, and Xerician fabric."
+     ],
+     "other": []
+    },
+    "profit": 1713040,
+    "xp": [
+     {
+      "skill": "Crafting",
+      "xp_hr": 167200
+     }
+    ],
+    "assumption": "Assumes 1900 robes crafted per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Making super combat potions": {
+  "revid": 15080310,
+  "v": 4,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Herblore",
+       "level": 90
+      }
+     ],
+     "quests": [
+      "Druidic Ritual"
+     ],
+     "diaries": [],
+     "items": [
+      "20,000,000 + recommended"
+     ],
+     "other": []
+    },
+    "profit": 627900,
+    "xp": [
+     {
+      "skill": "Herblore",
+      "xp_hr": 315000
+     }
+    ],
+    "assumption": "Assumes 2100 potions per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Mining ascension rocks": {
+  "revid": 15382404,
+  "v": 4,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Mining",
+       "level": 80
+      }
+     ],
+     "quests": [
+      "While Guthix Sleeps"
+     ],
+     "diaries": [],
+     "items": [
+      "Rune or Dragon pickaxe"
+     ],
+     "other": [
+      "Celestial ring (optional, no charges used)"
+     ]
+    },
+    "profit": 104520,
+    "xp": [
+     {
+      "skill": "Mining",
+      "xp_hr": 1950
+     },
+     {
+      "skill": "Mining",
+      "xp_hr": 3700
+     }
+    ],
+    "assumption": "Assumes 130 shards mined per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Catching trout & salmon": {
+  "revid": 14387131,
+  "v": 4,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Fishing",
+       "level": 20
+      }
+     ],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "Fly fishing rod"
+     ],
+     "other": []
+    },
+    "profit": 24570,
+    "xp": [
+     {
+      "skill": "Fishing",
+      "xp_hr": 25432
+     }
+    ],
+    "assumption": "Assumes 440 fish caught per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Buying from Wydin's Food Store": {
+  "revid": 14860098,
+  "v": 4,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "1,000 +"
+     ],
+     "other": []
+    },
+    "profit": 23544,
+    "xp": [],
+    "assumption": "Assumes 36 trips per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Catching lobsters (free-to-play)": {
+  "revid": 14378142,
+  "v": 4,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Fishing",
+       "level": 40
+      }
+     ],
+     "quests": [
+      "The Corsair Curse",
+      "Dragon Slayer I"
+     ],
+     "diaries": [],
+     "items": [
+      "Lobster pot"
+     ],
+     "other": []
+    },
+    "profit": 15260,
+    "xp": [
+     {
+      "skill": "Fishing",
+      "xp_hr": 12600
+     }
+    ],
+    "assumption": "Assumes 140 lobsters fished per hour",
     "strategy_url": null,
     "style": null
    },

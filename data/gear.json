@@ -1,9 +1,9 @@
 {
  "meta": {
   "curated": true,
-  "reviewed": "2026-12-14",
+  "reviewed": "2026-12-21",
   "note": "Ladders are a general best-first ranking, not a per-boss calculation. Skill requirements are checked against the wiki by the Refresh data workflow.",
-  "audited_at": "2026-12-14T23:40:59Z",
+  "audited_at": "2026-12-21T11:45:19Z",
   "audit": {
    "confirmed": 73,
    "disagreements": 0,
