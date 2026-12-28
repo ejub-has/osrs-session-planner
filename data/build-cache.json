@@ -1770,7 +1770,7 @@
   }
  },
  "Money making guide/Crafting double nature runes (Achievement Diary Cape teleport)": {
-  "revid": 15423141,
+  "revid": 15440096,
   "v": 4,
   "result": {
    "detail": {
@@ -1794,13 +1794,13 @@
       "Colossal pouch",
       "A full set of the Raiments of the Eye (with the hat attuned to a nature or catalytic tiara)",
       "Abyssal lantern with Redwood logs (or Magic logs at Runecraft 99)",
-      "Ring of endurance (with 700+ charges) and Weight-reducing clothing"
+      "Ring of endurance (with 500+ charges) and Weight-reducing clothing"
      ],
      "other": [
       "All skills required for the achievement diary cape"
      ]
     },
-    "profit": 3695472,
+    "profit": 3538656,
     "xp": [
      {
       "skill": "Runecraft",
@@ -9413,7 +9413,7 @@
  },
  "Money making guide/Casting Spin Flax": {
   "revid": 14845053,
-  "v": 2,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -9434,7 +9434,7 @@
       "Lunar Spellbook"
      ]
     },
-    "profit": 255600,
+    "profit": 373200,
     "xp": [
      {
       "skill": "Magic",
@@ -13421,7 +13421,7 @@
   }
  },
  "Money making guide/Crafting double astral runes (Teleport to Boat)": {
-  "revid": 15435390,
+  "revid": 15438858,
   "v": 4,
   "result": {
    "detail": {
@@ -13458,12 +13458,11 @@
       "A full set of the Raiments of the Eye",
       "Abyssal lantern with redwood logs (or magic logs at Runecraft 99)",
       "Boat with a greater teleportation focus, docked at Lunar Isle",
-      "Ring of endurance (with 700+ charges) and Weight-reducing clothing (recommended)",
-      "Achievement diary cape (optional)"
+      "Ring of endurance (with 700+ charges) and Weight-reducing clothing (recommended)"
      ],
      "other": []
     },
-    "profit": 2713932,
+    "profit": 2628780,
     "xp": [
      {
       "skill": "Runecraft",
@@ -13702,7 +13701,7 @@
   }
  },
  "Money making guide/Killing Zulrah (max efficiency)": {
-  "revid": 15316869,
+  "revid": 15439073,
   "v": 4,
   "result": {
    "detail": {
@@ -13746,7 +13745,7 @@
       "Fairy ring code B J S for access to Zul-Andra without using Zul-andra teleports (requires Agility 76 and completion of Regicide - boostable from level 71 with Summer pie)"
      ]
     },
-    "profit": 2464845,
+    "profit": 2484743,
     "xp": [
      {
       "skill": "Combat level",
@@ -15147,25 +15146,27 @@
   }
  },
  "Money making guide/Making mahogany planks (max efficiency)": {
-  "revid": 14968106,
+  "revid": 15443140,
   "v": 4,
   "result": {
    "detail": {
     "requirements": {
      "skills": [],
-     "quests": [],
+     "quests": [
+      "Children of the Sun"
+     ],
      "diaries": [],
      "items": [
       "Weight-reducing clothing",
       "Plank sack",
       "Log basket",
-      "Ring of the elements"
+      "10,000,000 starting capital (recommended)"
      ],
      "other": []
     },
-    "profit": 1386751,
+    "profit": 2435260,
     "xp": [],
-    "assumption": "Assumes 6900 kills per hour",
+    "assumption": "Assumes 6400 kills per hour",
     "strategy_url": null,
     "style": null
    },
@@ -22046,7 +22047,7 @@
  },
  "Money making guide/Filling baskets with strawberries": {
   "revid": 15422970,
-  "v": 2,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -22056,7 +22057,7 @@
      "items": [],
      "other": []
     },
-    "profit": 126000,
+    "profit": 279000,
     "xp": [],
     "assumption": "Assumes 250 fills per hour",
     "strategy_url": null,
@@ -23342,7 +23343,7 @@
  },
  "Money making guide/Making uncooked meat pies": {
   "revid": 14929687,
-  "v": 2,
+  "v": 4,
   "result": {
    "detail": {
     "requirements": {
@@ -23355,12 +23356,11 @@
      "quests": [],
      "diaries": [],
      "items": [
-      "400,000",
-      "+"
+      "400,000 +"
      ],
      "other": []
     },
-    "profit": 26950,
+    "profit": 53900,
     "xp": [],
     "assumption": "Assumes 2450 uncooked meat pies per hour",
     "strategy_url": null,
@@ -26532,7 +26532,7 @@
   }
  },
  "Pay-to-play Mining training": {
-  "revid": 15429297,
+  "revid": 15440056,
   "v": 4,
   "result": {
    "methods": [
@@ -27918,7 +27918,7 @@
   }
  },
  "Pay-to-play Magic training": {
-  "revid": 15437302,
+  "revid": 15443406,
   "v": 4,
   "result": {
    "methods": [
@@ -28104,131 +28104,7 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_45%E2%80%9355:_Camelot_Teleport",
      "rate_source": "prose",
-     "notes": "Repeatedly casting Camelot Teleport (with a Staff of air) offers 55.5 experience each cast and around 80,000 experience per hour (about −2.11 gold per experience). Training from level 45 to 55 requires a total of 1,895 law runes, which costs −221,715."
-    },
-    {
-     "id": "magic-enchanting-bolts-4",
-     "type": "xp",
-     "skill": "Magic",
-     "name": "Enchanting bolts",
-     "min_level": 4,
-     "max_level": 99,
-     "xp_hr": 533500,
-     "members": true,
-     "requirements": {
-      "skills": [
-       {
-        "skill": "Magic",
-        "level": 4
-       }
-      ],
-      "quests": [],
-      "diaries": [],
-      "items": [],
-      "other": []
-     },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_4%E2%80%9355%2F99:_Enchanting_bolts",
-     "xp_hr_by_level": [
-      [
-       4,
-       49500
-      ],
-      [
-       7,
-       93500
-      ],
-      [
-       24,
-       159500
-      ],
-      [
-       27,
-       203500
-      ],
-      [
-       29,
-       181500
-      ],
-      [
-       49,
-       324500
-      ],
-      [
-       57,
-       368500
-      ],
-      [
-       68,
-       429000
-      ],
-      [
-       87,
-       533500
-      ]
-     ],
-     "notes": "Enchanting gem-tipped bolts via the Enchant Crossbow Bolt spell is one of the fastest ways to train magic; players can gain 200k experience per hour at level 27 Magic and 325k per hour at level 49. Each cast enchants a set of 10 bolts, and is automatically done every 3 ticks for 10 sets. With accura"
-    },
-    {
-     "id": "magic-enchanting-bolts-table-2-4",
-     "type": "xp",
-     "skill": "Magic",
-     "name": "Enchanting bolts (table 2)",
-     "min_level": 4,
-     "max_level": 99,
-     "xp_hr": 533500,
-     "members": true,
-     "requirements": {
-      "skills": [
-       {
-        "skill": "Magic",
-        "level": 4
-       }
-      ],
-      "quests": [],
-      "diaries": [],
-      "items": [],
-      "other": []
-     },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_4%E2%80%9355%2F99:_Enchanting_bolts",
-     "xp_hr_by_level": [
-      [
-       4,
-       49500
-      ],
-      [
-       7,
-       93500
-      ],
-      [
-       24,
-       159500
-      ],
-      [
-       27,
-       203500
-      ],
-      [
-       29,
-       181500
-      ],
-      [
-       49,
-       324500
-      ],
-      [
-       57,
-       368500
-      ],
-      [
-       68,
-       429000
-      ],
-      [
-       87,
-       533500
-      ]
-     ],
-     "notes": "Enchanting gem-tipped bolts via the Enchant Crossbow Bolt spell is one of the fastest ways to train magic; players can gain 200k experience per hour at level 27 Magic and 325k per hour at level 49. Each cast enchants a set of 10 bolts, and is automatically done every 3 ticks for 10 sets. With accura"
+     "notes": "Repeatedly casting Camelot Teleport (with a staff of air) offers 55.5 experience each cast and around 80,000 experience per hour. Training from level 45 to 55 requires 1,895 law runes, which cost −219,820 (−2.09 gold per experience)."
     },
     {
      "id": "magic-high-level-alchemy-55",
@@ -28280,22 +28156,22 @@
      },
      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_62%E2%80%9399:_Bursting%2Fbarraging_on_Ancient_Magicks",
      "rate_source": "prose",
-     "notes": "After completing the Desert Treasure I quest, the player unlocks Ancient Magicks. The burst and barrage spells on this spellbook can be used to kill multiple monsters at once in multi-combat areas. This offers very fast experience, but can be somewhat expensive depending on the spell used and the mo"
+     "notes": "The burst and barrage spells of the Ancient Magicks spellbook hit multiple monsters (up to 9) in a 3x3 box. When these spells consistently hit many targets, they offer some of the fastest and most efficient Magic experience in the game. Ice Burst can gain 250,000 per hour, and Ice Barrage cain gain "
     },
     {
-     "id": "magic-cure-me-at-araxytes-71",
+     "id": "magic-enchanting-bolts-49",
      "type": "xp",
      "skill": "Magic",
-     "name": "Cure Me at Araxytes",
-     "min_level": 71,
-     "max_level": null,
-     "xp_hr": 414000,
+     "name": "Enchanting bolts",
+     "min_level": 49,
+     "max_level": 99,
+     "xp_hr": 533500,
      "members": true,
      "requirements": {
       "skills": [
        {
         "skill": "Magic",
-        "level": 71
+        "level": 49
        }
       ],
       "quests": [],
@@ -28303,36 +28179,22 @@
       "items": [],
       "other": []
      },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_71%2B_Cure_Me_at_Araxytes",
-     "rate_source": "prose",
-     "notes": "Continuously casting Cure Me from the Lunar spellbook can gain up to 414,000 experience per hour with good focus, but costs −3,666,000 per hour (or −8.86 GP/XP). Cure Me can be cast once every game tick (0.6 seconds), and the Araxytes in the Morytania Spider Cave can continuously inflict the player "
-    },
-    {
-     "id": "magic-tele-alching-55",
-     "type": "xp",
-     "skill": "Magic",
-     "name": "Tele-alching",
-     "min_level": 55,
-     "max_level": 80,
-     "xp_hr": 151200,
-     "members": true,
-     "requirements": {
-      "skills": [
-       {
-        "skill": "Magic",
-        "level": 55
-       }
+     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Level_49-99:_Enchanting_bolts",
+     "xp_hr_by_level": [
+      [
+       49,
+       324500
       ],
-      "quests": [
-       "Twilight's Promise"
+      [
+       57,
+       368500
       ],
-      "diaries": [],
-      "items": [],
-      "other": []
-     },
-     "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training#Levels_55%E2%80%9380:_Tele-alching",
-     "rate_source": "prose",
-     "notes": "\"Tele-alching\" is a method which combines the two elements of casting High Level Alchemy and teleporting. To do this, cast High Level Alchemy followed by any teleport then wait 3 game ticks (1.8 seconds). Therefore, it is possible to perform a high alchemy and a teleport spell within 5 game ticks. U"
+      [
+       87,
+       533500
+      ]
+     ],
+     "notes": "Enchanting gem-tipped bolts with the Enchant Crossbow Bolt spell can produce very high experience rates. The method requires extensive clicking and is either very expensive or very capital intensive, requiring well over 100,000,000 to enchant onyx bolts or dragon bolts for viable periods of time. Ea"
     },
     {
      "id": "magic-using-lvl-1-enchant-to-enchant-sapphire-jewellery-7",
@@ -29064,7 +28926,7 @@
   }
  },
  "Ghrazi rapier#0": {
-  "revid": 15398199,
+  "revid": 15440433,
   "v": 4,
   "result": {
    "reqs": {
@@ -29166,7 +29028,7 @@
   }
  },
  "Kodai wand#0": {
-  "revid": 15427647,
+  "revid": 15440399,
   "v": 4,
   "result": {
    "reqs": {
@@ -29232,7 +29094,7 @@
   }
  },
  "Occult necklace#0": {
-  "revid": 15437207,
+  "revid": 15442783,
   "v": 4,
   "result": {
    "reqs": {
@@ -29241,7 +29103,7 @@
   }
  },
  "Osmumten's fang#0": {
-  "revid": 15236139,
+  "revid": 15443579,
   "v": 4,
   "result": {
    "reqs": {
@@ -29488,7 +29350,7 @@
   }
  },
  "Zaryte crossbow#0": {
-  "revid": 15382611,
+  "revid": 15443578,
   "v": 4,
   "result": {
    "reqs": {
@@ -30067,6 +29929,62 @@
      }
     ],
     "assumption": "Assumes 140 lobsters fished per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Fletching atlatl darts": {
+  "revid": 15440203,
+  "v": 4,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [
+      {
+       "skill": "Fletching",
+       "level": 74
+      }
+     ],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "4,752,000 starting capital (recommended)"
+     ],
+     "other": []
+    },
+    "profit": 378000,
+    "xp": [
+     {
+      "skill": "Fletching",
+      "xp_hr": 81000
+     }
+    ],
+    "assumption": "Assumes 27000 darts per hour",
+    "strategy_url": null,
+    "style": null
+   },
+   "warnings": []
+  }
+ },
+ "Money making guide/Shearing sheep": {
+  "revid": 14378141,
+  "v": 4,
+  "result": {
+   "detail": {
+    "requirements": {
+     "skills": [],
+     "quests": [],
+     "diaries": [],
+     "items": [
+      "Shears"
+     ],
+     "other": []
+    },
+    "profit": 15910,
+    "xp": [],
+    "assumption": "Assumes 370 sheep sheared per hour",
     "strategy_url": null,
     "style": null
    },
